@@ -2,7 +2,13 @@ import express from 'express';
 import cors from 'cors';
 import fs from 'node:fs';
 import { verifyCallerToken } from './firebaseAdmin.mjs';
-import { GROQ_MODEL, runHRAgent, runSingleGroqCall } from './agent/hrAgent.mjs';
+import {
+  GROQ_MODEL,
+  runHRAgent,
+  runAnalyticsAgent,
+  runComplaintTriageAgent,
+  runSingleGroqCall,
+} from './agent/hrAgent.mjs';
 
 for (const envFile of ['.env', '.env.local']) {
   if (fs.existsSync(envFile)) {
@@ -92,29 +98,68 @@ app.post('/api/ai/agent', requireAuth, rateLimit, async (req, res) => {
   }
 });
 
+app.post('/api/ai/analyze-agent', requireAuth, rateLimit, async (req, res) => {
+  const { feature, employeeId, department, metrics } = req.body || {};
+  if (!feature) {
+    return res.status(400).json({ error: 'feature is required' });
+  }
+  try {
+    const result = await Promise.race([
+      runAnalyticsAgent({ feature, employeeId, department, metrics, caller: req.caller }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Analytics agent timed out')), 25_000)),
+    ]);
+    res.json({
+      ...result,
+      disclosure: `Processed by ENKONIX LangChain Analytics Agent (${result.model}, mode=${result.mode}) using read-only permission-checked tools.`,
+    });
+  } catch (err) {
+    console.error('Analytics agent error:', err);
+    res.status(500).json({ error: err.message || 'Analytics agent failed' });
+  }
+});
+
 app.post('/api/ai/sentiment', requireAuth, rateLimit, async (req, res) => {
-  const text = String(req.body?.text || '').trim();
-  if (!text) {
+  const text = String(req.body?.text || req.body?.description || '').trim();
+  const subject = String(req.body?.subject || '').trim();
+  const employeeId = req.body?.employeeId;
+  if (!text && !subject) {
     return res.status(400).json({ error: 'text is required' });
   }
   try {
-    const result = await runSingleGroqCall({ task: 'sentiment', payload: { text } });
+    const result = await runComplaintTriageAgent({
+      subject,
+      description: text,
+      employeeId,
+      caller: req.caller,
+    });
     res.json(result);
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Sentiment call failed' });
+    res.status(500).json({ error: err.message || 'Sentiment agent call failed' });
   }
 });
 
 app.post('/api/ai/explain', requireAuth, rateLimit, async (req, res) => {
-  const { metric, data } = req.body || {};
+  const { metric, data, employeeId, department } = req.body || {};
   if (!metric) {
     return res.status(400).json({ error: 'metric is required' });
   }
   try {
-    const result = await runSingleGroqCall({ task: 'explain', payload: { metric, data } });
-    res.json(result);
+    const result = await runAnalyticsAgent({
+      feature: metric,
+      employeeId,
+      department,
+      metrics: data,
+      caller: req.caller,
+    });
+    res.json({
+      result: result.analysis,
+      explanation: result.analysis,
+      toolsUsed: result.toolsUsed,
+      mode: result.mode,
+      model: result.model,
+    });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Explain call failed' });
+    res.status(500).json({ error: err.message || 'Explain agent call failed' });
   }
 });
 

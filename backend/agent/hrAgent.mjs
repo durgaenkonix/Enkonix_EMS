@@ -1,6 +1,6 @@
 import { ChatGroq } from '@langchain/groq';
 import { HumanMessage, SystemMessage, ToolMessage } from '@langchain/core/messages';
-import { createHRAgentTools } from './tools.mjs';
+import { createHRAgentTools, createAllAgentTools } from './tools.mjs';
 
 export const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
@@ -118,34 +118,22 @@ async function runLocalToolFallback(question, tools) {
 }
 
 /**
- * Runs the single LangChain HR Agent powered by Groq (openai/gpt-oss-120b).
+ * Shared LangChain + Groq tool-calling loop used by HR, Analytics, and Triage agents.
  */
-export async function runHRAgent({ question, caller }) {
-  const tools = createHRAgentTools(caller);
-  const llm = createGroqClient();
-
-  if (!llm) {
-    return runLocalToolFallback(question, tools);
-  }
-
+async function executeLangChainToolLoop({ llm, tools, systemPrompt, userPrompt, maxSteps = 5 }) {
   const toolMap = Object.fromEntries(tools.map((t) => [t.name, t]));
   const modelWithTools = llm.bindTools(tools);
-  const messages = [
-    new SystemMessage(
-      `${SYSTEM_PROMPT}\nAuthenticated caller: uid=${caller.uid}, role=${caller.role}, name=${caller.name}.`
-    ),
-    new HumanMessage(question),
-  ];
-
+  const messages = [new SystemMessage(systemPrompt), new HumanMessage(userPrompt)];
   const toolsUsed = [];
-  for (let step = 0; step < 5; step++) {
+
+  for (let step = 0; step < maxSteps; step++) {
     const response = await modelWithTools.invoke(messages);
     messages.push(response);
 
     const toolCalls = response.tool_calls || [];
     if (toolCalls.length === 0) {
       return {
-        answer: typeof response.content === 'string' ? response.content : JSON.stringify(response.content),
+        content: typeof response.content === 'string' ? response.content : JSON.stringify(response.content),
         toolsUsed,
         mode: 'langchain-groq',
         model: GROQ_MODEL,
@@ -168,11 +156,172 @@ export async function runHRAgent({ question, caller }) {
   }
 
   return {
-    answer: 'I reached the maximum tool-call steps without completing a final answer.',
+    content: 'Reached the maximum tool-call steps without completing a final answer.',
     toolsUsed,
     mode: 'langchain-groq',
     model: GROQ_MODEL,
   };
+}
+
+/**
+ * Runs the single LangChain HR Agent powered by Groq (openai/gpt-oss-120b).
+ */
+export async function runHRAgent({ question, caller }) {
+  const tools = createHRAgentTools(caller);
+  const llm = createGroqClient();
+
+  if (!llm) {
+    return runLocalToolFallback(question, tools);
+  }
+
+  const res = await executeLangChainToolLoop({
+    llm,
+    tools,
+    systemPrompt: `${SYSTEM_PROMPT}\nAuthenticated caller: uid=${caller.uid}, role=${caller.role}, name=${caller.name}.`,
+    userPrompt: question,
+  });
+
+  return {
+    answer: res.content,
+    toolsUsed: res.toolsUsed,
+    mode: res.mode,
+    model: res.model,
+  };
+}
+
+const FEATURE_TOOL_PLAN = {
+  'salary-optimization': ['employee_profile_read', 'attendance_summary_read', 'tasks_progress_read'],
+  'attendance-analysis': ['attendance_summary_read', 'leave_status_read', 'shift_schedule_read'],
+  'performance-prediction': ['employee_profile_read', 'tasks_progress_read', 'attendance_summary_read'],
+  'workload-balance': ['department_roster_read', 'tasks_progress_read'],
+  'engagement-analysis': ['employee_profile_read', 'attendance_summary_read', 'leave_status_read', 'complaints_feedback_read'],
+  'smart-scheduling': ['shift_schedule_read', 'department_roster_read', 'leave_status_read'],
+  'sentiment-analysis': ['complaints_feedback_read', 'employee_profile_read'],
+  'career-path-prediction': ['career_learning_read', 'employee_profile_read', 'tasks_progress_read'],
+  'retention-risk-analysis': ['employee_profile_read', 'attendance_summary_read', 'leave_status_read', 'complaints_feedback_read'],
+  'team-compatibility': ['department_roster_read'],
+  'productivity-optimizer': ['tasks_progress_read', 'attendance_summary_read'],
+  'skills-gap': ['career_learning_read', 'employee_profile_read'],
+  'team-conflicts': ['department_roster_read'],
+  'learning-path': ['career_learning_read', 'employee_profile_read'],
+};
+
+/**
+ * LangChain Analytics Agent for all 14 AI Dashboard modules.
+ * Verifies live Firestore records via read-only tools and synthesizes grounded recommendations.
+ */
+export async function runAnalyticsAgent({ feature, employeeId, department, metrics, caller }) {
+  const tools = createAllAgentTools(caller);
+  const llm = createGroqClient();
+
+  if (!llm) {
+    const byName = Object.fromEntries(tools.map((t) => [t.name, t]));
+    const plannedTools = FEATURE_TOOL_PLAN[feature] || ['employee_profile_read'];
+    const toolsUsed = [];
+    const observations = [];
+
+    for (const toolName of plannedTools) {
+      const tool = byName[toolName];
+      if (!tool) continue;
+      const args = toolName === 'department_roster_read'
+        ? { department: department || 'Engineering' }
+        : { employeeId: employeeId || undefined };
+      toolsUsed.push(toolName);
+      const raw = await tool.invoke(args);
+      observations.push({ tool: toolName, data: JSON.parse(raw) });
+    }
+
+    const findings = observations
+      .filter((o) => !o.data.error && o.data.found !== false)
+      .map((o) => `${o.tool}: verified Firestore records`)
+      .join('; ');
+
+    return {
+      analysis: `Agentic analysis for ${feature} completed using ${toolsUsed.length} LangChain tool(s) (${toolsUsed.join(', ')}). ${findings ? `Grounded in live data (${findings}).` : 'No additional Firestore records matched; relying on computed metrics.'} Configure GROQ_API_KEY for full LLM narrative synthesis via ${GROQ_MODEL}.`,
+      toolsUsed,
+      mode: 'local-tool-fallback',
+      model: GROQ_MODEL,
+    };
+  }
+
+  const systemPrompt = `You are the ENKONIX EMS LangChain Analytics Agent.
+You have 9 read-only permission-checked Firestore tools.
+For the requested HR analytics feature "${feature}":
+1. Call the relevant tools to inspect live Firestore context for ${employeeId ? `employeeId="${employeeId}"` : department ? `department="${department}"` : `caller uid="${caller.uid}"`}.
+2. Compare the computed metrics provided with what the tools return. Never invent numbers or override permission errors.
+3. Provide a concise 3-4 bullet executive summary: key finding, risk/opportunity, and concrete next HR action.
+Caller: uid=${caller.uid}, role=${caller.role}.`;
+
+  const userPrompt = `Feature: ${feature}\nTarget Employee: ${employeeId || 'N/A'}\nDepartment: ${department || 'N/A'}\nComputed Metrics: ${JSON.stringify(metrics || {}).slice(0, 3000)}`;
+
+  const res = await executeLangChainToolLoop({ llm, tools, systemPrompt, userPrompt });
+  return {
+    analysis: res.content,
+    toolsUsed: res.toolsUsed,
+    mode: res.mode,
+    model: res.model,
+  };
+}
+
+/**
+ * LangChain Complaint Triage Agent for sentiment, urgency, policy check, and HR action.
+ */
+export async function runComplaintTriageAgent({ subject, description, employeeId, caller }) {
+  const tools = createAllAgentTools(caller);
+  const llm = createGroqClient();
+
+  if (!llm) {
+    const byName = Object.fromEntries(tools.map((t) => [t.name, t]));
+    const toolsUsed = [];
+    if (byName.faq_policy_search) {
+      toolsUsed.push('faq_policy_search');
+      await byName.faq_policy_search.invoke({ query: subject || description || 'policy' });
+    }
+    if (byName.complaints_feedback_read) {
+      toolsUsed.push('complaints_feedback_read');
+      await byName.complaints_feedback_read.invoke({ employeeId: employeeId || undefined });
+    }
+    const text = `${subject || ''} ${description || ''}`.toLowerCase();
+    const negative = /(angry|frustrated|unfair|broken|issue|problem|harass|bad|terrible|delay|urgent|payroll|salary)/.test(text);
+    const positive = /(great|good|happy|thank|appreciate|smooth|helpful)/.test(text);
+    return {
+      sentiment: negative ? 'negative' : positive ? 'positive' : 'neutral',
+      urgency: negative ? 'high' : 'normal',
+      summary: negative
+        ? 'Detected concern or dissatisfaction; recommend prompt HR follow-up.'
+        : 'No strong negative indicators detected.',
+      recommendedAction: negative
+        ? 'Assign to HR lead for 24-hour review and employee outreach.'
+        : 'Acknowledge receipt and monitor under standard SLA.',
+      toolsUsed,
+      mode: 'local-tool-fallback',
+      model: GROQ_MODEL,
+    };
+  }
+
+  const systemPrompt = `You are the ENKONIX EMS Complaint Triage Agent.
+Use your read-only tools (faq_policy_search, complaints_feedback_read, employee_profile_read) as needed to check relevant HR policy and context.
+Return ONLY valid JSON with keys: sentiment ("positive"|"neutral"|"negative"), urgency ("low"|"normal"|"high"), summary (1 sentence), recommendedAction (1 concise HR step).
+Caller: uid=${caller.uid}, role=${caller.role}.`;
+
+  const userPrompt = `Subject: ${subject || 'N/A'}\nDescription: ${description || ''}\nEmployee UID: ${employeeId || 'N/A'}`;
+  const res = await executeLangChainToolLoop({ llm, tools, systemPrompt, userPrompt, maxSteps: 4 });
+
+  try {
+    const cleaned = res.content.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(cleaned);
+    return { ...parsed, toolsUsed: res.toolsUsed, mode: res.mode, model: res.model };
+  } catch {
+    return {
+      sentiment: 'neutral',
+      urgency: 'normal',
+      summary: res.content,
+      recommendedAction: 'Review ticket details and follow standard HR SLA.',
+      toolsUsed: res.toolsUsed,
+      mode: res.mode,
+      model: res.model,
+    };
+  }
 }
 
 /**

@@ -47,7 +47,7 @@ A rigorous source-code and runtime audit distinguishes between fully implemented
 \midrule
 \endhead
 Authentication \& Two-Role RBAC & \statusbadge{okGreen}{Fully Implemented} & Firebase Auth, \code{users/\{uid\}} role resolution, \code{ProtectedRoute}, and 472-line \code{firestore.rules}. \\
-HR Agent (\code{/api/ai/agent}) & \statusbadge{okGreen}{Fully Implemented} & Express + LangChain + Groq (\code{openai/gpt-oss-120b}) with 5 read-only Firestore tools and deterministic fallback. \\
+HR Agent (\code{/api/ai/agent}) & \statusbadge{okGreen}{Fully Implemented} & Express + LangChain + Groq (\code{openai/gpt-oss-120b}) with 9 read-only Firestore tools (5 core HR + 4 analytics/triage) and deterministic tool fallback. \\
 Leave Request (\code{/leave-request}) & \statusbadge{okGreen}{Fully Implemented} & Real-time \code{leaveManage} subscription, duplicate-decision guard, and validation. \\
 Org Chart (\code{/org-chart}) & \statusbadge{okGreen}{Fully Implemented} & Doubly-linked sibling ordering, zoom, SVG connectors, and admin CRUD. \\
 Performance \& Training (Admin \& Self) & \statusbadge{okGreen}{Fully Implemented} & Review cycles, self-assessments, course catalog, enrollments, and progress tracking. \\
@@ -58,7 +58,7 @@ Manage Employees \& Users & \statusbadge{okGreen}{Fully Implemented} & Provision
 Work Location \& Shift Assign & \statusbadge{okGreen}{Fully Implemented} & Date-range assignment, \code{dates/\{dateId\}} Firestore rules, and edit-modal state ordering fixed. \\
 Salary Form \& Payslips & \statusbadge{okGreen}{Fully Implemented} & LPA calculation, PDF export, light-mode header contrast, and inline recalculation (\code{lpa * 100000 / 12}) fixed. \\
 Tasks (\code{/tasks}) & \statusbadge{okGreen}{Fully Implemented} & Creation, status updates, ISO-timestamped comments, and delete confirmation modal wired. \\
-AI Analytics Dashboard (\code{/ai-dashboard}) & \statusbadge{okGreen}{Fully Implemented} & 14 deterministic analyzers (no \code{Math.random()}), dynamic tool count, light-mode button contrast, and empty-department schemas fixed. \\
+AI Analytics Dashboard (\code{/ai-dashboard}) & \statusbadge{okGreen}{Fully Implemented} & 14 deterministic analyzers paired with LangChain \code{AgenticInsightsPanel} (\code{/api/ai/analyze-agent}) and Complaint AI Triage (\code{/api/ai/sentiment}). \\
 Settings (\code{/settings}) & \statusbadge{okGreen}{Fully Implemented} & Theme, password change, Firestore-persisted \code{departments}, and ``Manage Members'' modal trigger implemented. \\
 Complaint / Bug Submission & \statusbadge{okGreen}{Fully Implemented} & Admin resolution and employee \code{BugReportPage} rendering both \code{bugReports} and \code{complaints} tables. \\
 Multi-Agent Supervisor System & \statusbadge{enkonixSlate}{Planned} & Noted in \cite{enkonix_ai_report_2026} only as a future fallback if the single HR agent proves unreliable; not implemented. \\

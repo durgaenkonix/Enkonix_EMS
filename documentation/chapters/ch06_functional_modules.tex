@@ -28,8 +28,8 @@
 \textbf{Operations}: Full lifecycle from job openings/applicants to onboarding checklists, quarterly OKR reviews with self-assessments, LMS course enrollments, and exit clearance with account deactivation.
 
 \section{AI Analytics \& HR Agent}
-\textbf{Files}: \code{AIDashboard.tsx}, \code{AdvancedAIAnalyzers.tsx}, \code{aiUtils.ts}, \code{aiClient.ts}, \code{Chatbot.tsx}, \code{backend/agent/*}.\\
-\textbf{Operations}: 14 deterministic client-side analyzers (zero \code{Math.random()} calls) paired with \code{/api/ai/explain} and \code{/api/ai/agent} (5 read-only Firestore tools). \textbf{Limitation}: Bottom 3 action buttons on the 9 dedicated AI tool views have no click handlers.
+\textbf{Files}: \code{AIDashboard.tsx}, \code{AgenticInsightsPanel.tsx}, \code{AdvancedAIAnalyzers.tsx}, \code{aiUtils.ts}, \code{aiClient.ts}, \code{Chatbot.tsx}, \code{ComplaintManagement.tsx}, \code{backend/agent/*}.\\
+\textbf{Operations}: 14 deterministic client-side analyzers (zero \code{Math.random()} calls) paired with \code{AgenticInsightsPanel} (\code{/api/ai/analyze-agent} and \code{/api/ai/explain}), Complaint AI Triage (\code{/api/ai/sentiment}), and the HR Chatbot (\code{/api/ai/agent}) backed by 9 read-only permission-checked LangChain Firestore tools. \textbf{Limitation}: Bottom 3 action buttons on the 9 dedicated AI tool views have no click handlers.
 
 \section{Communication, Governance \& System Administration}
 \textbf{Files}: \code{ChatMeetingPage.tsx}, \code{Voting.tsx}, \code{ComplaintManagement.tsx}, \code{BugReportPage.tsx}, \code{OfficeIPConfig.tsx}, \code{CheckDevice.tsx}, \code{AuditLogs.tsx}, \code{Settings.tsx}.\\

@@ -1,7 +1,12 @@
 import { describe, it, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHRAgentTools } from '../../backend/agent/tools.mjs';
-import { runHRAgent, runSingleGroqCall } from '../../backend/agent/hrAgent.mjs';
+import { createHRAgentTools, createAllAgentTools } from '../../backend/agent/tools.mjs';
+import {
+  runHRAgent,
+  runAnalyticsAgent,
+  runComplaintTriageAgent,
+  runSingleGroqCall,
+} from '../../backend/agent/hrAgent.mjs';
 
 const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
 const BACKEND = 'http://127.0.0.1:8787';
@@ -97,5 +102,33 @@ describe('LangChain HR Agent & 5 Read-Only Tools', () => {
     const body = await authRes.json();
     assert.ok(body.toolsUsed.includes('attendance_summary_read'));
     assert.ok(body.disclosure.includes('openai/gpt-oss-120b'));
+  });
+
+  it('defines all 9 LangChain tools and runs analytics + triage agents', async () => {
+    const allTools = createAllAgentTools({ uid: empUid, email: 'emp.rbac@enkonix.com', name: 'Emp', role: 'employee' });
+    assert.equal(allTools.length, 9);
+    const byName = Object.fromEntries(allTools.map((t) => [t.name, t]));
+
+    const rosterDeny = JSON.parse(await byName.department_roster_read.invoke({ department: 'Engineering' }));
+    assert.match(rosterDeny.error || '', /Permission denied/i);
+
+    const analyticsRes = await runAnalyticsAgent({
+      feature: 'salary-optimization',
+      employeeId: empUid,
+      metrics: { currentSalary: 600000, recommendedSalary: 660000 },
+      caller: { uid: empUid, email: 'emp.rbac@enkonix.com', name: 'Emp', role: 'employee' },
+    });
+    assert.ok(analyticsRes.analysis.length > 0);
+    assert.ok(analyticsRes.toolsUsed.includes('employee_profile_read'));
+
+    const triageRes = await runComplaintTriageAgent({
+      subject: 'Payroll delay',
+      description: 'There is an urgent delay issue with my salary.',
+      employeeId: empUid,
+      caller: { uid: empUid, email: 'emp.rbac@enkonix.com', name: 'Emp', role: 'employee' },
+    });
+    assert.equal(triageRes.sentiment, 'negative');
+    assert.equal(triageRes.urgency, 'high');
+    assert.ok(triageRes.toolsUsed.includes('faq_policy_search'));
   });
 });

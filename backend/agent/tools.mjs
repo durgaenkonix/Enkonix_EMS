@@ -274,3 +274,205 @@ export function createHRAgentTools(caller) {
 
   return [faqPolicyTool, attendanceTool, leaveTool, tasksTool, careerLearningTool];
 }
+
+/**
+ * Creates 4 additional read-only, permission-checked LangChain tools for
+ * AI Analytics Dashboard insights and Complaint/Feedback triage.
+ * @param {{ uid: string; email: string; name: string; role: 'admin' | 'employee' }} caller
+ */
+export function createAnalyticsAgentTools(caller) {
+  // 6. Employee profile, salary & performance review read
+  const employeeProfileTool = new DynamicStructuredTool({
+    name: 'employee_profile_read',
+    description:
+      'Reads an employee profile (department, designation, join date, salary/LPA) and recent performance reviews for the caller or (if admin) a specified employeeId.',
+    schema: z.object({
+      employeeId: z.string().nullish().describe('Optional employee UID (admin only; defaults to caller)'),
+    }),
+    func: async ({ employeeId }) => {
+      const scope = resolveScopedUserId(caller, employeeId);
+      if (!scope.allowed) {
+        return JSON.stringify({ error: scope.error });
+      }
+
+      const [empSnap, userSnap, perfSnap] = await Promise.all([
+        adminDb.collection('employees').doc(scope.targetUid).get(),
+        adminDb.collection('users').doc(scope.targetUid).get(),
+        adminDb.collection('performanceReviews').where('employeeId', '==', scope.targetUid).get(),
+      ]);
+
+      const emp = empSnap.exists ? empSnap.data() : {};
+      const usr = userSnap.exists ? userSnap.data() : {};
+      const reviews = [];
+      perfSnap.forEach((d) => {
+        const r = d.data();
+        reviews.push({
+          cycle: r.cycle || r.reviewPeriod || d.id,
+          rating: r.rating ?? r.overallScore ?? null,
+          status: r.status || 'completed',
+          comments: r.comments || r.summary || '',
+        });
+      });
+
+      return JSON.stringify({
+        found: empSnap.exists || userSnap.exists || reviews.length > 0,
+        targetUid: scope.targetUid,
+        name: emp.name || emp.fullName || usr.fullName || usr.name || 'Employee',
+        department: emp.department || usr.department || 'Not specified',
+        designation: emp.designation || emp.role || usr.role || 'Employee',
+        lpa: emp.lpa ?? emp.salary ?? null,
+        joinDate: emp.joinDate || emp.joiningDate || null,
+        performanceReviews: reviews.slice(0, 5),
+      });
+    },
+  });
+
+  // 7. Department roster, workload & leave overlap (admin only)
+  const departmentRosterTool = new DynamicStructuredTool({
+    name: 'department_roster_read',
+    description:
+      'Reads department-wide employee roster, active task counts, and pending/accepted leave requests for team compatibility, workload balancing, and conflict prediction (admin only).',
+    schema: z.object({
+      department: z.string().describe('Department name, e.g. Engineering, Design, Marketing'),
+    }),
+    func: async ({ department }) => {
+      if (caller.role !== 'admin') {
+        return JSON.stringify({
+          error: 'Permission denied: department_roster_read requires admin role.',
+        });
+      }
+
+      const [empSnap, taskSnap, leaveSnap] = await Promise.all([
+        adminDb.collection('employees').where('department', '==', department).get(),
+        adminDb.collection('tasks').get(),
+        adminDb.collection('leaveManage').get(),
+      ]);
+
+      const members = [];
+      const memberIds = new Set();
+      empSnap.forEach((d) => {
+        const e = d.data();
+        memberIds.add(d.id);
+        members.push({
+          uid: d.id,
+          name: e.name || e.fullName || e.email || d.id,
+          designation: e.designation || 'Employee',
+        });
+      });
+
+      const taskCounts = {};
+      taskSnap.forEach((d) => {
+        const t = d.data();
+        if (t.assigned_to && memberIds.has(t.assigned_to)) {
+          const st = String(t.status || 'pending').toLowerCase();
+          if (st !== 'completed' && st !== 'done') {
+            taskCounts[t.assigned_to] = (taskCounts[t.assigned_to] || 0) + 1;
+          }
+        }
+      });
+
+      const leaves = [];
+      leaveSnap.forEach((d) => {
+        const l = d.data();
+        if (l.userId && memberIds.has(l.userId)) {
+          leaves.push({
+            userId: l.userId,
+            date: l.date,
+            status: l.status || 'pending',
+            leaveType: l.leaveType || 'Leave',
+          });
+        }
+      });
+
+      return JSON.stringify({
+        found: members.length > 0,
+        department,
+        memberCount: members.length,
+        members: members.map((m) => ({ ...m, activeTasks: taskCounts[m.uid] || 0 })),
+        recentLeaves: leaves.slice(0, 20),
+      });
+    },
+  });
+
+  // 8. Complaints & feedback read
+  const complaintsFeedbackTool = new DynamicStructuredTool({
+    name: 'complaints_feedback_read',
+    description:
+      'Reads submitted complaints and feedback records for the caller or (if admin) a specified employeeId or recent tickets.',
+    schema: z.object({
+      employeeId: z.string().nullish().describe('Optional employee UID (admin only; defaults to caller)'),
+    }),
+    func: async ({ employeeId }) => {
+      const scope = resolveScopedUserId(caller, employeeId);
+      if (!scope.allowed) {
+        return JSON.stringify({ error: scope.error });
+      }
+
+      const snap = await adminDb
+        .collection('complaints')
+        .where('userId', '==', scope.targetUid)
+        .get();
+
+      const items = [];
+      snap.forEach((d) => {
+        const c = d.data();
+        items.push({
+          id: d.id,
+          subject: c.subject || 'Complaint',
+          description: c.description || '',
+          status: c.status || 'pending',
+          date: c.date || c.submittedOn || null,
+        });
+      });
+
+      return JSON.stringify({
+        found: items.length > 0,
+        targetUid: scope.targetUid,
+        complaints: items.slice(0, 10),
+      });
+    },
+  });
+
+  // 9. Shift & work location schedule read
+  const shiftScheduleTool = new DynamicStructuredTool({
+    name: 'shift_schedule_read',
+    description:
+      'Reads shift assignments and work location configurations for the caller or (if admin) a specified employeeId.',
+    schema: z.object({
+      employeeId: z.string().nullish().describe('Optional employee UID (admin only; defaults to caller)'),
+    }),
+    func: async ({ employeeId }) => {
+      const scope = resolveScopedUserId(caller, employeeId);
+      if (!scope.allowed) {
+        return JSON.stringify({ error: scope.error });
+      }
+
+      const [shiftSnap, locSnap] = await Promise.all([
+        adminDb.collection('shiftAssignments').where('userId', '==', scope.targetUid).get(),
+        adminDb.collection('workLocations').where('userId', '==', scope.targetUid).get(),
+      ]);
+
+      const shifts = [];
+      shiftSnap.forEach((d) => shifts.push({ id: d.id, ...d.data() }));
+      const locations = [];
+      locSnap.forEach((d) => locations.push({ id: d.id, ...d.data() }));
+
+      return JSON.stringify({
+        found: shifts.length > 0 || locations.length > 0,
+        targetUid: scope.targetUid,
+        shifts: shifts.slice(0, 10),
+        workLocations: locations.slice(0, 10),
+      });
+    },
+  });
+
+  return [employeeProfileTool, departmentRosterTool, complaintsFeedbackTool, shiftScheduleTool];
+}
+
+/**
+ * Returns all 9 read-only permission-checked LangChain tools (5 HR + 4 Analytics/Triage).
+ * @param {{ uid: string; email: string; name: string; role: 'admin' | 'employee' }} caller
+ */
+export function createAllAgentTools(caller) {
+  return [...createHRAgentTools(caller), ...createAnalyticsAgentTools(caller)];
+}

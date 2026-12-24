@@ -8,6 +8,7 @@ import {
   query,
   orderBy,
 } from "firebase/firestore";
+import { analyzeComplaintSentimentAI, ComplaintTriageResponse } from "../lib/aiClient";
 
 interface ComplaintRecord {
   id: string;
@@ -41,6 +42,24 @@ export default function ComplaintManagement() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all"); // all, pending, resolved, rejected
   const [activeTab, setActiveTab] = useState("complaints"); // complaints, bugs
+  const [triageById, setTriageById] = useState<Record<string, ComplaintTriageResponse>>({});
+  const [triagingId, setTriagingId] = useState<string | null>(null);
+
+  const handleTriageComplaint = async (complaint: ComplaintRecord) => {
+    setTriagingId(complaint.id);
+    try {
+      const res = await analyzeComplaintSentimentAI(complaint.description, {
+        subject: complaint.subject,
+        employeeId: complaint.userId,
+      });
+      setTriageById((prev) => ({ ...prev, [complaint.id]: res }));
+    } catch (err) {
+      console.error("Complaint triage agent failed:", err);
+      alert("AI Triage agent unavailable right now.");
+    } finally {
+      setTriagingId(null);
+    }
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -239,6 +258,21 @@ export default function ComplaintManagement() {
                       <div className="max-w-xs overflow-hidden text-ellipsis">
                         {complaint.description}
                       </div>
+                      {triageById[complaint.id] && (
+                        <div className="mt-2 p-2 rounded bg-brand-50 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-800 text-xs space-y-1">
+                          <div className="font-semibold text-brand-700 dark:text-brand-300">
+                            AI Triage: {triageById[complaint.id].sentiment} · urgency: {triageById[complaint.id].urgency}
+                          </div>
+                          <div className="text-slate-700 dark:text-slate-300">
+                            {triageById[complaint.id].summary}
+                          </div>
+                          {triageById[complaint.id].recommendedAction && (
+                            <div className="text-slate-600 dark:text-slate-400">
+                              Action: {triageById[complaint.id].recommendedAction}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       <span
@@ -251,6 +285,13 @@ export default function ComplaintManagement() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex gap-2">
+                        <button
+                          onClick={() => handleTriageComplaint(complaint)}
+                          disabled={triagingId === complaint.id}
+                          className="px-2 py-1 bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-300 rounded text-xs hover:bg-brand-200 dark:hover:bg-brand-800 disabled:opacity-50 transition-colors"
+                        >
+                          {triagingId === complaint.id ? "Triaging..." : "AI Triage"}
+                        </button>
                         {complaint.status === "pending" && (
                           <>
                             <button

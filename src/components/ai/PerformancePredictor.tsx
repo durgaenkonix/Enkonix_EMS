@@ -4,6 +4,7 @@ import { getDocs, collection } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { TrendingUp, TrendingDown, Target, Brain, AlertTriangle, CheckCircle, BarChart3, Zap } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AgenticInsightsPanel from './AgenticInsightsPanel';
 
 interface Employee {
   id: string;
@@ -315,6 +316,8 @@ const PerformancePredictor: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <AgenticInsightsPanel feature="performance-prediction" employeeId={selectedEmployee} metrics={prediction} />
 
           {/* Action Buttons */}
           <div className="flex gap-4">

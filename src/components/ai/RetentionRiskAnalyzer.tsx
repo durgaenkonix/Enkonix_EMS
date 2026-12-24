@@ -4,6 +4,7 @@ import { getDocs, collection } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { AlertTriangle, TrendingDown, Users, Brain, CheckCircle, BarChart3, Clock, DollarSign, Shield } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AgenticInsightsPanel from './AgenticInsightsPanel';
 
 interface Employee {
   id: string;
@@ -356,6 +357,8 @@ const RetentionRiskAnalyzer: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <AgenticInsightsPanel feature="retention-risk-analysis" employeeId={selectedEmployee} metrics={analysis} />
 
           {/* Action Buttons */}
           <div className="flex gap-4">

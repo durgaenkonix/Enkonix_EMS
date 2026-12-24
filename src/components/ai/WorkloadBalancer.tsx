@@ -4,6 +4,7 @@ import { getDocs, collection } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { Users, TrendingUp, TrendingDown, Target, Brain, AlertTriangle, CheckCircle, BarChart3, Zap } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AgenticInsightsPanel from './AgenticInsightsPanel';
 
 interface Employee {
   id: string;
@@ -322,6 +323,7 @@ const WorkloadBalancer: React.FC = () => {
               Schedule Meeting
             </button>
           </div>
+          <AgenticInsightsPanel feature="workload-balance" department={selectedDepartment === 'all' ? undefined : selectedDepartment} metrics={analysis} />
         </div>
       )}
     </div>

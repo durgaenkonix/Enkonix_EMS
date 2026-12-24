@@ -4,6 +4,7 @@ import { getDocs, collection } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { Heart, TrendingUp, TrendingDown, Minus, Smile, Frown, Meh, Brain, AlertTriangle, CheckCircle, MessageSquare } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AgenticInsightsPanel from './AgenticInsightsPanel';
 
 interface Employee {
   id: string;
@@ -347,6 +348,8 @@ const SentimentAnalyzer: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <AgenticInsightsPanel feature="sentiment-analysis" employeeId={selectedEmployee} metrics={analysis} />
 
           {/* Action Buttons */}
           <div className="flex gap-4">

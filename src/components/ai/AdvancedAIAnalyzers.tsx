@@ -9,6 +9,7 @@ import {
   recommendLearningPath,
 } from "../../lib/aiUtils";
 import { explainAIMetric } from "../../lib/aiClient";
+import AgenticInsightsPanel from "./AgenticInsightsPanel";
 import { Sparkles, Users, Zap, Target, AlertTriangle, BookOpen } from "lucide-react";
 
 type Mode =
@@ -229,12 +230,20 @@ export const AdvancedAIAnalyzer: React.FC<{ mode: Mode }> = ({ mode }) => {
       )}
 
       {result && (
-        <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700">
-          <h3 className="font-semibold text-slate-800 dark:text-white mb-2">Analysis Output</h3>
-          <pre className="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-wrap overflow-x-auto">
-            {JSON.stringify(result, null, 2)}
-          </pre>
-        </div>
+        <>
+          <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+            <h3 className="font-semibold text-slate-800 dark:text-white mb-2">Analysis Output</h3>
+            <pre className="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-wrap overflow-x-auto">
+              {JSON.stringify(result, null, 2)}
+            </pre>
+          </div>
+          <AgenticInsightsPanel
+            feature={mode}
+            employeeId={meta.scope === "employee" ? selectedEmployee : undefined}
+            department={meta.scope === "department" ? selectedDepartment : undefined}
+            metrics={result}
+          />
+        </>
       )}
     </div>
   );

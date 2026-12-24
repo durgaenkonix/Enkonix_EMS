@@ -4,6 +4,7 @@ import { getDocs, collection } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { TrendingUp, TrendingDown, Minus, Calendar, AlertTriangle, CheckCircle, Clock, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AgenticInsightsPanel from './AgenticInsightsPanel';
 
 interface Employee {
   id: string;
@@ -364,6 +365,7 @@ const AttendancePatternAnalyzer: React.FC = () => {
               Create Action Plan
             </button>
           </div>
+          <AgenticInsightsPanel feature="attendance-analysis" employeeId={selectedEmployee} metrics={analysis} />
         </div>
       )}
     </div>

@@ -11,6 +11,25 @@ export interface HRAgentResponse {
 export interface ExplainResponse {
   explanation?: string;
   result?: string;
+  toolsUsed?: string[];
+  mode: string;
+  model: string;
+}
+
+export interface AnalyticsAgentResponse {
+  analysis: string;
+  toolsUsed: string[];
+  mode: string;
+  model: string;
+  disclosure?: string;
+}
+
+export interface ComplaintTriageResponse {
+  sentiment: string;
+  urgency: string;
+  summary: string;
+  recommendedAction?: string;
+  toolsUsed?: string[];
   mode: string;
   model: string;
 }
@@ -55,16 +74,42 @@ export async function explainAIMetric(metric: string, data: unknown): Promise<Ex
   return body;
 }
 
-export async function analyzeComplaintSentimentAI(text: string): Promise<Record<string, unknown>> {
+export async function analyzeComplaintSentimentAI(
+  text: string,
+  options?: { subject?: string; employeeId?: string }
+): Promise<ComplaintTriageResponse> {
   const headers = await getAuthHeaders();
   const res = await fetch("/api/ai/sentiment", {
     method: "POST",
     headers,
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({
+      text,
+      subject: options?.subject,
+      employeeId: options?.employeeId,
+    }),
   });
   const body = await res.json();
   if (!res.ok) {
     throw new Error(body?.error || `Sentiment request failed (${res.status})`);
+  }
+  return body;
+}
+
+export async function runAgenticAnalysis(params: {
+  feature: string;
+  employeeId?: string;
+  department?: string;
+  metrics: unknown;
+}): Promise<AnalyticsAgentResponse> {
+  const headers = await getAuthHeaders();
+  const res = await fetch("/api/ai/analyze-agent", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(params),
+  });
+  const body = await res.json();
+  if (!res.ok) {
+    throw new Error(body?.error || `Analytics agent request failed (${res.status})`);
   }
   return body;
 }

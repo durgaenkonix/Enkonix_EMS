@@ -35,18 +35,27 @@ All backend HTTP endpoints are served by \code{backend/server.mjs} on \code{127.
   \item \textbf{Error Responses}: \code{400} (\code{question is required}), \code{401} (missing/invalid token), \code{403} (inactive user), \code{429} (rate limit), \code{500} (agent failure/timeout).
 \end{itemize}
 
+\subsection{\code{POST /api/ai/analyze-agent}}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Authentication}: Required (\code{Bearer <Firebase ID Token>}).
+  \item \textbf{Timeout}: 25,000\,ms (\code{Promise.race}).
+  \item \textbf{Request Body}: \code{\{ "feature": "salary-optimization", "employeeId": "...", "department": "...", "metrics": \{ ... \} \}}
+  \item \textbf{Response (200 OK)}: Returns \code{analysis}, \code{toolsUsed} (from the 9 LangChain tools), \code{mode} (\code{"langchain-groq"} or \code{"local-tool-fallback"}), \code{model}, and \code{disclosure}.
+  \item \textbf{Error Responses}: \code{400} (\code{feature is required}), \code{401}, \code{403}, \code{429}, \code{500}.
+\end{itemize}
+
 \subsection{\code{POST /api/ai/sentiment}}
 \begin{itemize}[leftmargin=*]
   \item \textbf{Authentication}: Required.
-  \item \textbf{Request Body}: \code{\{ "text": "Complaint or feedback text" \}}
-  \item \textbf{Response (200 OK)}: Returns either Groq JSON analysis (\code{result}, \code{mode: "langchain-groq"}, \code{model}) or local keyword fallback (\code{sentiment}, \code{urgency}, \code{summary}, \code{mode: "local-fallback"}).
+  \item \textbf{Request Body}: \code{\{ "text": "Complaint or feedback text", "subject": "Optional subject", "employeeId": "Optional UID" \}}
+  \item \textbf{Response (200 OK)}: Runs \code{runComplaintTriageAgent} (LangChain tool-calling agent checking \code{faq\_policy\_search}, \code{complaints\_feedback\_read}, and \code{employee\_profile\_read}) and returns \code{sentiment}, \code{urgency}, \code{summary}, \code{recommendedAction}, \code{toolsUsed}, \code{mode}, and \code{model}.
   \item \textbf{Error Responses}: \code{400} (\code{text is required}), \code{401}, \code{403}, \code{429}, \code{500}.
 \end{itemize}
 
 \subsection{\code{POST /api/ai/explain}}
 \begin{itemize}[leftmargin=*]
   \item \textbf{Authentication}: Required.
-  \item \textbf{Request Body}: \code{\{ "metric": "skills-gap", "data": \{ ... \} \}}
-  \item \textbf{Response (200 OK)}: Returns 2--3 sentence Groq narrative (\code{result}) or deterministic fallback (\code{explanation}).
+  \item \textbf{Request Body}: \code{\{ "metric": "skills-gap", "data": \{ ... \}, "employeeId": "Optional UID", "department": "Optional dept" \}}
+  \item \textbf{Response (200 OK)}: Delegates to \code{runAnalyticsAgent} and returns grounded agent synthesis (\code{result}, \code{explanation}, \code{toolsUsed}, \code{mode}, \code{model}).
   \item \textbf{Error Responses}: \code{400} (\code{metric is required}), \code{401}, \code{403}, \code{429}, \code{500}.
 \end{itemize}

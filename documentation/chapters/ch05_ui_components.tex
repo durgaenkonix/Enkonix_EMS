@@ -172,7 +172,7 @@ Includes \textbf{Recruitment} (\code{/recruitment}), \textbf{Onboarding} (\code{
 \end{figure}
 
 \section{AI Analytics Dashboard (\code{/ai-dashboard}) \& HR Chatbot (\code{/Chatbot})}
-\textbf{AI Analytics Dashboard}: Hub displaying 14 deterministic analytics cards (9 dedicated screens + 5 modes in \code{AdvancedAIAnalyzers.tsx} with ``Explain with Groq AI'' button calling \code{/api/ai/explain}).\\
+\textbf{AI Analytics Dashboard}: Hub displaying 14 analytics cards (9 dedicated screens + 5 modes in \code{AdvancedAIAnalyzers.tsx}); each screen pairs deterministic \code{aiUtils.ts} metrics with \code{AgenticInsightsPanel.tsx} calling \code{POST /api/ai/analyze-agent} (and \code{/api/ai/explain}) to invoke LangChain Firestore tools and display grounded insights.\\
 \textbf{HR Chatbot}: Displays \code{HR Assistant Insights} (Proactive Reminder, Conversation Tone, Suggested Topics) above a chat transcript connected to \code{POST /api/ai/agent}. Figure~\ref{fig:ai_chatbot} shows a live verified query invoking \code{leave\_status\_read} and \code{tasks\_progress\_read}.
 
 \begin{figure}[H]

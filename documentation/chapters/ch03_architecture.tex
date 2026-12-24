@@ -48,8 +48,8 @@ The frontend source under \code{src/} is organized by responsibility:
   \item \code{src/pages/}: 35 page-level modules implementing business workflows.
 \end{itemize}
 
-\section{Backend \& HR Agent Architecture (PDF Design vs.\ Implementation)}
-As documented in the \textit{ENKONIX EMS: AI and Agent Progress Report} (24 December 2026) \cite{enkonix_ai_report_2026}, the planned AI architecture centers on a single LangChain + Groq HR agent backed by five permission-checked read-only Firestore tools, while sentiment analysis, score explanation, and deterministic calculations run outside the agent. Inspection of \code{backend/server.mjs}, \code{backend/agent/hrAgent.mjs}, and \code{backend/agent/tools.mjs} confirms that this exact architecture is now implemented in the repository.
+\section{Backend \& LangChain Agentic Architecture}
+The ENKONIX EMS AI architecture uses LangChain + Groq (\code{openai/gpt-oss-120b}) tool-calling agents across all AI-labeled features: the HR Chatbot (\code{POST /api/ai/agent}), all 14 AI Analytics Dashboard modules (\code{POST /api/ai/analyze-agent} and \code{POST /api/ai/explain}), and Complaint Triage (\code{POST /api/ai/sentiment}). \code{backend/agent/tools.mjs} defines 5 core HR tools (\code{createHRAgentTools}) and 4 analytics/triage tools (\code{createAnalyticsAgentTools}), all enforcing \code{resolveScopedUserId} permission checks, with deterministic tool-invocation fallbacks when \code{GROQ\_API\_KEY} is unset.
 
 \begin{figure}[H]
 \centering
@@ -81,9 +81,9 @@ As documented in the \textit{ENKONIX EMS: AI and Agent Progress Report} (24 Dece
   \end{scope}
 
   \node[outside, below=0.6cm of toolsgroup] (out) {
-    \textbf{Handled outside the agent}\\[3pt]
-    $\bullet$ \textbf{Single model call} (\code{/api/ai/sentiment}, \code{/api/ai/explain}): complaint sentiment and explaining scores.\\
-    $\bullet$ \textbf{Deterministic Code} (\code{src/lib/aiUtils.ts}): salary, attendance, performance, retention, workload, smart scheduling, and team conflicts.
+    \textbf{Extended LangChain Agentic Coverage (\code{createAnalyticsAgentTools})}\\[3pt]
+    $\bullet$ \textbf{4 Analytics \& Triage Tools}: \code{employee\_profile\_read}, \code{department\_roster\_read}, \code{complaints\_feedback\_read}, and \code{shift\_schedule\_read}.\\
+    $\bullet$ \textbf{All 14 AI Dashboard Modules + Complaint Triage}: Deterministic metrics in \code{src/lib/aiUtils.ts} are grounded and synthesized by \code{runAnalyticsAgent} (\code{/api/ai/analyze-agent}, \code{/api/ai/explain}) and \code{runComplaintTriageAgent} (\code{/api/ai/sentiment}).
   };
 
   \draw[arr] (user) -- (hragent);
@@ -101,10 +101,10 @@ As documented in the \textit{ENKONIX EMS: AI and Agent Progress Report} (24 Dece
 \toprule
 \textbf{Feature} & \textbf{Verified Architectural Approach} \\
 \midrule
-Chatbot and typed HR questions & Single HR agent (\code{POST /api/ai/agent}) with 5 permission-checked Firestore tools \\
-Complaint sentiment & Single Groq model call (\code{POST /api/ai/sentiment}) with local keyword fallback \\
-Salary, attendance, performance, retention, workload & Deterministic TypeScript formulas in \code{aiUtils.ts} + optional \code{POST /api/ai/explain} \\
-Smart scheduling and team conflicts & Deterministic code in \code{aiUtils.ts} (\code{generateSmartSchedule}, \code{predictTeamConflicts}) \\
+Chatbot and typed HR questions & LangChain HR agent (\code{POST /api/ai/agent}) with 5 permission-checked Firestore tools \\
+Complaint sentiment \& triage & LangChain Complaint Triage agent (\code{POST /api/ai/sentiment}) using \code{faq\_policy\_search}, \code{complaints\_feedback\_read}, and \code{employee\_profile\_read} \\
+Salary, attendance, performance, retention, workload & Deterministic metrics in \code{aiUtils.ts} + LangChain Analytics agent (\code{POST /api/ai/analyze-agent}, \code{POST /api/ai/explain}) \\
+Smart scheduling and team conflicts & Deterministic metrics in \code{aiUtils.ts} + LangChain Analytics agent (\code{shift\_schedule\_read}, \code{department\_roster\_read}) \\
 \bottomrule
 \end{tabularx}
 \end{table}

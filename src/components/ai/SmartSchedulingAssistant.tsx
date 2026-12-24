@@ -4,6 +4,7 @@ import { getDocs, collection } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { Calendar, Clock, Users, Target, Brain, AlertTriangle, CheckCircle, BarChart3, Zap, MapPin, Sunrise, Sun, Sunset } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AgenticInsightsPanel from './AgenticInsightsPanel';
 
 interface Employee {
   id: string;
@@ -339,6 +340,7 @@ const SmartSchedulingAssistant: React.FC = () => {
               </div>
             ))}
           </div>
+          <AgenticInsightsPanel feature="smart-scheduling" department={selectedDepartment} metrics={schedule} />
         </div>
       )}
     </div>
