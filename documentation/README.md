@@ -13,9 +13,9 @@ Ensure a LaTeX distribution (e.g., MiKTeX or TeX Live) with `pdflatex` and `bibt
 
 ```powershell
 cd documentation
-pdflatex -interaction=nonstopmode main.tex
-bibtex main
-pdflatex -interaction=nonstopmode main.tex
-pdflatex -interaction=nonstopmode main.tex
-Copy-Item main.pdf ..\documentation.pdf -Force
+pdflatex -interaction=nonstopmode -jobname=main_out main.tex
+bibtex main_out
+pdflatex -interaction=nonstopmode -jobname=main_out main.tex
+pdflatex -interaction=nonstopmode -jobname=main_out main.tex
+Copy-Item main_out.pdf ..\documentation.pdf -Force
 ```
