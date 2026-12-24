@@ -1,0 +1,36 @@
+\chapter{Functional Modules}
+
+\section{Authentication \& Role-Based Access Control}
+\textbf{Files}: \code{src/store/authStore.ts}, \code{src/lib/rbac.ts}, \code{src/App.tsx}.\\
+\textbf{Purpose}: Authenticates users via Firebase Auth and maps legacy roles (\code{super\_admin}, \code{hr}, \code{manager}, etc.) into two canonical roles: \code{admin} (41 permissions) and \code{employee} (16 permissions).\\
+\textbf{Limitations}: Inactive accounts are blocked on sign-in, but if an admin deactivates an active user mid-session, client-side \code{onAuthStateChanged} only re-checks on reload (Firestore rules block writes immediately).
+
+\section{Workforce Directory \& Attendance}
+\textbf{Files}: \code{ManageEmployes.tsx}, \code{UserManagement.tsx}, \code{Attendance.tsx}, \code{attendancePunch.ts}, \code{attendanceMath.ts}, \code{attendanceUtils.ts}.\\
+\textbf{Operations}: Employee provisioning creates an Auth account via a secondary Firebase App instance (\code{EmployeeProvisioning}), writes \code{employees/\{uid\}}, \code{users/\{uid\}}, \code{chatDirectory/\{uid\}}, \code{onboarding/\{uid\}}, and \code{auditLogs}, and triggers a password reset email. Attendance classifies daily work seconds into \code{Present} ($\ge 9$\,h), \code{Half Day} ($\ge 4.5$\,h), or \code{Absent} ($< 4.5$\,h).\\
+\textbf{Limitations}: \code{generateMonthlySummary} writes \code{totalHours} while \code{Dashboard.tsx} and \code{Attendance.tsx} expect \code{dailyHours}/\code{totalmonthHours} and \code{countedDates}.
+
+\section{Payroll \& Payslip Generation}
+\textbf{Files}: \code{SalaryForm.tsx}, \code{GeneratePayslip.tsx}, \code{UserPayslip.tsx}.\\
+\textbf{Operations}: Computes monthly earnings/deductions from LPA, applies joining-date pro-ration and LOP deductions, stores \code{salary} and \code{salaryDetails} documents, and exports PDFs via \code{html2canvas} + \code{jsPDF}.\\
+\textbf{Limitations}: Inline edit recalculation in \code{GeneratePayslip} omits the $\times 100{,}000$ LPA multiplier; \code{UserPayslip} only lists months already saved in \code{salaryDetails}.
+
+\section{Leave Management}
+\textbf{Files}: \code{LeaveRequestPage.tsx}, \code{LeaveApprovalPage.tsx}.\\
+\textbf{Operations}: Employees submit dated leave requests (\code{leaveManage/\{uid\}\_\{date\}}). Admins review pending requests, enter a mandatory HR comment, and accept (deducting carry-forward/monthly leave or adding LOP) or reject (crediting 1 present day / 8h).
+
+\section{Projects, Tasks, and Org Chart}
+\textbf{Files}: \code{Projects.tsx}, \code{Tasks.tsx}, \code{OrgChart.tsx}.\\
+\textbf{Operations}: Role-gated project/task creation and doubly-linked organizational tree management. \code{Tasks.tsx} currently has broken delete and comment-timestamp handlers.
+
+\section{Talent Lifecycle (Recruitment, Onboarding, Offboarding, Performance, LMS)}
+\textbf{Files}: \code{Recruitment.tsx}, \code{Onboarding.tsx}, \code{MyOnboarding.tsx}, \code{Offboarding.tsx}, \code{Performance.tsx}, \code{MyPerformance.tsx}, \code{Training.tsx}, \code{MyTraining.tsx}.\\
+\textbf{Operations}: Full lifecycle from job openings/applicants to onboarding checklists, quarterly OKR reviews with self-assessments, LMS course enrollments, and exit clearance with account deactivation.
+
+\section{AI Analytics \& HR Agent}
+\textbf{Files}: \code{AIDashboard.tsx}, \code{AdvancedAIAnalyzers.tsx}, \code{aiUtils.ts}, \code{aiClient.ts}, \code{Chatbot.tsx}, \code{backend/agent/*}.\\
+\textbf{Operations}: 14 deterministic client-side analyzers (zero \code{Math.random()} calls) paired with \code{/api/ai/explain} and \code{/api/ai/agent} (5 read-only Firestore tools). \textbf{Limitation}: Bottom 3 action buttons on the 9 dedicated AI tool views have no click handlers.
+
+\section{Communication, Governance \& System Administration}
+\textbf{Files}: \code{ChatMeetingPage.tsx}, \code{Voting.tsx}, \code{ComplaintManagement.tsx}, \code{BugReportPage.tsx}, \code{OfficeIPConfig.tsx}, \code{CheckDevice.tsx}, \code{AuditLogs.tsx}, \code{Settings.tsx}.\\
+\textbf{Operations}: Real-time messaging, polls, issue triage, office IP allowlisting, login device auditing, and system settings.

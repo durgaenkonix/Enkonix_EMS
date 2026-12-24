@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ENKONIX EMS — local emulator seed (two roles: admin | employee).
  * Uses Firebase Admin SDK against local emulators only (trusted backend).
  */
@@ -19,6 +19,7 @@ const auth = getAuth();
 export const ACCOUNTS = [
   { email: process.env.SEED_ADMIN_EMAIL || 'hr@enkonix.in', password: process.env.SEED_ADMIN_PASSWORD || 'password123', role: 'admin', name: 'HR Admin' },
   { email: process.env.SEED_EMPLOYEE_EMAIL || 'emp.rbac@enkonix.com', password: process.env.SEED_EMPLOYEE_PASSWORD || 'password123', role: 'employee', name: 'RBAC Employee' },
+  { email: process.env.SEED_SECOND_EMPLOYEE_EMAIL || 'mgr.rbac@enkonix.com', password: process.env.SEED_EMPLOYEE_PASSWORD || 'password123', role: 'employee', name: 'Second RBAC Employee' },
 ];
 
 async function seedAccount({ email, password, role, name }) {

@@ -132,74 +132,74 @@ export default function Recruitment() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Briefcase className="h-7 w-7 text-purple-600" />
+        <Briefcase className="h-7 w-7 text-brand-600" />
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Recruitment / ATS</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Recruitment / ATS</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Manage job openings and track applicants through hiring stages.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <form onSubmit={createJob} className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 space-y-3">
-          <h2 className="font-semibold text-gray-900 dark:text-white">New Job Opening</h2>
+        <form onSubmit={createJob} className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 space-y-3">
+          <h2 className="font-semibold text-slate-900 dark:text-white">New Job Opening</h2>
           <input type="text" value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} placeholder="Job title" required
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
           <div className="grid grid-cols-2 gap-2">
             <input type="text" value={jobDept} onChange={(e) => setJobDept(e.target.value)} placeholder="Department"
-              className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+              className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
             <input type="text" value={jobLoc} onChange={(e) => setJobLoc(e.target.value)} placeholder="Location"
-              className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+              className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
           </div>
-          <button type="submit" className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-sm font-medium">
+          <button type="submit" className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium">
             <Plus className="h-4 w-4" /> Create Opening
           </button>
         </form>
 
-        <form onSubmit={addApplicant} className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 space-y-3">
-          <h2 className="font-semibold text-gray-900 dark:text-white">Add Candidate</h2>
+        <form onSubmit={addApplicant} className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 space-y-3">
+          <h2 className="font-semibold text-slate-900 dark:text-white">Add Candidate</h2>
           <input type="text" value={appName} onChange={(e) => setAppName(e.target.value)} placeholder="Candidate name" required
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
           <div className="grid grid-cols-2 gap-2">
             <input type="email" value={appEmail} onChange={(e) => setAppEmail(e.target.value)} placeholder="Email" required
-              className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+              className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
             <input type="text" value={appJob} onChange={(e) => setAppJob(e.target.value)} placeholder="Role / Opening" required
-              className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+              className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
           </div>
-          <button type="submit" className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium">
+          <button type="submit" className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium">
             <Plus className="h-4 w-4" /> Add Candidate
           </button>
         </form>
       </div>
 
-      {loading && <div className="text-gray-500">Loading recruitment pipeline...</div>}
+      {loading && <div className="text-slate-500">Loading recruitment pipeline...</div>}
       {error && <div className="p-4 bg-red-50 text-red-700 rounded-lg">{error}</div>}
 
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-5">
-        <h2 className="font-semibold text-gray-900 dark:text-white mb-3">Open Positions ({jobs.length})</h2>
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow p-5">
+        <h2 className="font-semibold text-slate-900 dark:text-white mb-3">Open Positions ({jobs.length})</h2>
         {jobs.length === 0 ? (
-          <p className="text-sm text-gray-500">No job openings yet.</p>
+          <p className="text-sm text-slate-500">No job openings yet.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {jobs.map((j) => (
-              <div key={j.id} className="p-3 rounded-lg border dark:border-gray-700">
-                <div className="font-medium text-gray-900 dark:text-white">{j.title}</div>
-                <div className="text-xs text-gray-500">{j.department} • {j.location}</div>
+              <div key={j.id} className="p-3 rounded-lg border dark:border-slate-700">
+                <div className="font-medium text-slate-900 dark:text-white">{j.title}</div>
+                <div className="text-xs text-slate-500">{j.department} • {j.location}</div>
               </div>
             ))}
           </div>
         )}
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 overflow-x-auto">
-        <h2 className="font-semibold text-gray-900 dark:text-white mb-3">Candidates ({applicants.length})</h2>
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 overflow-x-auto">
+        <h2 className="font-semibold text-slate-900 dark:text-white mb-3">Candidates ({applicants.length})</h2>
         {applicants.length === 0 ? (
-          <p className="text-sm text-gray-500">No candidates yet.</p>
+          <p className="text-sm text-slate-500">No candidates yet.</p>
         ) : (
           <table className="w-full text-sm text-left">
             <thead>
-              <tr className="border-b dark:border-gray-700 text-gray-500">
+              <tr className="border-b dark:border-slate-700 text-slate-500">
                 <th className="py-2 pr-4">Name</th>
                 <th className="py-2 pr-4">Email</th>
                 <th className="py-2 pr-4">Role</th>
@@ -208,15 +208,15 @@ export default function Recruitment() {
             </thead>
             <tbody>
               {applicants.map((a) => (
-                <tr key={a.id} className="border-b dark:border-gray-700">
+                <tr key={a.id} className="border-b dark:border-slate-700">
                   <td className="py-2 pr-4 font-medium dark:text-white">{a.name}</td>
-                  <td className="py-2 pr-4 text-gray-500">{a.email}</td>
-                  <td className="py-2 pr-4 dark:text-gray-300">{a.jobTitle}</td>
+                  <td className="py-2 pr-4 text-slate-500">{a.email}</td>
+                  <td className="py-2 pr-4 dark:text-slate-300">{a.jobTitle}</td>
                   <td className="py-2">
                     <select
                       value={a.stage}
                       onChange={(e) => updateStage(a.id, e.target.value)}
-                      className="px-2 py-1 text-xs border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white capitalize"
+                      className="px-2 py-1 text-xs border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-white capitalize"
                     >
                       {STAGES.map((s) => (
                         <option key={s} value={s}>{s}</option>

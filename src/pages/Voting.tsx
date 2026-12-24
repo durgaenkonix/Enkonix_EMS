@@ -16,15 +16,14 @@ interface Poll {
 }
 
 const COLORS = [
-  'bg-blue-500',
+  'bg-brand-500',
   'bg-green-500',
-  'bg-pink-500',
-  'bg-yellow-500',
-  'bg-purple-500',
-  'bg-indigo-500',
+  'bg-brand-500',
+  'bg-amber-500',
+  'bg-brand-500',
+  'bg-brand-500',
   'bg-red-500',
 ];
-const EMOJIS = ['🔵','🟢','💗','💛','💜','🟣','🔴'];
 
 // Helper to get initials from name
 function getInitials(name: string) {
@@ -181,13 +180,13 @@ const VotingPage: React.FC = () => {
 
   // UI for creating a poll
   const renderCreatePoll = () => (
-    <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md rounded-2xl shadow-2xl p-8 mb-10 max-w-xl mx-auto border border-blue-100 dark:border-gray-700 animate-fade-in">
-      <h2 className="text-2xl font-bold mb-6 text-blue-700 dark:text-blue-300">Create Voting</h2>
+    <div className="bg-white/70 dark:bg-slate-800/70 backdrop-blur-md rounded-2xl shadow-xs p-8 mb-10 max-w-xl mx-auto border border-brand-100 dark:border-slate-700 animate-fade-in">
+      <h2 className="text-2xl font-bold mb-6 text-brand-700 dark:text-brand-300">Create Voting</h2>
       <div className="mb-4">
         <label className="block text-sm font-medium mb-1">Question</label>
         <input
           type="text"
-          className="w-full p-3 border rounded-lg mb-2 dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-blue-400"
+          className="w-full p-3 border rounded-lg mb-2 dark:bg-slate-900 dark:text-white focus:ring-2 focus:ring-brand-400"
           value={newQuestion}
           onChange={e => setNewQuestion(e.target.value)}
         />
@@ -198,7 +197,7 @@ const VotingPage: React.FC = () => {
           <div key={i} className="flex gap-2 mb-2">
             <input
               type="text"
-              className="flex-1 p-3 border rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-blue-400"
+              className="flex-1 p-3 border rounded-lg dark:bg-slate-900 dark:text-white focus:ring-2 focus:ring-brand-400"
               value={opt}
               onChange={e => {
                 const arr = [...newOptions];
@@ -216,7 +215,7 @@ const VotingPage: React.FC = () => {
           </div>
         ))}
         <button
-          className="px-3 py-1 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+          className="px-3 py-1 bg-brand-500 text-white rounded-lg hover:bg-brand-600"
           onClick={() => setNewOptions([...newOptions, ''])}
           type="button"
         >Add Option</button>
@@ -229,7 +228,7 @@ const VotingPage: React.FC = () => {
           disabled={submitting}
         >{submitting ? 'Creating...' : 'Create Poll'}</button>
         <button
-          className="px-5 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg font-semibold shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition"
+          className="px-5 py-2 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white rounded-lg font-semibold shadow hover:bg-slate-300 dark:hover:bg-slate-600 transition"
           onClick={() => setCreating(false)}
           type="button"
         >Cancel</button>
@@ -251,19 +250,17 @@ const VotingPage: React.FC = () => {
     const totalVotes = poll.totalVotes ?? optionCounts.reduce((a, b) => a + b, 0);
     const showResult = showResults[poll.id] || !!userVote || isHROrAdmin;
     return (
-      <div key={poll.id} className="relative group bg-white/90 dark:bg-gray-900/90 rounded-2xl shadow-xl p-4 sm:p-8 mb-8 sm:mb-12 w-full border border-gray-200 dark:border-gray-700 backdrop-blur-md transition-transform duration-300 hover:scale-[1.03] hover:shadow-2xl animate-slide-in">
-        {/* Confetti animation */}
+      <div key={poll.id} className="relative group bg-white/90 dark:bg-slate-900/90 rounded-2xl shadow-xs p-4 sm:p-8 mb-8 sm:mb-12 w-full border border-slate-200 dark:border-slate-700 backdrop-blur-md transition-transform duration-300 hover:scale-[1.03] hover:shadow-xs animate-slide-in">
+        {/* Vote recorded indicator */}
         {confetti === poll.id && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 animate-fade-in">
-            <span className="text-5xl sm:text-6xl animate-bounce">🎉</span>
-            <span className="text-5xl sm:text-6xl animate-bounce delay-200">🎊</span>
-            <span className="text-5xl sm:text-6xl animate-bounce delay-500">🥳</span>
+          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold z-20">
+            Vote recorded
           </div>
         )}
         {/* Delete button for HR/admins only */}
         {isHROrAdmin && (
           <button
-            className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-blue-400 z-30 tooltip"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-brand-400 z-30 tooltip"
             onClick={() => handleDeletePoll(poll.id)}
             aria-label="Delete poll"
             disabled={submitting}
@@ -272,8 +269,8 @@ const VotingPage: React.FC = () => {
             <Trash2 className="w-5 h-5" />
           </button>
         )}
-        <h3 className="text-lg sm:text-2xl font-extrabold mb-4 text-gray-900 dark:text-white flex items-center gap-2 drop-shadow">
-          <UserCircle2 className="w-7 h-7 sm:w-8 sm:h-8 text-blue-400" />
+        <h3 className="text-lg sm:text-2xl font-extrabold mb-4 text-slate-900 dark:text-white flex items-center gap-2 drop-shadow">
+          <UserCircle2 className="w-7 h-7 sm:w-8 sm:h-8 text-brand-400" />
           {poll.question}
         </h3>
         <div className="mb-6 grid gap-3 sm:gap-4">
@@ -283,32 +280,32 @@ const VotingPage: React.FC = () => {
               <button
                 key={i}
                 className={`w-full text-left px-4 sm:px-6 py-3 sm:py-4 rounded-xl border transition-all font-semibold text-base sm:text-lg flex items-center gap-3 shadow-sm relative overflow-hidden backdrop-blur-md
-                  ${isUserVote ? 'ring-2 ring-blue-500 bg-blue-50 dark:bg-blue-900/40 border-blue-300 dark:border-blue-700 scale-[1.01]' : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 hover:scale-[1.01]'}`}
+                  ${isUserVote ? 'ring-2 ring-brand-500 bg-brand-50 dark:bg-brand-900/40 border-brand-300 dark:border-brand-700 scale-[1.01]' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:scale-[1.01]'}`}
                 disabled={!!userVote || submitting}
                 onClick={() => handleVote(poll.id, opt)}
               >
-                <span className="flex-1 text-gray-900 dark:text-white">{opt}</span>
-                {isUserVote && <span className="ml-2 text-blue-600 font-bold animate-pulse flex items-center gap-1"><PartyPopper className="w-5 h-5" /> <span className="hidden xs:inline">Your Vote</span></span>}
+                <span className="flex-1 text-slate-900 dark:text-white">{opt}</span>
+                {isUserVote && <span className="ml-2 text-brand-600 font-bold animate-pulse flex items-center gap-1"><PartyPopper className="w-5 h-5" /> <span className="hidden xs:inline">Your Vote</span></span>}
               </button>
             );
           })}
         </div>
-        <div className="mb-3 text-xs font-semibold text-blue-700 dark:text-blue-300">
+        <div className="mb-3 text-xs font-semibold text-brand-700 dark:text-brand-300">
           Total Members Voted: {totalVotes}
         </div>
         {showResult && totalVotes > 0 && (
           <div className="mb-4 sm:mb-6">
-            <h4 className="font-semibold mb-2 sm:mb-3 text-gray-900 dark:text-white">Results</h4>
+            <h4 className="font-semibold mb-2 sm:mb-3 text-slate-900 dark:text-white">Results</h4>
             <div className="space-y-2">
               {poll.options.map((opt, i) => {
                 return (
                   <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
-                    <span className="w-full sm:w-32 truncate text-gray-700 dark:text-gray-200">{opt}</span>
-                    <span className="text-xs text-gray-400">{optionCounts[i]} votes</span>
-                    <span className="text-base font-bold text-blue-700 dark:text-blue-300">{optionCounts[i]}</span>
-                    <div className="flex-1 w-full sm:w-auto bg-gray-200 dark:bg-gray-700 rounded h-3 overflow-hidden ml-0 sm:ml-2">
+                    <span className="w-full sm:w-32 truncate text-slate-700 dark:text-slate-200">{opt}</span>
+                    <span className="text-xs text-slate-400">{optionCounts[i]} votes</span>
+                    <span className="text-base font-bold text-brand-700 dark:text-brand-300">{optionCounts[i]}</span>
+                    <div className="flex-1 w-full sm:w-auto bg-slate-200 dark:bg-slate-700 rounded h-3 overflow-hidden ml-0 sm:ml-2">
                       <div
-                        className="h-3 rounded transition-all duration-700 bg-blue-400"
+                        className="h-3 rounded transition-all duration-700 bg-brand-400"
                         style={{ width: (totalVotes > 0 ? (optionCounts[i] / totalVotes) * 100 : 0) + '%' }}
                       ></div>
                     </div>
@@ -320,12 +317,12 @@ const VotingPage: React.FC = () => {
         )}
         {!userVote && !showResult && (
           <button
-            className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg mb-2 font-semibold hover:bg-blue-50 dark:hover:bg-blue-900 transition focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg mb-2 font-semibold hover:bg-brand-50 dark:hover:bg-brand-900 transition focus:outline-none focus:ring-2 focus:ring-brand-400"
             onClick={() => setShowResults(r => ({ ...r, [poll.id]: true }))}
           >See Results</button>
         )}
         {userVote && (
-          <div className="mt-3 inline-flex bg-blue-500 text-white px-4 py-1.5 rounded-full shadow font-semibold text-sm items-center gap-2 animate-fade-in">
+          <div className="mt-3 inline-flex bg-brand-500 text-white px-4 py-1.5 rounded-full shadow font-semibold text-sm items-center gap-2 animate-fade-in">
             <PartyPopper className="w-4 h-4" /> Thank you for voting!
           </div>
         )}
@@ -339,26 +336,26 @@ const VotingPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-gray-100 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-blue-950 font-sans overflow-x-hidden">
+    <div className="relative min-h-screen bg-white dark:bg-dark-surface font-sans overflow-x-hidden">
       {/* Creative background pattern */}
       <svg className="absolute left-0 top-0 w-full h-40 md:h-64 opacity-20 pointer-events-none select-none" viewBox="0 0 1440 320"><path fill="#3b82f6" fillOpacity="0.2" d="M0,160L60,170.7C120,181,240,203,360,197.3C480,192,600,160,720,133.3C840,107,960,85,1080,101.3C1200,117,1320,171,1380,197.3L1440,224L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path></svg>
-      <div className="sticky top-0 z-40 flex items-center mb-8 w-full max-w-2xl mx-auto bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg rounded-b-2xl shadow-lg px-2 sm:px-4 py-3 gap-2 border-b border-gray-200 dark:border-gray-700 animate-fade-in">
+      <div className="sticky top-0 z-40 flex items-center mb-8 w-full max-w-2xl mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg rounded-b-2xl shadow-sm px-2 sm:px-4 py-3 gap-2 border-b border-slate-200 dark:border-slate-700 animate-fade-in">
         <button
-          className="mr-2 sm:mr-4 px-2 sm:px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="mr-2 sm:mr-4 px-2 sm:px-3 py-2 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white rounded-lg shadow hover:bg-slate-300 dark:hover:bg-slate-600 transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-brand-400"
           onClick={() => navigate(-1)}
         >
           <ArrowLeft className="w-5 h-5" /> <span className="hidden sm:inline">Back</span>
         </button>
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-blue-700 dark:text-blue-300 drop-shadow flex-1 text-center tracking-tight">🗳️ Voting & Polls</h1>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-700 dark:text-brand-300 drop-shadow flex-1 text-center tracking-tight">Voting & Polls</h1>
         <div className="hidden sm:flex gap-2">
         {isHROrAdmin && (
           <>
             <button
-              className="px-4 py-2 bg-blue-500 text-white rounded-lg shadow font-semibold hover:bg-blue-600 active:scale-95 transition flex items-center gap-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="px-4 py-2 bg-brand-500 text-white rounded-lg shadow font-semibold hover:bg-brand-600 active:scale-95 transition flex items-center gap-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-brand-400"
               onClick={handleCreateVotingClick}
             >Create Voting</button>
             <button
-              className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-blue-600 dark:text-blue-300 rounded-lg shadow font-semibold hover:bg-blue-50 dark:hover:bg-blue-900 active:scale-95 transition flex items-center gap-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-300 rounded-lg shadow font-semibold hover:bg-brand-50 dark:hover:bg-brand-900 active:scale-95 transition flex items-center gap-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-brand-400"
               onClick={handleDeletePastPolls}
               disabled={deletingPast}
               title="Delete all polls created before today"
@@ -372,7 +369,7 @@ const VotingPage: React.FC = () => {
       {/* Floating action button for mobile — admins only (BUG-002) */}
       {isHROrAdmin && (
         <button
-          className="fixed bottom-6 right-6 z-50 sm:hidden bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg p-4 flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-blue-400 animate-fade-in"
+          className="fixed bottom-6 right-6 z-50 sm:hidden bg-brand-600 hover:bg-brand-700 text-white rounded-full shadow-sm p-4 flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-brand-400 animate-fade-in"
           onClick={handleCreateVotingClick}
           aria-label="Create Voting"
         >
@@ -380,21 +377,21 @@ const VotingPage: React.FC = () => {
         </button>
       )}
       {creating && isHROrAdmin && renderCreatePoll()}
-      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 max-w-2xl mx-auto text-blue-700 dark:text-blue-300 tracking-tight px-2">Active Polls</h2>
-      {polls.length === 0 && <div className="text-gray-500 text-center">No polls yet.</div>}
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 max-w-2xl mx-auto text-brand-700 dark:text-brand-300 tracking-tight px-2">Active Polls</h2>
+      {polls.length === 0 && <div className="text-slate-500 text-center">No polls yet.</div>}
       <div className="space-y-10 w-full max-w-2xl mx-auto px-2 sm:px-0">
         {polls.map((poll, idx) => (
           <div key={poll.id} className="animate-slide-in">
             {renderPoll(poll)}
-            {idx < polls.length - 1 && <div className="h-px bg-gray-200 dark:bg-gray-700 rounded-full my-6 opacity-80" />}
+            {idx < polls.length - 1 && <div className="h-px bg-slate-200 dark:bg-slate-700 rounded-full my-6 opacity-80" />}
           </div>
         ))}
       </div>
       {/* Sticky bottom bar for actions on mobile — admins only (BUG-002) */}
       {isHROrAdmin && (
-        <div className="fixed bottom-0 left-0 w-full z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-700 flex sm:hidden justify-center gap-4 py-2 px-2 animate-fade-in">
+        <div className="fixed bottom-0 left-0 w-full z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-700 flex sm:hidden justify-center gap-4 py-2 px-2 animate-fade-in">
           <button
-            className="flex-1 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-blue-600 dark:text-blue-300 rounded-lg shadow font-semibold hover:bg-blue-50 dark:hover:bg-blue-900 active:scale-95 transition focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-300 rounded-lg shadow font-semibold hover:bg-brand-50 dark:hover:bg-brand-900 active:scale-95 transition focus:outline-none focus:ring-2 focus:ring-brand-400"
             onClick={handleDeletePastPolls}
             disabled={deletingPast}
           >

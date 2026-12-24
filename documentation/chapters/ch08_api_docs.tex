@@ -1,0 +1,52 @@
+\chapter{API Documentation}
+
+All backend HTTP endpoints are served by \code{backend/server.mjs} on \code{127.0.0.1:8787} (configurable via \code{AI\_BACKEND\_PORT}) and proxied from the Vite dev server under \code{/api/*}. Protected endpoints require a Firebase ID token in \code{Authorization: Bearer <token>}, verified via \code{verifyCallerToken()} in \code{backend/firebaseAdmin.mjs}, and enforce an in-memory per-user/IP rate limit of \textbf{30 requests per 60 seconds} (HTTP 429 on breach).
+
+\section{Endpoints Overview}
+
+\subsection{\code{GET /api/health}}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Authentication}: None (public health probe).
+  \item \textbf{Response (200 OK)}:
+\begin{lstlisting}[language=Java]
+{
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "groqConfigured": true
+}
+\end{lstlisting}
+\end{itemize}
+
+\subsection{\code{POST /api/ai/agent}}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Authentication}: Required (\code{Bearer <Firebase ID Token>}). Inactive accounts receive \code{403 Account is inactive}.
+  \item \textbf{Timeout}: 25,000\,ms (\code{Promise.race}).
+  \item \textbf{Request Body}: \code{\{ "question": "What is my leave balance?" \}}
+  \item \textbf{Response (200 OK)}:
+\begin{lstlisting}[language=Java]
+{
+  "answer": "Your leave balance: ...",
+  "toolsUsed": ["leave_status_read"],
+  "mode": "langchain-groq",
+  "model": "openai/gpt-oss-120b",
+  "disclosure": "Processed by ENKONIX HR Agent (...) using read-only permission-checked tools."
+}
+\end{lstlisting}
+  \item \textbf{Error Responses}: \code{400} (\code{question is required}), \code{401} (missing/invalid token), \code{403} (inactive user), \code{429} (rate limit), \code{500} (agent failure/timeout).
+\end{itemize}
+
+\subsection{\code{POST /api/ai/sentiment}}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Authentication}: Required.
+  \item \textbf{Request Body}: \code{\{ "text": "Complaint or feedback text" \}}
+  \item \textbf{Response (200 OK)}: Returns either Groq JSON analysis (\code{result}, \code{mode: "langchain-groq"}, \code{model}) or local keyword fallback (\code{sentiment}, \code{urgency}, \code{summary}, \code{mode: "local-fallback"}).
+  \item \textbf{Error Responses}: \code{400} (\code{text is required}), \code{401}, \code{403}, \code{429}, \code{500}.
+\end{itemize}
+
+\subsection{\code{POST /api/ai/explain}}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Authentication}: Required.
+  \item \textbf{Request Body}: \code{\{ "metric": "skills-gap", "data": \{ ... \} \}}
+  \item \textbf{Response (200 OK)}: Returns 2--3 sentence Groq narrative (\code{result}) or deterministic fallback (\code{explanation}).
+  \item \textbf{Error Responses}: \code{400} (\code{metric is required}), \code{401}, \code{403}, \code{429}, \code{500}.
+\end{itemize}

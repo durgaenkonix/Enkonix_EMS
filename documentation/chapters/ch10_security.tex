@@ -1,0 +1,20 @@
+\chapter{Security and Access Control}
+
+\section{Authentication and Two-Role RBAC}
+ENKONIX EMS enforces a strict two-role model (\code{admin} and \code{employee}):
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Authoritative Role Lookup}: Both \code{authStore.ts} (client) and \code{firebaseAdmin.mjs} (backend) read \code{users/\{uid\}.role} rather than trusting email domains or client-supplied claims. Legacy roles (\code{manager}, \code{hr}, \code{super\_admin}, etc.) normalize to \code{employee} or \code{admin} via \code{LEGACY\_ROLE\_MAP}.
+  \item \textbf{Client Route Guards}: \code{ProtectedRoute} in \code{App.tsx} checks \code{canAccessRoute(userData?.role, user?.email, path)} and redirects unauthorized users to \code{/}.
+  \item \textbf{Server-Side Firestore Rules}: \code{firestore.rules} (472 lines) uses default-deny posture, \code{isAdmin()}, \code{isSelf(uid)}, and \code{isOwnId(docId)} helpers. Employees cannot elevate their own role, read other users' salaries/leaves, create projects, edit \code{orgChart}, or read/write \code{auditLogs}.
+  \item \textbf{Backend Token \& Scope Enforcement}: \code{verifyCallerToken()} validates the Firebase ID token; \code{resolveScopedUserId()} in \code{backend/agent/tools.mjs} blocks employees from querying any \code{employeeId} other than their own \code{uid}.
+\end{itemize}
+
+\section{Password Handling \& Session Management}
+Passwords are managed by Firebase Authentication. New employees provisioned via \code{ManageEmployes} or \code{Settings} receive a 24-character random temporary password and a \code{sendPasswordResetEmail()} link. \code{Settings.tsx} requires \code{reauthenticateWithCredential()} before calling \code{updatePassword()}.
+
+\section{Verified Security Limitations}
+\begin{itemize}[leftmargin=*]
+  \item \code{AdminSetup.tsx} does not check if an admin already exists before allowing form submission (relies on route removal/warning).
+  \item \code{OfficeIPConfig.tsx} and \code{CheckDevice.tsx} check exact string membership (\code{ipList.includes(ip)}) rather than expanding CIDR ranges.
+  \item \code{Attendance.tsx} attempts to read the entire \code{attendance} and \code{attendanceSummary} collections without a \code{where('userId', '==', uid)} filter for employees, relying on Firestore rules to reject unauthorized reads.
+\end{itemize}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../lib/firebase";
+import { askHRAgent } from "../lib/aiClient";
 
 interface FaqItem {
   question: string;
@@ -12,6 +13,8 @@ interface Message {
   from: "user" | "bot";
   text?: string;
   html?: string;
+  toolsUsed?: string[];
+  mode?: string;
 }
 
 function sanitizeHtml(html: string): string {
@@ -49,20 +52,22 @@ function AIChatbotPanel({ messages, faqData }: { messages: Message[]; faqData: F
   const topFaqs = faqData.slice(0, 3);
 
   return (
-    <div className="mb-4 bg-gradient-to-br from-purple-50 via-blue-50 to-yellow-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-4">
-      <h3 className="font-bold text-purple-700 dark:text-purple-300 mb-2 flex items-center gap-2"><span>🤖</span>AI Chatbot Insights</h3>
+        <div className="mb-4 bg-white dark:bg-dark-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs p-5">
+      <h3 className="font-semibold text-sm text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+        HR Assistant Insights
+      </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <h4 className="font-semibold text-blue-700 dark:text-blue-300 mb-1 text-xs flex items-center gap-1">🔔 Proactive Reminder</h4>
-          {leaveReminder ? <div className="text-xs text-gray-700 dark:text-gray-200">{leaveReminder}</div> : <div className="text-xs text-gray-400">No reminders</div>}
+          <h4 className="font-semibold text-slate-700 dark:text-slate-300 mb-1 text-xs">Proactive Reminder</h4>
+          {leaveReminder ? <div className="text-xs text-slate-600 dark:text-slate-400">{leaveReminder}</div> : <div className="text-xs text-slate-400">No reminders</div>}
         </div>
         <div>
-          <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">😟 Sentiment</h4>
-          {negative ? <div className="text-xs text-red-600">User seems frustrated. Offer help or escalate.</div> : <div className="text-xs text-gray-400">All good!</div>}
+          <h4 className="font-semibold text-slate-700 dark:text-slate-300 mb-1 text-xs">Conversation Tone</h4>
+          {negative ? <div className="text-xs text-rose-600">User seems frustrated. Offer help or escalate.</div> : <div className="text-xs text-slate-500">Normal</div>}
         </div>
         <div>
-          <h4 className="font-semibold text-green-700 dark:text-green-300 mb-1 text-xs flex items-center gap-1">💡 FAQ Suggestions</h4>
-          <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
+          <h4 className="font-semibold text-slate-700 dark:text-slate-300 mb-1 text-xs">Suggested Topics</h4>
+          <ul className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
             {topFaqs.map((faq, i) => <li key={i}>{faq.question}</li>)}
           </ul>
         </div>
@@ -101,13 +106,34 @@ const Chatbot: React.FC = () => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
+  const [asking, setAsking] = useState(false);
 
-    const userMessage: Message = { from: "user", text: input };
-    const botResponse = getBotResponse(input);
-    setMessages((prev) => [...prev, userMessage, botResponse]);
+  const handleSend = async () => {
+    const question = input.trim();
+    if (!question || asking) return;
+
+    const userMessage: Message = { from: "user", text: question };
+    setMessages((prev) => [...prev, userMessage]);
     setInput("");
+    setAsking(true);
+
+    try {
+      const agentRes = await askHRAgent(question);
+      setMessages((prev) => [
+        ...prev,
+        {
+          from: "bot",
+          text: agentRes.answer,
+          toolsUsed: agentRes.toolsUsed,
+          mode: `${agentRes.model} (${agentRes.mode})`,
+        },
+      ]);
+    } catch {
+      const botResponse = getBotResponse(question);
+      setMessages((prev) => [...prev, botResponse]);
+    } finally {
+      setAsking(false);
+    }
   };
 
   const getBotResponse = (question: string): Message => {
@@ -138,29 +164,29 @@ const Chatbot: React.FC = () => {
     <div className="max-w-2xl mx-auto p-4">
       <AIChatbotPanel messages={messages} faqData={faqData} />
       <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold text-center flex-1">Enkonix AI Chatbot</h1>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Enkonix AI Assistant</h1>
         <a
           href="/Faqadmin"
-          className="ml-4 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition-all text-sm font-semibold"
+          className="ml-4 bg-brand-600 hover:bg-brand-700 text-white px-3.5 py-2 rounded-lg transition-colors text-xs font-semibold"
           style={{ whiteSpace: 'nowrap' }}
         >
           FAQ Admin
         </a>
       </div>
       {loading && (
-        <div className="text-center text-blue-600 animate-pulse mb-2">Loading FAQ data...</div>
+        <div className="text-center text-brand-600 animate-pulse mb-2">Loading FAQ data...</div>
       )}
       {error && (
         <div className="text-center text-red-600 mb-2">{error}</div>
       )}
-      <div className="border rounded-lg h-[500px] overflow-y-auto p-4 flex flex-col gap-3 bg-gray-50">
+      <div className="border rounded-lg h-[500px] overflow-y-auto p-4 flex flex-col gap-3 bg-slate-50">
         {messages.map((msg, idx) => (
           <div
             key={idx}
             className={`max-w-[70%] p-2 rounded-lg text-sm ${
               msg.from === "user"
-                ? "bg-blue-500 text-white self-end"
-                : "bg-white text-gray-800 self-start border"
+                ? "bg-brand-500 text-white self-end"
+                : "bg-white text-slate-800 self-start border"
             }`}
             tabIndex={0}
             aria-label={msg.from === "user" ? "User message" : "Bot message"}
@@ -168,12 +194,34 @@ const Chatbot: React.FC = () => {
             {msg.html ? (
               <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(msg.html) }} />
             ) : (
-              msg.text
+              <div
+                className="whitespace-pre-wrap"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeHtml(
+                    String(msg.text || "")
+                      .replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+                  ),
+                }}
+              />
+            )}
+            {msg.toolsUsed && msg.toolsUsed.length > 0 && (
+              <div className="mt-1.5 pt-1 border-t border-slate-200 text-[10px] text-slate-500">
+                Tools: {msg.toolsUsed.join(", ")}
+              </div>
             )}
           </div>
         ))}
+        {asking && (
+          <div className="self-start text-xs text-slate-500 italic">HR Agent is thinking...</div>
+        )}
         <div ref={chatEndRef} />
       </div>
+      <p className="mt-2 text-[11px] text-slate-500">
+        AI answers are generated using read-only, permission-checked HR tools (FAQ, attendance, leave, tasks, learning). Only your question and authorized HR context are processed.
+      </p>
 
       <div className="mt-4 flex gap-2">
         <input
@@ -190,7 +238,7 @@ const Chatbot: React.FC = () => {
         />
         <button
           onClick={handleSend}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700"
           disabled={loading || !input.trim()}
           aria-label="Send message"
         >

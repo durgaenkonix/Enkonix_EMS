@@ -58,13 +58,13 @@ const PerformancePredictor: React.FC = () => {
 
   const getPerformanceColor = (score: number) => {
     if (score >= 80) return 'text-green-600';
-    if (score >= 60) return 'text-yellow-600';
+    if (score >= 60) return 'text-amber-600';
     return 'text-red-600';
   };
 
   const getConfidenceColor = (confidence: number) => {
     if (confidence >= 80) return 'text-green-600';
-    if (confidence >= 60) return 'text-yellow-600';
+    if (confidence >= 60) return 'text-amber-600';
     return 'text-red-600';
   };
 
@@ -83,17 +83,17 @@ const PerformancePredictor: React.FC = () => {
   const departments = [...new Set(employees.map(emp => emp.department))];
 
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-gradient-to-br from-orange-50 to-red-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 mb-6">
+    <div className="max-w-6xl mx-auto p-6 bg-slate-50 dark:bg-slate-900/50 dark:from-slate-900 dark:to-slate-800 min-h-screen">
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xs p-6 mb-6">
         <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 bg-gradient-to-r from-orange-500 to-red-600 rounded-lg">
+          <div className="p-3 bg-white dark:bg-dark-surface rounded-lg">
             <Brain className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
+            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
               AI Performance Predictor
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Predict employee performance and identify improvement opportunities
             </p>
           </div>
@@ -101,13 +101,13 @@ const PerformancePredictor: React.FC = () => {
 
         {/* Department Filter */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Filter by Department
           </label>
           <select
             value={selectedDepartment}
             onChange={(e) => setSelectedDepartment(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white"
           >
             <option value="all">All Departments</option>
             {departments.map((dept) => (
@@ -118,13 +118,13 @@ const PerformancePredictor: React.FC = () => {
 
         {/* Employee Selection */}
         <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Select Employee
           </label>
           <select
             value={selectedEmployee}
             onChange={(e) => setSelectedEmployee(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white"
           >
             <option value="">Choose an employee...</option>
             {filteredEmployees.map((emp) => (
@@ -133,6 +133,11 @@ const PerformancePredictor: React.FC = () => {
               </option>
             ))}
           </select>
+          {employees.length === 0 && (
+            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+              There are no employees available yet. Add employees in Manage Employees to run this analysis.
+            </p>
+          )}
         </div>
 
         {/* Predict Button */}
@@ -141,8 +146,8 @@ const PerformancePredictor: React.FC = () => {
           disabled={!selectedEmployee || isPredicting}
           className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
             !selectedEmployee || isPredicting
-              ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
-              : 'bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105'
+              ? 'bg-slate-400 text-slate-600 cursor-not-allowed'
+              : 'bg-brand-600 dark:bg-brand-700 hover:bg-brand-700 dark:hover:bg-brand-600 text-white shadow-sm hover:shadow-xs transform '
           }`}
         >
           {isPredicting ? (
@@ -161,25 +166,25 @@ const PerformancePredictor: React.FC = () => {
 
       {/* Prediction Results */}
       {prediction && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xs p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Target className="w-6 h-6 text-orange-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+            <Target className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">
               Performance Prediction for {prediction.name}
             </h2>
           </div>
 
           {/* Performance Metrics Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+            <div className="bg-brand-50 dark:bg-brand-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <BarChart3 className="w-5 h-5 text-blue-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Current Performance</span>
+                <BarChart3 className="w-5 h-5 text-brand-600" />
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Current Performance</span>
               </div>
               <p className={`text-2xl font-bold ${getPerformanceColor(prediction.currentPerformance)}`}>
                 {prediction.currentPerformance}%
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 {getPerformanceLabel(prediction.currentPerformance)}
               </p>
             </div>
@@ -187,39 +192,39 @@ const PerformancePredictor: React.FC = () => {
             <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
                 <TrendingUp className="w-5 h-5 text-green-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Predicted Performance</span>
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Predicted Performance</span>
               </div>
               <p className={`text-2xl font-bold ${getPerformanceColor(prediction.predictedPerformance)}`}>
                 {prediction.predictedPerformance}%
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 {getPerformanceLabel(prediction.predictedPerformance)}
               </p>
             </div>
 
-            <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
+            <div className="bg-brand-50 dark:bg-brand-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Target className="w-5 h-5 text-purple-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Prediction Confidence</span>
+                <Target className="w-5 h-5 text-brand-600" />
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Prediction Confidence</span>
               </div>
               <p className={`text-2xl font-bold ${getConfidenceColor(prediction.confidence)}`}>
                 {prediction.confidence}%
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 {prediction.confidence >= 80 ? 'High' : prediction.confidence >= 60 ? 'Medium' : 'Low'}
               </p>
             </div>
 
-            <div className="bg-orange-50 dark:bg-orange-900/20 rounded-lg p-4">
+            <div className="bg-brand-50 dark:bg-brand-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Zap className="w-5 h-5 text-orange-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Performance Change</span>
+                <Zap className="w-5 h-5 text-brand-600" />
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Performance Change</span>
               </div>
-              <p className={`text-2xl font-bold ${prediction.predictedPerformance > prediction.currentPerformance ? 'text-green-600' : prediction.predictedPerformance < prediction.currentPerformance ? 'text-red-600' : 'text-gray-600'}`}>
+              <p className={`text-2xl font-bold ${prediction.predictedPerformance > prediction.currentPerformance ? 'text-green-600' : prediction.predictedPerformance < prediction.currentPerformance ? 'text-red-600' : 'text-slate-600'}`}>
                 {prediction.predictedPerformance > prediction.currentPerformance ? '+' : ''}
                 {prediction.predictedPerformance - prediction.currentPerformance}%
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 {prediction.predictedPerformance > prediction.currentPerformance ? 'Improving' : prediction.predictedPerformance < prediction.currentPerformance ? 'Declining' : 'Stable'}
               </p>
             </div>
@@ -227,23 +232,23 @@ const PerformancePredictor: React.FC = () => {
 
           {/* Performance Analysis */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-blue-600" />
+            <div className="bg-white dark:bg-dark-surface rounded-lg p-6">
+              <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+                <BarChart3 className="w-5 h-5 text-brand-600" />
                 Key Factors
               </h3>
               <div className="space-y-2">
                 {prediction.factors.map((factor, index) => (
                   <div key={index} className="flex items-start gap-2">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm">{factor}</p>
+                    <div className="w-2 h-2 bg-brand-500 rounded-full mt-2"></div>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">{factor}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-dark-surface rounded-lg p-6">
+              <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-red-600" />
                 Risk Factors
               </h3>
@@ -252,7 +257,7 @@ const PerformancePredictor: React.FC = () => {
                   prediction.riskFactors.map((risk, index) => (
                     <div key={index} className="flex items-start gap-2">
                       <div className="w-2 h-2 bg-red-500 rounded-full mt-2"></div>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm">{risk}</p>
+                      <p className="text-slate-600 dark:text-slate-400 text-sm">{risk}</p>
                     </div>
                   ))
                 ) : (
@@ -263,48 +268,48 @@ const PerformancePredictor: React.FC = () => {
           </div>
 
           {/* AI Recommendations */}
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-6 mb-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+          <div className="bg-white dark:bg-dark-surface rounded-lg p-6 mb-6">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
               <Brain className="w-5 h-5 text-green-600" />
               AI Recommendations
             </h3>
             <div className="space-y-3">
               {prediction.recommendations.map((recommendation, index) => (
-                <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-gray-700 rounded-lg shadow-sm">
+                <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-0.5" />
-                  <p className="text-gray-700 dark:text-gray-300">{recommendation}</p>
+                  <p className="text-slate-700 dark:text-slate-300">{recommendation}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Performance Insights */}
-          <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 mb-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+          <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-6 mb-6">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4">
               Performance Insights
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Current Status</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Current Status</p>
                 <p className={`font-semibold ${getPerformanceColor(prediction.currentPerformance)}`}>
                   {getPerformanceLabel(prediction.currentPerformance)} ({prediction.currentPerformance}%)
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Predicted Status</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Predicted Status</p>
                 <p className={`font-semibold ${getPerformanceColor(prediction.predictedPerformance)}`}>
                   {getPerformanceLabel(prediction.predictedPerformance)} ({prediction.predictedPerformance}%)
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Confidence Level</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Confidence Level</p>
                 <p className={`font-semibold ${getConfidenceColor(prediction.confidence)}`}>
                   {prediction.confidence >= 80 ? 'High' : prediction.confidence >= 60 ? 'Medium' : 'Low'} ({prediction.confidence}%)
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Trend</p>
-                <p className={`font-semibold ${prediction.predictedPerformance > prediction.currentPerformance ? 'text-green-600' : prediction.predictedPerformance < prediction.currentPerformance ? 'text-red-600' : 'text-gray-600'}`}>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Trend</p>
+                <p className={`font-semibold ${prediction.predictedPerformance > prediction.currentPerformance ? 'text-green-600' : prediction.predictedPerformance < prediction.currentPerformance ? 'text-red-600' : 'text-slate-600'}`}>
                   {prediction.predictedPerformance > prediction.currentPerformance ? 'Improving' : prediction.predictedPerformance < prediction.currentPerformance ? 'Declining' : 'Stable'}
                 </p>
               </div>
@@ -313,11 +318,11 @@ const PerformancePredictor: React.FC = () => {
 
           {/* Action Buttons */}
           <div className="flex gap-4">
-            <button className="flex-1 bg-orange-600 hover:bg-orange-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
               <Target className="w-5 h-5" />
               Create Action Plan
             </button>
-            <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
               <BarChart3 className="w-5 h-5" />
               Generate Report
             </button>

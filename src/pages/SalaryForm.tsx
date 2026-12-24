@@ -2,7 +2,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import { collection, doc, getDocs, setDoc, getDoc } from "firebase/firestore";
 import { db } from "../lib/firebase";
-import { Edit2, PlusCircle, Calculator, Banknote, Building, CreditCard, Shield, TrendingUp, Calendar, Save, X, Search } from "lucide-react";
+import { Edit2, PlusCircle, Calculator, Banknote, Building, CreditCard, Shield, TrendingUp, Calendar, Save, X, Search, Info, BarChart3, CheckCircle2, AlertCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import EmployeeSearch from "../components/ui/EmployeeSearch";
 
@@ -1239,19 +1239,19 @@ const SalaryForm = () => {
   })();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4 md:p-6">
+    <div className="min-h-screen  p-4 md:p-6">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header Section */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-8 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+            <div className="w-16 h-16 bg-brand-600 dark:bg-brand-700 rounded-2xl flex items-center justify-center shadow-sm">
               <Banknote className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
                 Salary Management
               </h1>
-              <p className="text-gray-600 dark:text-gray-400 text-lg">
+              <p className="text-slate-600 dark:text-slate-400 text-lg">
                 Manage employee salary details and generate payslips
               </p>
             </div>
@@ -1259,21 +1259,21 @@ const SalaryForm = () => {
         </div>
 
         {/* Employee Selection */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-3 mb-4">
-            <Search className="w-6 h-6 text-blue-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Search & Select Employee</h2>
+            <Search className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Search & Select Employee</h2>
           </div>
 
           {isLoadingEmployees ? (
             <div className="flex items-center justify-center py-8">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-              <span className="ml-3 text-gray-600 dark:text-gray-400">Loading employees...</span>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
+              <span className="ml-3 text-slate-600 dark:text-slate-400">Loading employees...</span>
             </div>
           ) : employeeError ? (
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-4">
               <div className="flex items-center gap-2">
-                <span className="text-red-600 dark:text-red-400">⚠️</span>
+                <span className="text-red-600 dark:text-red-400"></span>
                 <span className="text-red-700 dark:text-red-300 font-medium">{employeeError}</span>
               </div>
             </div>
@@ -1289,16 +1289,16 @@ const SalaryForm = () => {
         </div>
 
         {/* Month Selection */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-3 mb-4">
-            <Calendar className="w-6 h-6 text-purple-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Select Date, Month & Year</h2>
+            <Calendar className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Select Date, Month & Year</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Year Selection */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Year
               </label>
               <select
@@ -1309,7 +1309,7 @@ const SalaryForm = () => {
                     setSelectedMonth(`${e.target.value}-${selectedMonth.split('-')[1] || '01'}`);
                   }
                 }}
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-base"
+                className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white text-base"
               >
                 <option value="">Select Year</option>
                 {Array.from({ length: 10 }, (_, i) => {
@@ -1325,7 +1325,7 @@ const SalaryForm = () => {
 
             {/* Month Selection */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Month
               </label>
               <select
@@ -1336,7 +1336,7 @@ const SalaryForm = () => {
                     setSelectedMonth(`${selectedYear}-${monthValue}`);
                   }
                 }}
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-base"
+                className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white text-base"
                 disabled={!selectedYear}
               >
                 <option value="">Select Month</option>
@@ -1354,7 +1354,7 @@ const SalaryForm = () => {
 
             {/* Date Selection */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Specific Date (Optional)
               </label>
               <input
@@ -1363,7 +1363,7 @@ const SalaryForm = () => {
                 onChange={(e) => setSelectedDate(e.target.value)}
                 min={selectedMonth ? `${selectedMonth}-01` : ''}
                 max={selectedMonth ? `${selectedMonth}-${new Date(parseInt(selectedYear), parseInt(selectedMonth.split('-')[1]), 0).getDate().toString().padStart(2, '0')}` : ''}
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-base"
+                className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white text-base"
                 disabled={!selectedMonth}
               />
             </div>
@@ -1378,10 +1378,10 @@ const SalaryForm = () => {
                 )}
               </div>
               {Boolean(selectedEmployee?.joiningDate) && (
-                <div className="text-sm text-blue-600 dark:text-blue-400 mt-1">
+                <div className="text-sm text-brand-600 dark:text-brand-400 mt-1">
                   <strong>Employee Joining Date:</strong> {joiningDateDisplay}
                   {selectedEmployee && selectedEmployee.joiningDate && (new Date(selectedEmployee.joiningDate) > new Date(selectedMonth + "-01") && new Date(selectedEmployee.joiningDate) <= new Date(selectedMonth + "-31")) && (
-                    <span className="ml-2 px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-md text-xs">
+                    <span className="ml-2 px-2 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-md text-xs">
                       Pro-rated salary will be calculated
                     </span>
                   )}
@@ -1392,14 +1392,14 @@ const SalaryForm = () => {
         </div>
 
         {/* LPA Input Section */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-3 mb-6">
             <Calculator className="w-6 h-6 text-green-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">LPA Configuration</h2>
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">LPA Configuration</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 LPA (Lakhs Per Annum)
               </label>
               <input
@@ -1408,7 +1408,7 @@ const SalaryForm = () => {
                 name="lpa"
                 value={formData.lpa || ''}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-base"
+                className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white text-base"
                 placeholder="Enter LPA"
               />
             </div>
@@ -1418,7 +1418,7 @@ const SalaryForm = () => {
                   const calculated = calculateSalaryComponents(formData.lpa);
                   setFormData(prev => ({ ...prev, ...calculated }));
                 }}
-                className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-3 px-6 rounded-xl shadow-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center justify-center gap-2"
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-6 rounded-xl shadow-sm font-semibold transition-all duration-200 transform  flex items-center justify-center gap-2"
               >
                 <Calculator className="w-5 h-5" />
                 Calculate Components
@@ -1428,26 +1428,26 @@ const SalaryForm = () => {
         </div>
 
         {/* Earnings Section */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-3 mb-6">
             <TrendingUp className="w-6 h-6 text-green-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Earnings</h2>
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Earnings</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { name: "basicSalary", label: "Basic Salary *", icon: "💰" },
-              { name: "houseRentAllowance", label: "House Rent Allowance *", icon: "🏠" },
-              { name: "dearnessAllowance", label: "DA (Dearness Allowance) Auto", icon: "📈" },
-              { name: "conveyanceAllowance", label: "Conveyance Allowance Auto", icon: "🚗" },
-              { name: "medicalAllowance", label: "Medical Allowance Auto", icon: "🏥" },
-              { name: "specialAllowance", label: "Special Allowance *", icon: "⭐" },
-              { name: "incentives", label: "Incentives", icon: "🎯" },
-              { name: "overtimePay", label: "Overtime Pay Auto", icon: "⏰" },
-              { name: "otherAllowances", label: "Other Allowances", icon: "➕" },
+              { name: "basicSalary", label: "Basic Salary *" },
+              { name: "houseRentAllowance", label: "House Rent Allowance *" },
+              { name: "dearnessAllowance", label: "DA (Dearness Allowance) Auto" },
+              { name: "conveyanceAllowance", label: "Conveyance Allowance Auto" },
+              { name: "medicalAllowance", label: "Medical Allowance Auto" },
+              { name: "specialAllowance", label: "Special Allowance *" },
+              { name: "incentives", label: "Incentives" },
+              { name: "overtimePay", label: "Overtime Pay Auto" },
+              { name: "otherAllowances", label: "Other Allowances" },
             ].map((field) => (
               <div key={field.name} className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  {field.icon} {field.label}
+                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                  {field.label}
                 </label>
                 <input
                   type="number"
@@ -1456,7 +1456,7 @@ const SalaryForm = () => {
                   value={formData[field.name] || ''}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-base"
+                  className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white text-base"
                   placeholder="0"
                 />
                 {validationErrors[field.name] && (
@@ -1468,21 +1468,21 @@ const SalaryForm = () => {
         </div>
 
         {/* Deductions Section */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-3 mb-6">
             <Shield className="w-6 h-6 text-red-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Deductions</h2>
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Deductions</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { name: "providentFund", label: "Provident Fund *", icon: "🏦" },
-              { name: "professionalTax", label: "Professional Tax *", icon: "🏛️" },
-              { name: "incomeTax", label: "Income Tax (TDS) Auto", icon: "📊" },
-              { name: "extraDeductions", label: "Extra Deductions", icon: "➖" },
+              { name: "providentFund", label: "Provident Fund *" },
+              { name: "professionalTax", label: "Professional Tax *" },
+              { name: "incomeTax", label: "Income Tax (TDS) Auto" },
+              { name: "extraDeductions", label: "Extra Deductions" },
             ].map((field) => (
               <div key={field.name} className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  {field.icon} {field.label}
+                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                  {field.label}
                 </label>
                 <input
                   type="number"
@@ -1491,7 +1491,7 @@ const SalaryForm = () => {
                   value={formData[field.name] || ''}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-base"
+                  className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white text-base"
                   placeholder="0"
                 />
                 {validationErrors[field.name] && (
@@ -1503,42 +1503,42 @@ const SalaryForm = () => {
         </div>
 
         {/* Attendance Summary Section */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-3 mb-6">
-            <Calendar className="w-6 h-6 text-blue-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Attendance Summary</h2>
+            <Calendar className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Attendance Summary</h2>
           </div>
           
           {selectedId ? (
             isLoadingAttendance ? (
               <div className="flex items-center justify-center py-8">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                <span className="ml-3 text-gray-600 dark:text-gray-400">Loading attendance data...</span>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
+                <span className="ml-3 text-slate-600 dark:text-slate-400">Loading attendance data...</span>
               </div>
             ) : attendanceError ? (
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 mb-6">
+              <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4 mb-6">
                 <div className="flex items-center gap-2">
-                  <span className="text-yellow-600 dark:text-yellow-400">⚠️</span>
-                  <span className="text-yellow-700 dark:text-yellow-300 font-medium">{attendanceError}</span>
+                  <span className="text-amber-600 dark:text-amber-400"></span>
+                  <span className="text-amber-700 dark:text-amber-300 font-medium">{attendanceError}</span>
                 </div>
-                <p className="text-yellow-600 dark:text-yellow-400 text-sm mt-2">
+                <p className="text-amber-600 dark:text-amber-400 text-sm mt-2">
                   You can still proceed with salary calculation using default values.
                 </p>
               </div>
             ) : attendanceSummary ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                <div className="bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 p-4 rounded-xl border border-blue-200/50 dark:border-blue-600/50">
+                <div className="bg-white dark:bg-dark-surface p-4 rounded-xl border border-brand-200/50 dark:border-brand-600/50">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-2xl">📅</span>
-                    <span className="font-semibold text-blue-700 dark:text-blue-300">LOP Days</span>
+                    <AlertCircle className="w-5 h-5 text-brand-600 dark:text-brand-400" />
+                    <span className="font-semibold text-brand-700 dark:text-brand-300">LOP Days</span>
                   </div>
-                  <div className="text-2xl font-bold text-blue-800 dark:text-blue-200">
+                  <div className="text-2xl font-bold text-brand-800 dark:text-brand-200">
                     {attendanceEditMode ? (
                       <input
                         type="number"
                         value={attendanceEdit.absentDays || 0}
                         onChange={(e) => handleAttendanceEditChange("absentDays", parseInt(e.target.value) || 0)}
-                        className="w-full px-3 py-2 border border-blue-300 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                        className="w-full px-3 py-2 border border-brand-300 rounded-lg bg-white dark:bg-slate-700 dark:text-white"
                       />
                     ) : (
                       attendanceSummary.absentDays || 0
@@ -1546,9 +1546,9 @@ const SalaryForm = () => {
                   </div>
                 </div>
                 
-                <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 p-4 rounded-xl border border-green-200/50 dark:border-green-600/50">
+                <div className="bg-white dark:bg-dark-surface p-4 rounded-xl border border-green-200/50 dark:border-green-600/50">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-2xl">📊</span>
+                    <BarChart3 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <span className="font-semibold text-green-700 dark:text-green-300">Scheduled Work Days</span>
                   </div>
                   <div className="text-2xl font-bold text-green-800 dark:text-green-200">
@@ -1557,7 +1557,7 @@ const SalaryForm = () => {
                         type="number"
                         value={attendanceEdit.totalWorkingDays || 0}
                         onChange={(e) => handleAttendanceEditChange("totalWorkingDays", parseInt(e.target.value) || 0)}
-                        className="w-full px-3 py-2 border border-green-300 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                        className="w-full px-3 py-2 border border-green-300 rounded-lg bg-white dark:bg-slate-700 dark:text-white"
                       />
                     ) : (
                       attendanceSummary.totalWorkingDays || 0
@@ -1565,18 +1565,18 @@ const SalaryForm = () => {
                   </div>
                 </div>
                 
-                <div className="bg-gradient-to-r from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 p-4 rounded-xl border border-purple-200/50 dark:border-purple-600/50">
+                <div className="bg-white dark:bg-dark-surface p-4 rounded-xl border border-brand-200/50 dark:border-brand-600/50">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-2xl">✅</span>
-                    <span className="font-semibold text-purple-700 dark:text-purple-300">Worked Days</span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-600 dark:text-brand-400" />
+                    <span className="font-semibold text-brand-700 dark:text-brand-300">Worked Days</span>
                   </div>
-                  <div className="text-2xl font-bold text-purple-800 dark:text-purple-200">
+                  <div className="text-2xl font-bold text-brand-800 dark:text-brand-200">
                     {attendanceEditMode ? (
                       <input
                         type="number"
                         value={attendanceEdit.presentDays || 0}
                         onChange={(e) => handleAttendanceEditChange("presentDays", parseInt(e.target.value) || 0)}
-                        className="w-full px-3 py-2 border border-purple-300 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                        className="w-full px-3 py-2 border border-brand-300 rounded-lg bg-white dark:bg-slate-700 dark:text-white"
                       />
                     ) : (
                       attendanceSummary.presentDays || 0
@@ -1586,10 +1586,10 @@ const SalaryForm = () => {
               </div>
             ) : null
           ) : (
-            <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
+            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
               <div className="flex items-center gap-2">
-                <span className="text-gray-500 dark:text-gray-400">ℹ️</span>
-                <span className="text-gray-600 dark:text-gray-400">Please select an employee to view attendance data</span>
+                <Info className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                <span className="text-slate-600 dark:text-slate-400">Please select an employee to view attendance data</span>
               </div>
             </div>
           )}
@@ -1600,14 +1600,14 @@ const SalaryForm = () => {
                 <>
                   <button
                     onClick={handleAttendanceEditSave}
-                    className="px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl shadow-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center gap-2"
+                    className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm font-semibold transition-all duration-200 transform  flex items-center gap-2"
                   >
                     <Save className="w-5 h-5" />
                     Save Changes
                   </button>
                   <button
                     onClick={() => setAttendanceEditMode(false)}
-                    className="px-6 py-3 bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white rounded-xl shadow-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center gap-2"
+                    className="px-6 py-3 bg-white dark:bg-dark-surface hover:bg-slate-100 dark:hover:bg-slate-800 text-white rounded-xl shadow-sm font-semibold transition-all duration-200 transform  flex items-center gap-2"
                   >
                     <X className="w-5 h-5" />
                     Cancel
@@ -1616,7 +1616,7 @@ const SalaryForm = () => {
               ) : (
                 <button
                   onClick={() => setAttendanceEditMode(true)}
-                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl shadow-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center gap-2"
+                  className="px-6 py-3 bg-white dark:bg-dark-surface hover:bg-slate-100 dark:hover:bg-slate-800 text-white rounded-xl shadow-sm font-semibold transition-all duration-200 transform  flex items-center gap-2"
                 >
                   <Edit2 className="w-5 h-5" />
                   Edit Attendance
@@ -1627,25 +1627,25 @@ const SalaryForm = () => {
         </div>
 
         {/* Employee Bank Details Section */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center gap-3 mb-6">
-            <CreditCard className="w-6 h-6 text-indigo-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Employee Bank Details</h2>
+            <CreditCard className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Employee Bank Details</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              { name: "bankName", label: "Bank Name", icon: "🏦" },
-              { name: "accountHolderName", label: "Account Holder Name", icon: "👤" },
-              { name: "accountNumber", label: "Account Number", icon: "💳" },
-              { name: "ifscCode", label: "IFSC Code", icon: "🏛️" },
-              { name: "panNumber", label: "PAN Number", icon: "📋" },
-              { name: "uan", label: "UAN (Optional)", icon: "🔢" },
-              { name: "esicNumber", label: "ESIC Number (Optional)", icon: "🏥" },
+              { name: "bankName", label: "Bank Name" },
+              { name: "accountHolderName", label: "Account Holder Name" },
+              { name: "accountNumber", label: "Account Number" },
+              { name: "ifscCode", label: "IFSC Code" },
+              { name: "panNumber", label: "PAN Number" },
+              { name: "uan", label: "UAN (Optional)" },
+              { name: "esicNumber", label: "ESIC Number (Optional)" },
             ].map((field) => (
               <div key={field.name} className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  {field.icon} {field.label}
+                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                  {field.label}
                 </label>
                 <input
                   type="text"
@@ -1653,8 +1653,8 @@ const SalaryForm = () => {
                   value={employeeBankDetails[field.name as keyof typeof employeeBankDetails]}
                   onChange={(e) => handleBankDetailsChange(field.name, e.target.value)}
                   disabled={!isEditingBankDetails}
-                  className={`w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-base ${
-                    !isEditingBankDetails ? "bg-gray-100 dark:bg-gray-600 cursor-not-allowed" : ""
+                  className={`w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white text-base ${
+                    !isEditingBankDetails ? "bg-slate-100 dark:bg-slate-600 cursor-not-allowed" : ""
                   }`}
                   placeholder={`Enter ${field.label.toLowerCase()}`}
                 />
@@ -1670,14 +1670,14 @@ const SalaryForm = () => {
               <>
                 <button
                   onClick={handleSaveBankDetails}
-                  className="px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl shadow-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center gap-2"
+                  className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm font-semibold transition-all duration-200 transform  flex items-center gap-2"
                 >
                   <Save className="w-5 h-5" />
                   Save Bank Details
                 </button>
                 <button
                   onClick={() => setIsEditingBankDetails(false)}
-                  className="px-6 py-3 bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white rounded-xl shadow-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center gap-2"
+                  className="px-6 py-3 bg-white dark:bg-dark-surface hover:bg-slate-100 dark:hover:bg-slate-800 text-white rounded-xl shadow-sm font-semibold transition-all duration-200 transform  flex items-center gap-2"
                 >
                   <X className="w-5 h-5" />
                   Cancel
@@ -1686,7 +1686,7 @@ const SalaryForm = () => {
             ) : (
               <button
                 onClick={() => setIsEditingBankDetails(true)}
-                className="px-6 py-3 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white rounded-xl shadow-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center gap-2"
+                className="px-6 py-3 bg-white dark:bg-dark-surface hover:bg-slate-100 dark:hover:bg-slate-800 text-white rounded-xl shadow-sm font-semibold transition-all duration-200 transform  flex items-center gap-2"
               >
                 <Edit2 className="w-5 h-5" />
                 Edit Bank Details
@@ -1696,52 +1696,52 @@ const SalaryForm = () => {
         </div>
 
         {/* Salary Summary Section */}
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 rounded-2xl shadow-xl p-6 border border-blue-200/50 dark:border-blue-600/50">
+        <div className="bg-white dark:bg-dark-surface rounded-2xl shadow-xs p-6 border border-brand-200/50 dark:border-brand-600/50">
           <div className="flex items-center gap-3 mb-6">
-            <Building className="w-6 h-6 text-blue-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Salary Summary</h2>
+            <Building className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Salary Summary</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white/80 dark:bg-gray-800/80 p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/50">
-              <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+            <div className="bg-white/80 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200/50 dark:border-slate-600/50">
+              <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">
                 Monthly CTC
                 {attendanceSummary && calculateAttendanceAdjustedValues().lopLeaves > 0 && (
-                  <span className="ml-2 px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-md text-xs">
+                  <span className="ml-2 px-2 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 rounded-md text-xs">
                     LOP Adjusted
                   </span>
                 )}
               </div>
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+              <div className="text-2xl font-bold text-brand-600 dark:text-brand-400">
                 ₹{safeLocaleString(calculateAttendanceAdjustedValues().monthlyCTC)}
               </div>
             </div>
             
-            <div className="bg-white/80 dark:bg-gray-800/80 p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/50">
-              <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total CTC</div>
+            <div className="bg-white/80 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200/50 dark:border-slate-600/50">
+              <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">Total CTC</div>
               <div className="text-2xl font-bold text-green-600 dark:text-green-400">
                 ₹{safeLocaleString(calculateAttendanceAdjustedValues().totalCTC)}
               </div>
             </div>
             
-            <div className="bg-white/80 dark:bg-gray-800/80 p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/50">
-              <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Deductions</div>
+            <div className="bg-white/80 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200/50 dark:border-slate-600/50">
+              <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">Total Deductions</div>
               <div className="text-2xl font-bold text-red-600 dark:text-red-400">
                 ₹{safeLocaleString(calculateAttendanceAdjustedValues().totalDeductions)}
               </div>
             </div>
             
-            <div className="bg-white/80 dark:bg-gray-800/80 p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/50">
-              <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+            <div className="bg-white/80 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200/50 dark:border-slate-600/50">
+              <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">
                 Net Pay
-                <span className="ml-2 px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-md text-xs">
+                <span className="ml-2 px-2 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 rounded-md text-xs">
                   Per-Day Method
                 </span>
               </div>
-                  <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                  <div className="text-2xl font-bold text-brand-600 dark:text-brand-400">
                     ₹{safeLocaleString(calculateAttendanceAdjustedValues().netPayByWorkedDays)}
                   </div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                  <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                     Earned Salary: ₹{safeLocaleString(calculateAttendanceAdjustedValues().earnedSalaryByWorkedDays)}
                     {' '}| Deductions: ₹{safeLocaleString(calculateAttendanceAdjustedValues().totalDeductions)}
                   </div>
@@ -1749,22 +1749,22 @@ const SalaryForm = () => {
           </div>
           
           {attendanceSummary && (
-            <div className="mt-6 p-4 bg-white/60 dark:bg-gray-800/60 rounded-xl border border-gray-200/50 dark:border-gray-600/50">
-              <h3 className="font-semibold text-gray-800 dark:text-white mb-3">
+            <div className="mt-6 p-4 bg-white/60 dark:bg-slate-800/60 rounded-xl border border-slate-200/50 dark:border-slate-600/50">
+              <h3 className="font-semibold text-slate-800 dark:text-white mb-3">
                 Attendance-Based Salary Calculations
                 {attendanceEditMode && (
-                  <span className="ml-2 px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md text-xs">
+                  <span className="ml-2 px-2 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 rounded-md text-xs">
                     Real-time Updates
                   </span>
                 )}
               </h3>
-              <div className="mb-3 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-600">
-                <div className="text-xs text-blue-700 dark:text-blue-300">
+              <div className="mb-3 p-2 bg-brand-50 dark:bg-brand-900/20 rounded-lg border border-brand-200 dark:border-brand-600">
+                <div className="text-xs text-brand-700 dark:text-brand-300">
                   <strong>Net Pay Formula (Per-Day Method):</strong> Earned Salary − Deductions
                   <br/>
                   <strong>LOP Calculation:</strong> LOP Days × (Monthly Salary ÷ Scheduled Work Days)
                   {attendanceSummary && (
-                    <div className="mt-1 font-mono text-xs bg-white dark:bg-gray-800 p-1 rounded">
+                    <div className="mt-1 tabular-nums text-xs bg-white dark:bg-slate-800 p-1 rounded">
                       Current: {safeFormat(calculateAttendanceAdjustedValues().lopLeaves)} × ₹{safeLocaleString(calculateAttendanceAdjustedValues().salaryPerWorkingDay)} = ₹{safeLocaleString(calculateAttendanceAdjustedValues().lopLeaves * calculateAttendanceAdjustedValues().salaryPerWorkingDay)}
                     </div>
                   )}
@@ -1772,75 +1772,75 @@ const SalaryForm = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm mb-4">
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">Paid Days:</span>
+                  <span className="text-slate-600 dark:text-slate-400">Paid Days:</span>
                   <span className="ml-2 font-semibold text-green-600 dark:text-green-400">{safeFormat(calculateAttendanceAdjustedValues().paidDays)}</span>
                 </div>
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">Casual Leaves:</span>
-                  <span className="ml-2 font-semibold text-blue-600 dark:text-blue-400">{safeFormat(calculateAttendanceAdjustedValues().casualLeaves)}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Casual Leaves:</span>
+                  <span className="ml-2 font-semibold text-brand-600 dark:text-brand-400">{safeFormat(calculateAttendanceAdjustedValues().casualLeaves)}</span>
                 </div>
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">LOP Leaves:</span>
+                  <span className="text-slate-600 dark:text-slate-400">LOP Leaves:</span>
                   <span className="ml-2 font-semibold text-red-600 dark:text-red-400">{safeFormat(calculateAttendanceAdjustedValues().lopLeaves)}</span>
                 </div>
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">Proportion:</span>
-                  <span className="ml-2 font-semibold text-purple-600 dark:text-purple-400">{safeFormat(calculateAttendanceAdjustedValues().paidProportion, 2)}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Proportion:</span>
+                  <span className="ml-2 font-semibold text-brand-600 dark:text-brand-400">{safeFormat(calculateAttendanceAdjustedValues().paidProportion, 2)}</span>
                 </div>
               </div>
               
               {/* Detailed Calculation Breakdown */}
-              <div className="mt-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <h4 className="font-semibold text-gray-800 dark:text-white mb-2 text-sm">Calculation Details</h4>
+              <div className="mt-4 p-3 bg-slate-50 dark:bg-slate-700 rounded-lg">
+                <h4 className="font-semibold text-slate-800 dark:text-white mb-2 text-sm">Calculation Details</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">Standard Working Days:</span>
+                    <span className="text-slate-600 dark:text-slate-400">Standard Working Days:</span>
                     <span className="ml-2 font-semibold">{safeFormat(attendanceSummary.totalWorkingDays)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">Actually Worked:</span>
+                    <span className="text-slate-600 dark:text-slate-400">Actually Worked:</span>
                     <span className="ml-2 font-semibold">{safeFormat(attendanceSummary.presentDays)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">Total Absent:</span>
+                    <span className="text-slate-600 dark:text-slate-400">Total Absent:</span>
                     <span className="ml-2 font-semibold">{safeFormat(attendanceSummary.absentDays)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">Salary Per Working Day:</span>
+                    <span className="text-slate-600 dark:text-slate-400">Salary Per Working Day:</span>
                     <span className="ml-2 font-semibold">₹{safeLocaleString(calculateAttendanceAdjustedValues().salaryPerWorkingDay)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">LOP Deduction:</span>
+                    <span className="text-slate-600 dark:text-slate-400">LOP Deduction:</span>
                     <span className="ml-2 font-semibold text-red-600 dark:text-red-400">₹{safeLocaleString(calculateAttendanceAdjustedValues().lopLeaves * calculateAttendanceAdjustedValues().salaryPerWorkingDay)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">Earned Salary (Present + 1 Paid Leave):</span>
+                    <span className="text-slate-600 dark:text-slate-400">Earned Salary (Present + 1 Paid Leave):</span>
                     <span className="ml-2 font-semibold">₹{safeLocaleString(calculateAttendanceAdjustedValues().earnedSalaryByWorkedDays)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">Net Pay (Worked-Days Method):</span>
-                    <span className="ml-2 font-semibold text-purple-600 dark:text-purple-400">₹{safeLocaleString(calculateAttendanceAdjustedValues().netPayByWorkedDays)}</span>
+                    <span className="text-slate-600 dark:text-slate-400">Net Pay (Worked-Days Method):</span>
+                    <span className="ml-2 font-semibold text-brand-600 dark:text-brand-400">₹{safeLocaleString(calculateAttendanceAdjustedValues().netPayByWorkedDays)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-600 dark:text-gray-400">Base CTC:</span>
+                    <span className="text-slate-600 dark:text-slate-400">Base CTC:</span>
                     <span className="ml-2 font-semibold">₹{safeLocaleString((safeNumber(formData.lpa) * 100000) / 12)}</span>
                   </div>
                   {calculateAttendanceAdjustedValues().isProRated && (
                     <>
                       <div>
-                        <span className="text-blue-600 dark:text-blue-400">Pro-rated CTC:</span>
-                        <span className="ml-2 font-semibold text-blue-600 dark:text-blue-400">₹{safeLocaleString(calculateAttendanceAdjustedValues().proRatedMonthlyCTC)}</span>
+                        <span className="text-brand-600 dark:text-brand-400">Pro-rated CTC:</span>
+                        <span className="ml-2 font-semibold text-brand-600 dark:text-brand-400">₹{safeLocaleString(calculateAttendanceAdjustedValues().proRatedMonthlyCTC)}</span>
                       </div>
                       <div>
-                        <span className="text-blue-600 dark:text-blue-400">Joining Date:</span>
-                        <span className="ml-2 font-semibold text-blue-600 dark:text-blue-400">{joiningDateDisplay}</span>
+                        <span className="text-brand-600 dark:text-brand-400">Joining Date:</span>
+                        <span className="ml-2 font-semibold text-brand-600 dark:text-brand-400">{joiningDateDisplay}</span>
                       </div>
                     </>
                   )}
                 </div>
                 {calculateAttendanceAdjustedValues().isProRated && (
-                  <div className="mt-2 p-2 bg-blue-50 dark:bg-blue-900/30 rounded border border-blue-200 dark:border-blue-600">
-                    <div className="text-xs text-blue-700 dark:text-blue-300">
+                  <div className="mt-2 p-2 bg-brand-50 dark:bg-brand-900/30 rounded border border-brand-200 dark:border-brand-600">
+                    <div className="text-xs text-brand-700 dark:text-brand-300">
                       <strong>Pro-ration Applied:</strong> Salary calculated from joining date to month end.
                     </div>
                   </div>
@@ -1851,17 +1851,17 @@ const SalaryForm = () => {
         </div>
 
         {/* Custom Fields Section */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xs p-6 border border-slate-200/50 dark:border-slate-700/50">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-pink-700 dark:text-pink-300 flex items-center gap-2">
-              ➕ Custom Fields (Future Use)
+            <h3 className="text-lg font-semibold text-brand-700 dark:text-brand-300 flex items-center gap-2">
+              <PlusCircle className="w-5 h-5" /> Custom Fields (Future Use)
             </h3>
             <button
               onClick={() => setEditMode(!editMode)}
               className={`px-4 py-2 rounded-lg font-semibold transition-all duration-200 ${
                 editMode
                   ? "bg-red-500 hover:bg-red-600 text-white"
-                  : "bg-blue-500 hover:bg-blue-600 text-white"
+                  : "bg-brand-500 hover:bg-brand-600 text-white"
               }`}
             >
               {editMode ? "Cancel Edit" : "Edit Mode"}
@@ -1869,20 +1869,20 @@ const SalaryForm = () => {
           </div>
           
           {editMode && (
-            <div className="flex gap-2 mb-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+            <div className="flex gap-2 mb-4 p-4 bg-slate-50 dark:bg-slate-700 rounded-lg">
               <input
                 type="text"
                 placeholder="Field Name (e.g. bonus2025)"
                 value={newCustomField.name}
                 onChange={e => setNewCustomField(f => ({ ...f, name: e.target.value }))}
-                className="flex-1 border p-2 rounded dark:bg-gray-800 dark:border-gray-600 dark:text-white"
+                className="flex-1 border p-2 rounded dark:bg-slate-800 dark:border-slate-600 dark:text-white"
               />
               <input
                 type="text"
                 placeholder="Field Label (e.g. Bonus 2025)"
                 value={newCustomField.label}
                 onChange={e => setNewCustomField(f => ({ ...f, label: e.target.value }))}
-                className="flex-1 border p-2 rounded dark:bg-gray-800 dark:border-gray-600 dark:text-white"
+                className="flex-1 border p-2 rounded dark:bg-slate-800 dark:border-slate-600 dark:text-white"
               />
               {editingCustomField === null ? (
                 <button 
@@ -1896,7 +1896,7 @@ const SalaryForm = () => {
               ) : (
                 <button 
                   type="button" 
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-semibold transition-all duration-200" 
+                  className="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded font-semibold transition-all duration-200" 
                   onClick={handleSaveCustomField}
                 >
                   Save
@@ -1910,27 +1910,27 @@ const SalaryForm = () => {
               {customFields.filter(f => !hiddenFields.has(f.name)).map((field) => {
                 const origIdx = customFields.findIndex(f => f.name === field.name);
                 return (
-                <div key={field.name} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg relative group">
-                  <label className="block text-sm font-medium w-40 text-gray-700 dark:text-gray-300">{field.label}</label>
+                <div key={field.name} className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-700 rounded-lg relative group">
+                  <label className="block text-sm font-medium w-40 text-slate-700 dark:text-slate-300">{field.label}</label>
                   <input
                     type="text"
                     value={field.value}
                     onChange={e => handleCustomFieldValueChange(origIdx, e.target.value)}
-                    className="flex-1 border p-2 rounded dark:bg-gray-800 dark:border-gray-600 dark:text-white"
+                    className="flex-1 border p-2 rounded dark:bg-slate-800 dark:border-slate-600 dark:text-white"
                     disabled={!editMode}
                   />
                   {editMode && (
                     <div className="flex gap-2">
                       <button
                         type="button"
-                        className="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded text-sm"
+                        className="bg-slate-500 hover:bg-slate-600 text-white px-3 py-1 rounded text-sm"
                         onClick={() => setHiddenFields(prev => { const next = new Set(prev); next.add(field.name); return next; })}
                       >
                         Hide
                       </button>
                       <button 
                         type="button" 
-                        className="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-sm" 
+                        className="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 rounded text-sm" 
                         onClick={() => handleEditCustomField(origIdx)}
                       >
                         Edit
@@ -1951,7 +1951,7 @@ const SalaryForm = () => {
           )}
           
           {!editMode && customFields.length === 0 && (
-            <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+            <div className="text-center py-8 text-slate-500 dark:text-slate-400">
               <p>No custom fields added yet. Click "Edit Mode" to add custom fields.</p>
             </div>
           )}
@@ -1962,10 +1962,10 @@ const SalaryForm = () => {
           <button
             onClick={handleSubmit}
             disabled={Object.keys(validationErrors).length > 0 || !selectedId || !selectedMonth || isSaving}
-            className={`px-8 py-4 rounded-xl shadow-xl font-bold text-lg transition-all duration-200 transform hover:scale-105 ${
+            className={`px-8 py-4 rounded-xl shadow-xs font-bold text-lg transition-all duration-200 transform  ${
               Object.keys(validationErrors).length > 0 || !selectedId || !selectedMonth || isSaving
-                ? "bg-gray-400 text-gray-600 cursor-not-allowed"
-                : "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                ? "bg-slate-400 text-slate-600 cursor-not-allowed"
+                : "bg-brand-600 hover:bg-brand-700 text-white"
             }`}
           >
             {isSaving ? (
@@ -1996,12 +1996,12 @@ const SalaryForm = () => {
           )}
           
           {!selectedId && (
-            <div className="text-sm text-yellow-600 dark:text-yellow-400">
+            <div className="text-sm text-amber-600 dark:text-amber-400">
               Please select an employee first
             </div>
           )}
           {!selectedMonth && (
-            <div className="text-sm text-yellow-600 dark:text-yellow-400">
+            <div className="text-sm text-amber-600 dark:text-amber-400">
               Please select a month
             </div>
           )}
@@ -2012,7 +2012,7 @@ const SalaryForm = () => {
                 const error = validate();
                 if (error) toast.error(error);
               }}
-              className="px-4 py-2 bg-gray-500 text-white rounded text-sm"
+              className="px-4 py-2 bg-slate-500 text-white rounded text-sm"
             >
               Debug Validation
             </button>

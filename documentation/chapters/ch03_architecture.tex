@@ -1,0 +1,110 @@
+\chapter{System Architecture}
+
+\section{Overall System Architecture}
+ENKONIX EMS follows a decoupled client-heavy architecture paired with a lightweight Express.js AI microservice:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Presentation Tier (React + Vite SPA)}: Served on port \code{5173} in development. Manages routing, UI rendering, Zustand state, and direct client-side Firestore/Auth operations guarded by \code{firestore.rules}.
+  \item \textbf{AI \& Agent Backend Tier (Express 5 + LangChain)}: Runs on \code{127.0.0.1:8787} (proxied via Vite's \code{/api} rule). Verifies Firebase ID tokens via \code{firebase-admin}, enforces per-user rate limiting, and orchestrates LangChain tool-calling against Groq (\code{openai/gpt-oss-120b}).
+  \item \textbf{Data \& Identity Tier (Firebase Auth + Cloud Firestore)}: Emulated locally on ports \code{9099} (Auth) and \code{8082} (Firestore) with Emulator UI on \code{4000}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=1.4cm and 1.2cm,
+  box/.style={draw=enkonixBlue,fill=enkonixLight,rounded corners=4pt,minimum width=3.3cm,minimum height=1.1cm,align=center,font=\small},
+  db/.style={draw=enkonixTeal,fill=white,rounded corners=4pt,minimum width=3.3cm,minimum height=1.1cm,align=center,font=\small},
+  ext/.style={draw=enkonixSlate,dashed,fill=white,rounded corners=4pt,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.5mm]},thick,color=enkonixDark}
+]
+  \node[box] (spa) {\textbf{React 18 SPA}\\Vite (:5173)\\Zustand + React Query};
+  \node[box, right=1.8cm of spa] (api) {\textbf{Express AI Backend}\\Node.js (:8787)\\Rate Limit + Token Auth};
+  \node[db, below=1.6cm of spa] (fs) {\textbf{Cloud Firestore}\\Emulator (:8082)\\\code{firestore.rules}};
+  \node[db, left=1.2cm of fs] (auth) {\textbf{Firebase Auth}\\Emulator (:9099)\\ID Tokens};
+  \node[box, below=1.6cm of api] (agent) {\textbf{LangChain HR Agent}\\5 Read-Only Tools\\+ Fallback Router};
+  \node[ext, right=1.4cm of api] (groq) {\textbf{GroqCloud API}\\\code{openai/gpt-oss-120b}};
+
+  \draw[arr] (spa) -- node[above,font=\scriptsize]{\code{/api/ai/*}} (api);
+  \draw[arr] (spa) -- node[left,font=\scriptsize]{SDK} (fs);
+  \draw[arr] (spa) -- node[above left,font=\scriptsize]{Sign-In} (auth);
+  \draw[arr] (api) -- node[right,font=\scriptsize]{Invoke} (agent);
+  \draw[arr] (api) -- node[above,font=\scriptsize]{HTTPS} (groq);
+  \draw[arr] (agent) -- node[above,font=\scriptsize]{Admin SDK} (fs);
+  \draw[arr] (api) |- node[near end,below,font=\scriptsize]{Verify Token} (auth);
+\end{tikzpicture}%
+}
+\caption{ENKONIX EMS Overall System Architecture}
+\label{fig:sys_arch}
+\end{figure}
+
+\section{Frontend Architecture}
+The frontend source under \code{src/} is organized by responsibility:
+\begin{itemize}[leftmargin=*]
+  \item \code{src/App.tsx}: Defines all 34+ routes inside \code{<Routes>}, wraps protected routes in \code{<ProtectedRoute>}, and mounts the global \code{<Toaster />}.
+  \item \code{src/store/}: Holds \code{authStore.ts} (Firebase Auth listener, \code{users/\{uid\}} role resolution, login telemetry) and \code{themeStore.ts} (persisted light/dark mode).
+  \item \code{src/lib/}: Core services including \code{firebase.ts}, \code{rbac.ts}, \code{aiClient.ts}, \code{aiUtils.ts}, \code{attendancePunch.ts}, and \code{employeeOnboarding.ts}.
+  \item \code{src/components/}: Shared shell (\code{Layout.tsx}), design-system primitives (\code{ui/EnterpriseUI.tsx}, \code{ui/EmployeeSearch.tsx}), dashboard visuals (\code{HRDashboardVisuals.tsx}, \code{TeamsCalendar.tsx}), and AI screens (\code{components/ai/*}).
+  \item \code{src/pages/}: 35 page-level modules implementing business workflows.
+\end{itemize}
+
+\section{Backend \& HR Agent Architecture (PDF Design vs.\ Implementation)}
+As documented in the \textit{ENKONIX EMS: AI and Agent Progress Report} (24 December 2026) \cite{enkonix_ai_report_2026}, the planned AI architecture centers on a single LangChain + Groq HR agent backed by five permission-checked read-only Firestore tools, while sentiment analysis, score explanation, and deterministic calculations run outside the agent. Inspection of \code{backend/server.mjs}, \code{backend/agent/hrAgent.mjs}, and \code{backend/agent/tools.mjs} confirms that this exact architecture is now implemented in the repository.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 0.6cm,
+  pill/.style={draw=enkonixBorder,fill=white,rounded corners=4pt,minimum width=6.2cm,minimum height=0.8cm,align=center,font=\small},
+  agent/.style={draw=enkonixBlue,line width=1.1pt,fill=enkonixBlue!6,rounded corners=5pt,minimum width=8.6cm,minimum height=1.5cm,align=center,font=\small},
+  toolbox/.style={draw=enkonixBorder,fill=white,rounded corners=4pt,text width=4.0cm,minimum height=1.55cm,align=left,font=\scriptsize,inner sep=6pt},
+  outside/.style={draw=enkonixBorder,fill=codeBg,rounded corners=5pt,text width=13.2cm,align=left,font=\footnotesize,inner sep=8pt},
+  arr/.style={-{Stealth[length=2.2mm]},thick,color=enkonixSlate}
+]
+  \node[pill] (user) {\textbf{Employee or HR asks a question}};
+  \node[agent, below=0.7cm of user] (hragent) {
+    \textbf{\color{enkonixDark}HR agent (LangChain + Groq: \code{openai/gpt-oss-120b})}\\
+    \scriptsize Understands the question and picks tools $\cdot$ Answers only from what tools return\\
+    \scriptsize Says so when data is missing (falls back to deterministic router if \code{GROQ\_API\_KEY} unset)
+  };
+
+  % 5 Read-only tools
+  \node[toolbox, below left=1.2cm and -0.4cm of hragent] (t1) {\textbf{1. FAQ and policy}\\ \code{faq\_policy\_search}\\Finds HR answers in \code{faq}\\\textit{\color{okGreen}Implemented \& tested}};
+  \node[toolbox, right=0.45cm of t1] (t2) {\textbf{2. Attendance}\\ \code{attendance\_summary\_read}\\Reads monthly summaries\\\textit{\color{okGreen}Implemented \& tested}};
+  \node[toolbox, right=0.45cm of t2] (t3) {\textbf{3. Leave}\\ \code{leave\_status\_read}\\Balance and request status\\\textit{\color{okGreen}Implemented \& tested}};
+
+  \node[toolbox, below=0.45cm of t1, xshift=2.2cm] (t4) {\textbf{4. Tasks}\\ \code{tasks\_progress\_read}\\Assigned work and progress\\\textit{\color{okGreen}Implemented \& tested}};
+  \node[toolbox, right=0.6cm of t4] (t5) {\textbf{5. Career and learning}\\ \code{career\_learning\_read}\\Suggests paths and courses\\\textit{\color{okGreen}Implemented \& tested}};
+
+  \begin{scope}[on background layer]
+    \node[draw=enkonixBorder,rounded corners=6pt,fill=enkonixLight,fit=(t1)(t2)(t3)(t4)(t5),inner sep=10pt,label={[anchor=north west,font=\scriptsize\bfseries,color=enkonixDark]north west:Tools: each one checks the user's permission (\code{resolveScopedUserId})}] (toolsgroup) {};
+  \end{scope}
+
+  \node[outside, below=0.6cm of toolsgroup] (out) {
+    \textbf{Handled outside the agent}\\[3pt]
+    $\bullet$ \textbf{Single model call} (\code{/api/ai/sentiment}, \code{/api/ai/explain}): complaint sentiment and explaining scores.\\
+    $\bullet$ \textbf{Deterministic Code} (\code{src/lib/aiUtils.ts}): salary, attendance, performance, retention, workload, smart scheduling, and team conflicts.
+  };
+
+  \draw[arr] (user) -- (hragent);
+  \draw[arr] (hragent) -- (toolsgroup);
+\end{tikzpicture}
+\caption{ENKONIX HR Agent and Five Read-Only Tools Architecture (Based on PDF Report \cite{enkonix_ai_report_2026} and Verified in \code{backend/agent/})}
+\label{fig:hr_agent_pdf_arch}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{HR Agent Responsibilities and Tool Mapping}
+\label{tab:hr_agent_resp}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Feature} & \textbf{Verified Architectural Approach} \\
+\midrule
+Chatbot and typed HR questions & Single HR agent (\code{POST /api/ai/agent}) with 5 permission-checked Firestore tools \\
+Complaint sentiment & Single Groq model call (\code{POST /api/ai/sentiment}) with local keyword fallback \\
+Salary, attendance, performance, retention, workload & Deterministic TypeScript formulas in \code{aiUtils.ts} + optional \code{POST /api/ai/explain} \\
+Smart scheduling and team conflicts & Deterministic code in \code{aiUtils.ts} (\code{generateSmartSchedule}, \code{predictTeamConflicts}) \\
+\bottomrule
+\end{tabularx}
+\end{table}

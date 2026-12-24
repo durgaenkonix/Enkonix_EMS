@@ -1,10 +1,11 @@
 import React, { useState, useMemo } from "react";
-import { Edit2, Trash2, Search, UserPlus } from "lucide-react";
+import { Edit2, Trash2, Search, UserPlus, ChevronLeft, ChevronRight } from "lucide-react";
 import { useQuery, useQueryClient } from "react-query";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
-import { db } from "../lib/firebase"; // Adjust if path differs
+import { db } from "../lib/firebase";
+import { PageHeader, Card, Badge, EmptyState, TableSkeleton } from "../components/ui/EnterpriseUI";
 
 interface User {
   id: string;
@@ -24,43 +25,47 @@ interface User {
 
 async function getUsers(): Promise<User[]> {
   const snapshot = await getDocs(collection(db, "employees"));
-
-  console.log("Raw snapshot size:", snapshot.size);
-  snapshot.forEach((doc) => {
-    console.log("Doc:", doc.id, doc.data());
-  });
-
-  const users = snapshot.docs.map((doc) => ({
+  return snapshot.docs.map((doc) => ({
     id: doc.id,
     ...doc.data(),
   })) as User[];
-
-  console.log("Fetched employees:", users);
-  return users;
 }
 
 function UserManagement() {
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState("");
+  const [deptFilter, setDeptFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
   const navigate = useNavigate();
 
   const { data: users = [], isLoading } = useQuery("users", getUsers, {
     staleTime: 5 * 60 * 1000,
   });
 
+  const departments = useMemo(() => {
+    const s = new Set<string>();
+    users.forEach((u: User) => { if (u.department) s.add(u.department); });
+    return ["All", ...Array.from(s).sort()];
+  }, [users]);
+
   const filteredUsers = useMemo(
     () =>
       users.filter((user: User) => {
+        if (deptFilter !== "All" && (user.department || "") !== deptFilter) return false;
         const term = searchTerm.toLowerCase();
         return (
-          user.name.toLowerCase().includes(term) ||
-          user.email.toLowerCase().includes(term) ||
-          user.department?.toLowerCase().includes(term) ||
-          user.title?.toLowerCase().includes(term)
+          (user.name || "").toLowerCase().includes(term) ||
+          (user.email || "").toLowerCase().includes(term) ||
+          (user.department || "").toLowerCase().includes(term) ||
+          (user.title || "").toLowerCase().includes(term)
         );
       }),
-    [users, searchTerm]
+    [users, searchTerm, deptFilter]
   );
+
+  const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
+  const pagedUsers = filteredUsers.slice((page - 1) * pageSize, page * pageSize);
 
   const handleDelete = async (userId: string) => {
     if (window.confirm("Are you sure you want to delete this user?")) {
@@ -76,126 +81,109 @@ function UserManagement() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-full">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+      <div className="space-y-6">
+        <PageHeader title="User Management" subtitle="Manage employees stored in Firestore" />
+        <Card><TableSkeleton rows={6} /></Card>
       </div>
     );
   }
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
-            User Management
-          </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Manage employees stored in Firestore
-          </p>
-        </div>
-        <button
-          onClick={() => navigate("/ManageEmployes")}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg flex items-center hover:bg-blue-700"
-        >
-          <UserPlus className="w-4 h-4 mr-2" />
-          Add User
-        </button>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="User Management"
+        subtitle="Manage employee directory accounts, departments, and status."
+        actions={
+          <button
+            onClick={() => navigate("/ManageEmployes")}
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors"
+          >
+            <UserPlus className="w-4 h-4" />
+            Add User
+          </button>
+        }
+      />
 
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-5 w-5 text-gray-400" />
-            </div>
+      <Card className="overflow-hidden">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="relative flex-1 min-w-[220px] max-w-sm">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Search users..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md leading-5 bg-white dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:text-white sm:text-sm"
+              onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
+              className="h-9 w-full pl-9 pr-3 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 placeholder-slate-400 text-xs"
             />
           </div>
+          <select
+            value={deptFilter}
+            onChange={(e) => { setDeptFilter(e.target.value); setPage(1); }}
+            className="h-9 px-3 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-xs"
+          >
+            {departments.map((d) => <option key={d} value={d}>{d === "All" ? "All Departments" : d}</option>)}
+          </select>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-900">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  User
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  Title
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  Department
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  Actions
-                </th>
+          <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+            <thead className="bg-slate-50 dark:bg-slate-900/60">
+              <tr className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 ">
+                <th className="px-5 py-3 text-left">User</th>
+                <th className="px-5 py-3 text-left">Title</th>
+                <th className="px-5 py-3 text-left">Department</th>
+                <th className="px-5 py-3 text-left">Status</th>
+                <th className="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-              {filteredUsers.length === 0 ? (
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              {pagedUsers.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={5}
-                    className="text-center text-gray-500 dark:text-gray-400 py-6"
-                  >
-                    No users found.
+                  <td colSpan={5}>
+                    <EmptyState title="No users found" description="Adjust your search or department filter." />
                   </td>
                 </tr>
               ) : (
-                filteredUsers.map((user: User) => (
-                  <tr key={user.id}>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="flex-shrink-0 h-10 w-10">
-                          <img
-                            className="h-10 w-10 rounded-full"
-                            src={`https://api.dicebear.com/7.x/initials/svg?seed=${user.name}`}
-                            alt={user.name}
-                          />
-                        </div>
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900 dark:text-white">
-                            {user.name}
-                          </div>
-                          <div className="text-sm text-gray-500 dark:text-gray-400">
-                            {user.email}
-                          </div>
+                pagedUsers.map((user: User) => (
+                  <tr key={user.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                    <td className="px-5 py-3 whitespace-nowrap">
+                      <div className="flex items-center gap-3">
+                        <img
+                          className="h-8 w-8 rounded-full border border-slate-200 dark:border-slate-700 object-cover"
+                          src={user.photo || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(user.name || user.email)}`}
+                          alt={user.name}
+                        />
+                        <div>
+                          <div className="text-xs font-semibold text-slate-900 dark:text-white">{user.name}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400">{user.email}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    <td className="px-5 py-3 whitespace-nowrap text-xs text-slate-600 dark:text-slate-300">
                       {user.title || "—"}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                      {user.department || "—"}
+                    <td className="px-5 py-3 whitespace-nowrap text-xs">
+                      {user.department ? <Badge variant="info">{user.department}</Badge> : "—"}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                    <td className="px-5 py-3 whitespace-nowrap">
+                      <Badge variant={user.status === "Active" ? "success" : "warning"}>
                         {user.status || "—"}
-                      </span>
+                      </Badge>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <td className="px-5 py-3 whitespace-nowrap text-right text-xs font-medium space-x-2">
                       <button
-                        onClick={() => navigate("/ManageEmployes")}
-                        className="text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300 mr-3"
+                        onClick={() => navigate(`/ManageEmployes?edit=${encodeURIComponent(user.id)}`)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                         title="Edit user"
                       >
-                        <Edit2 className="h-4 w-4" />
+                        <Edit2 className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => handleDelete(user.id)}
-                        className="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
                         title="Delete user"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </td>
                   </tr>
@@ -204,7 +192,18 @@ function UserManagement() {
             </tbody>
           </table>
         </div>
-      </div>
+
+        {filteredUsers.length > pageSize && (
+          <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, filteredUsers.length)} of {filteredUsers.length}</span>
+            <div className="flex items-center gap-1.5">
+              <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 disabled:opacity-40"><ChevronLeft className="w-3.5 h-3.5" /></button>
+              <span className="px-2 font-medium text-slate-700 dark:text-slate-200">Page {page} / {totalPages}</span>
+              <button disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 disabled:opacity-40"><ChevronRight className="w-3.5 h-3.5" /></button>
+            </div>
+          </div>
+        )}
+      </Card>
     </div>
   );
 }

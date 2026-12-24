@@ -1,0 +1,24 @@
+\begin{thebibliography}{1}
+
+\bibitem{enkonix_ai_report_2026}
+{ENKONIX Engineering}.
+\newblock Enkonix ems: Ai and agent progress report, December 2026.
+\newblock Internal architecture and progress report (24 December 2026).
+
+\bibitem{firebase2024}
+{Google LLC}.
+\newblock Firebase documentation: Authentication, cloud firestore, and local
+  emulator suite.
+\newblock \url{https://firebase.google.com/docs}, 2024.
+
+\bibitem{langchainjs2025}
+{LangChain, Inc.}
+\newblock Langchain.js documentation: Tools, agents, and chatgroq integration.
+\newblock \url{https://js.langchain.com/docs/}, 2025.
+
+\bibitem{react2024}
+{Meta Platforms, Inc.}
+\newblock React: The library for web and native user interfaces.
+\newblock \url{https://react.dev/}, 2024.
+
+\end{thebibliography}

@@ -44,33 +44,33 @@ function AIProjectPanel({ projects }: { projects: Project[] }) {
   const active = React.useMemo(() => projects.filter(p => p.status === 'active'), [projects]);
   const [expanded, setExpanded] = React.useState(false);
   return (
-    <div className="mb-6 bg-gradient-to-br from-blue-50 via-yellow-50 to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-4">
+    <div className="mb-6 bg-white dark:bg-dark-surface rounded-xl shadow p-4">
       <div className="flex justify-between items-center mb-2">
-        <h3 className="font-bold text-blue-700 dark:text-blue-300 flex items-center gap-2">🤖 AI Project Insights</h3>
-        <button onClick={() => setExpanded(e => !e)} className="text-xs text-blue-600 dark:text-blue-300 underline">{expanded ? 'Hide' : 'Show'}</button>
+        <h3 className="font-bold text-brand-700 dark:text-brand-300 flex items-center gap-2">AI Project Insights</h3>
+        <button onClick={() => setExpanded(e => !e)} className="text-xs text-brand-600 dark:text-brand-300 underline">{expanded ? 'Hide' : 'Show'}</button>
       </div>
       {expanded && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">⏳ Delayed Projects</h4>
-            {delayed.length === 0 ? <div className="text-xs text-gray-400">None</div> : (
-              <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
+            <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">Delayed Projects</h4>
+            {delayed.length === 0 ? <div className="text-xs text-slate-400">None</div> : (
+              <ul className="text-xs text-slate-700 dark:text-slate-200 space-y-1">
                 {delayed.map((p, i) => <li key={i}>{p.name}</li>)}
               </ul>
             )}
           </div>
           <div>
-            <h4 className="font-semibold text-green-700 dark:text-green-300 mb-1 text-xs flex items-center gap-1">✅ Completed Projects</h4>
-            {completed.length === 0 ? <div className="text-xs text-gray-400">None</div> : (
-              <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
+            <h4 className="font-semibold text-green-700 dark:text-green-300 mb-1 text-xs flex items-center gap-1">Completed Projects</h4>
+            {completed.length === 0 ? <div className="text-xs text-slate-400">None</div> : (
+              <ul className="text-xs text-slate-700 dark:text-slate-200 space-y-1">
                 {completed.map((p, i) => <li key={i}>{p.name}</li>)}
               </ul>
             )}
           </div>
           <div>
-            <h4 className="font-semibold text-blue-700 dark:text-blue-300 mb-1 text-xs flex items-center gap-1">🚀 Active Projects</h4>
-            {active.length === 0 ? <div className="text-xs text-gray-400">None</div> : (
-              <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
+            <h4 className="font-semibold text-brand-700 dark:text-brand-300 mb-1 text-xs flex items-center gap-1">Active Projects</h4>
+            {active.length === 0 ? <div className="text-xs text-slate-400">None</div> : (
+              <ul className="text-xs text-slate-700 dark:text-slate-200 space-y-1">
                 {active.map((p, i) => <li key={i}>{p.name}</li>)}
               </ul>
             )}
@@ -205,18 +205,18 @@ function Projects() {
       case "completed":
         return "bg-green-100 text-green-800";
       case "active":
-        return "bg-blue-100 text-blue-800";
+        return "bg-brand-100 text-brand-800";
       case "delayed":
         return "bg-red-100 text-red-800";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-slate-100 text-slate-800";
     }
   };
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
       </div>
     );
   }
@@ -226,10 +226,10 @@ function Projects() {
       <AIProjectPanel projects={projects} />
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
             Projects
           </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Manage your projects and team assignments
           </p>
         </div>
@@ -246,7 +246,7 @@ function Projects() {
               });
               setShowModal(true);
             }}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg flex items-center hover:bg-blue-700"
+            className="px-4 py-2 bg-brand-600 text-white rounded-lg flex items-center hover:bg-brand-700"
           >
             <PlusCircle className="w-5 h-5 mr-2" />
             New Project
@@ -258,11 +258,11 @@ function Projects() {
         {projects.map((project: Project) => (
           <div
             key={project.id}
-            className="bg-white dark:bg-gray-800 rounded-lg shadow-md"
+            className="bg-white dark:bg-slate-800 rounded-lg shadow-md"
           >
             <div className="p-6">
               <div className="flex justify-between items-start">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                   {project.name}
                 </h2>
                 <span
@@ -273,16 +273,16 @@ function Projects() {
                   {project.status.toUpperCase()}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300 line-clamp-2">
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 line-clamp-2">
                 {project.description}
               </p>
 
               <div className="mt-4 space-y-2">
-                <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                <div className="flex items-center text-sm text-slate-500 dark:text-slate-400">
                   <Calendar className="w-4 h-4 mr-2" />
                   Deadline: {new Date(project.deadline).toLocaleDateString()}
                 </div>
-                <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                <div className="flex items-center text-sm text-slate-500 dark:text-slate-400">
                   <Users className="w-4 h-4 mr-2" />
                   Team: {project.team?.length || 0} members
                 </div>
@@ -302,7 +302,7 @@ function Projects() {
                       });
                       setShowModal(true);
                     }}
-                    className="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/50 rounded-full"
+                    className="p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/50 rounded-full"
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
@@ -322,18 +322,18 @@ function Projects() {
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-md w-full p-6">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
+          <div className="bg-white dark:bg-slate-800 rounded-lg max-w-md w-full p-6">
+            <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-4">
               Delete Project
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
               Are you sure you want to delete this project? This action cannot
               be undone.
             </p>
             <div className="flex justify-end space-x-3">
               <button
                 onClick={() => setShowDeleteConfirm(null)}
-                className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                className="px-4 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-md"
               >
                 Cancel
               </button>
@@ -351,15 +351,15 @@ function Projects() {
       {/* Create/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full">
+          <div className="bg-white dark:bg-slate-800 rounded-lg max-w-2xl w-full">
             <form onSubmit={handleSubmit} className="p-6">
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">
                 {editingProject ? "Edit Project" : "Create New Project"}
               </h2>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Project Name
                   </label>
                   <input
@@ -369,12 +369,12 @@ function Projects() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Description
                   </label>
                   <textarea
@@ -383,13 +383,13 @@ function Projects() {
                     onChange={(e) =>
                       setFormData({ ...formData, description: e.target.value })
                     }
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                     rows={3}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Status
                   </label>
                   <select
@@ -403,7 +403,7 @@ function Projects() {
                           | "delayed",
                       })
                     }
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                   >
                     <option value="active">Active</option>
                     <option value="completed">Completed</option>
@@ -412,7 +412,7 @@ function Projects() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Deadline
                   </label>
                   <input
@@ -422,12 +422,12 @@ function Projects() {
                     onChange={(e) =>
                       setFormData({ ...formData, deadline: e.target.value })
                     }
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Team Members
                   </label>
                   <select
@@ -442,7 +442,7 @@ function Projects() {
                         ),
                       })
                     }
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                   >
                     {users.map((user: any) => (
                       <option key={user.id} value={user.id}>
@@ -457,13 +457,13 @@ function Projects() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                  className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700"
                 >
                   {editingProject ? "Update Project" : "Create Project"}
                 </button>

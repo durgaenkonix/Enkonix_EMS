@@ -43,7 +43,7 @@ const FaqAdmin: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto p-4">
-      <h2 className="text-2xl font-bold mb-4 text-center">🛠️ Admin: Add FAQ</h2>
+      <h2 className="text-2xl font-bold mb-4 text-center">Admin: Add FAQ</h2>
       <div className="space-y-4">
         <div>
           <label className="block font-medium mb-1">Question</label>
@@ -91,7 +91,7 @@ const FaqAdmin: React.FC = () => {
         </button>
 
         {success && (
-          <p className="text-green-600">✅ FAQ added successfully!</p>
+          <p className="text-green-600">FAQ added successfully!</p>
         )}
       </div>
     </div>

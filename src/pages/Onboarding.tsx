@@ -188,10 +188,10 @@ export default function Onboarding() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <ClipboardCheck className="h-7 w-7 text-blue-600" />
+          <ClipboardCheck className="h-7 w-7 text-brand-600" />
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Onboarding Management</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Onboarding Management</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Create and track employee onboarding checklists.
             </p>
           </div>
@@ -200,16 +200,16 @@ export default function Onboarding() {
 
       <form
         onSubmit={handleCreate}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 flex flex-col sm:flex-row gap-3 items-end"
+        className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 flex flex-col sm:flex-row gap-3 items-end"
       >
         <div className="flex-1 w-full">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
             Employee
           </label>
           <select
             value={selectedEmpId}
             onChange={(e) => setSelectedEmpId(e.target.value)}
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
             required
           >
             <option value="">Select an employee...</option>
@@ -223,17 +223,17 @@ export default function Onboarding() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium disabled:opacity-60"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium disabled:opacity-60"
         >
           <Plus className="h-4 w-4" />
           {saving ? 'Creating...' : 'Create Onboarding'}
         </button>
       </form>
 
-      {loading && <div className="text-gray-500">Loading onboarding records...</div>}
+      {loading && <div className="text-slate-500">Loading onboarding records...</div>}
       {error && <div className="p-4 bg-red-50 text-red-700 rounded-lg">{error}</div>}
       {!loading && !error && records.length === 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-8 text-center text-gray-500">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow p-8 text-center text-slate-500">
           No onboarding records yet.
         </div>
       )}
@@ -244,11 +244,11 @@ export default function Onboarding() {
           const doneCount = list.filter((i) => i.done).length;
           const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
           return (
-            <div key={rec.id} className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 space-y-3">
+            <div key={rec.id} className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="font-semibold text-gray-900 dark:text-white">{rec.name}</h2>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                  <h2 className="font-semibold text-slate-900 dark:text-white">{rec.name}</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {rec.email} • {rec.department || 'General'} • Joining {rec.joiningDate || 'N/A'}
                   </p>
                 </div>
@@ -265,14 +265,14 @@ export default function Onboarding() {
               </div>
 
               <div>
-                <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-1">
+                <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
                   <span>Progress</span>
                   <span>
                     {doneCount}/{list.length} ({pct}%)
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
-                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${pct}%` }} />
+                <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div className="bg-brand-600 h-2 rounded-full" style={{ width: `${pct}%` }} />
                 </div>
               </div>
 
@@ -283,27 +283,27 @@ export default function Onboarding() {
                       type="checkbox"
                       checked={Boolean(item.done)}
                       onChange={() => toggleItem(rec, idx)}
-                      className="rounded border-gray-300 text-blue-600"
+                      className="rounded border-slate-300 text-brand-600"
                     />
-                    <span className={item.done ? 'line-through text-gray-400' : 'text-gray-700 dark:text-gray-200'}>
+                    <span className={item.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}>
                       {item.label}
                     </span>
                   </label>
                 ))}
               </div>
 
-              <div className="flex gap-2 pt-2 border-t dark:border-gray-700">
+              <div className="flex gap-2 pt-2 border-t dark:border-slate-700">
                 <input
                   type="text"
                   value={newTaskLabel}
                   onChange={(e) => setNewTaskLabel(e.target.value)}
                   placeholder="Add onboarding task..."
-                  className="flex-1 px-3 py-1.5 text-sm border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="flex-1 px-3 py-1.5 text-sm border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                 />
                 <button
                   type="button"
                   onClick={() => addTask(rec)}
-                  className="px-3 py-1.5 text-sm bg-gray-900 dark:bg-blue-600 text-white rounded-lg hover:opacity-90"
+                  className="px-3 py-1.5 text-sm bg-slate-900 dark:bg-brand-600 text-white rounded-lg hover:opacity-90"
                 >
                   Add
                 </button>

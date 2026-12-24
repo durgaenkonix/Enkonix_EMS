@@ -53,7 +53,7 @@ export const calculateTotalSeconds = (
 
       totalSec += diff;
     } catch (err) {
-      console.error("⛔ Time parse error", err);
+      console.error("Time parse error", err);
     }
   }
 

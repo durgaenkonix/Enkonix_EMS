@@ -63,7 +63,7 @@ const AttendancePatternAnalyzer: React.FC = () => {
       case 'declining':
         return <TrendingDown className="w-5 h-5 text-red-600" />;
       default:
-        return <Minus className="w-5 h-5 text-gray-600" />;
+        return <Minus className="w-5 h-5 text-slate-600" />;
     }
   };
 
@@ -72,7 +72,7 @@ const AttendancePatternAnalyzer: React.FC = () => {
       case 'high':
         return 'text-red-600 bg-red-50 dark:bg-red-900/20';
       case 'medium':
-        return 'text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20';
+        return 'text-amber-600 bg-amber-50 dark:bg-amber-900/20';
       default:
         return 'text-green-600 bg-green-50 dark:bg-green-900/20';
     }
@@ -80,7 +80,7 @@ const AttendancePatternAnalyzer: React.FC = () => {
 
   const getConsistencyColor = (consistency: number) => {
     if (consistency >= 80) return 'text-green-600';
-    if (consistency >= 60) return 'text-yellow-600';
+    if (consistency >= 60) return 'text-amber-600';
     return 'text-red-600';
   };
 
@@ -91,17 +91,17 @@ const AttendancePatternAnalyzer: React.FC = () => {
   const departments = [...new Set(employees.map(emp => emp.department))];
 
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-gradient-to-br from-purple-50 to-pink-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 mb-6">
+    <div className="max-w-6xl mx-auto p-6 bg-slate-50 dark:bg-slate-900/50 dark:from-slate-900 dark:to-slate-800 min-h-screen">
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xs p-6 mb-6">
         <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 bg-gradient-to-r from-purple-500 to-pink-600 rounded-lg">
+          <div className="p-3 bg-white dark:bg-dark-surface rounded-lg">
             <Calendar className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
+            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
               AI Attendance Pattern Analyzer
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Analyze employee attendance patterns and identify trends
             </p>
           </div>
@@ -109,13 +109,13 @@ const AttendancePatternAnalyzer: React.FC = () => {
 
         {/* Department Filter */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Filter by Department
           </label>
           <select
             value={selectedDepartment}
             onChange={(e) => setSelectedDepartment(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white"
           >
             <option value="all">All Departments</option>
             {departments.map((dept) => (
@@ -126,13 +126,13 @@ const AttendancePatternAnalyzer: React.FC = () => {
 
         {/* Employee Selection */}
         <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Select Employee
           </label>
           <select
             value={selectedEmployee}
             onChange={(e) => setSelectedEmployee(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white"
           >
             <option value="">Choose an employee...</option>
             {filteredEmployees.map((emp) => (
@@ -141,6 +141,11 @@ const AttendancePatternAnalyzer: React.FC = () => {
               </option>
             ))}
           </select>
+          {employees.length === 0 && (
+            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+              There are no employees available yet. Add employees in Manage Employees to run this analysis.
+            </p>
+          )}
         </div>
 
         {/* Analyze Button */}
@@ -149,8 +154,8 @@ const AttendancePatternAnalyzer: React.FC = () => {
           disabled={!selectedEmployee || isAnalyzing}
           className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
             !selectedEmployee || isAnalyzing
-              ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
-              : 'bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105'
+              ? 'bg-slate-400 text-slate-600 cursor-not-allowed'
+              : 'bg-brand-600 dark:bg-brand-700 hover:bg-brand-700 dark:hover:bg-brand-600 text-white shadow-sm hover:shadow-xs transform '
           }`}
         >
           {isAnalyzing ? (
@@ -169,22 +174,22 @@ const AttendancePatternAnalyzer: React.FC = () => {
 
       {/* Analysis Results */}
       {analysis && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xs p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Users className="w-6 h-6 text-purple-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+            <Users className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">
               Attendance Analysis for {analysis.name}
             </h2>
           </div>
 
           {/* Key Metrics Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+            <div className="bg-brand-50 dark:bg-brand-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle className="w-5 h-5 text-blue-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Present Days</span>
+                <CheckCircle className="w-5 h-5 text-brand-600" />
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Present Days</span>
               </div>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
+              <p className="text-2xl font-bold text-slate-800 dark:text-white">
                 {analysis.presentDays}
               </p>
             </div>
@@ -192,9 +197,9 @@ const AttendancePatternAnalyzer: React.FC = () => {
             <div className="bg-red-50 dark:bg-red-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
                 <AlertTriangle className="w-5 h-5 text-red-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Absent Days</span>
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Absent Days</span>
               </div>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
+              <p className="text-2xl font-bold text-slate-800 dark:text-white">
                 {analysis.absentDays}
               </p>
             </div>
@@ -202,19 +207,19 @@ const AttendancePatternAnalyzer: React.FC = () => {
             <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Clock className="w-5 h-5 text-green-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Consistency</span>
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Consistency</span>
               </div>
               <p className={`text-2xl font-bold ${getConsistencyColor(analysis.consistency)}`}>
                 {analysis.consistency}%
               </p>
             </div>
 
-            <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
+            <div className="bg-brand-50 dark:bg-brand-900/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Calendar className="w-5 h-5 text-purple-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Days</span>
+                <Calendar className="w-5 h-5 text-brand-600" />
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Total Days</span>
               </div>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
+              <p className="text-2xl font-bold text-slate-800 dark:text-white">
                 {analysis.totalDays}
               </p>
             </div>
@@ -222,24 +227,24 @@ const AttendancePatternAnalyzer: React.FC = () => {
 
           {/* Trend and Risk Analysis */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-6">
+            <div className="bg-white dark:bg-dark-surface rounded-lg p-6">
               <div className="flex items-center gap-3 mb-4">
                 {getTrendIcon(analysis.trend)}
-                <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+                <h3 className="text-lg font-semibold text-slate-800 dark:text-white">
                   Attendance Trend
                 </h3>
               </div>
-              <p className="text-gray-600 dark:text-gray-400 mb-2">
+              <p className="text-slate-600 dark:text-slate-400 mb-2">
                 The attendance pattern is currently <span className="font-semibold capitalize">{analysis.trend}</span>
               </p>
               {analysis.trend === 'improving' && (
-                <p className="text-green-600 text-sm">✅ Positive trend - consider recognition</p>
+                <p className="text-green-600 text-sm">Positive trend - consider recognition</p>
               )}
               {analysis.trend === 'declining' && (
-                <p className="text-red-600 text-sm">⚠️ Negative trend - intervention needed</p>
+                <p className="text-red-600 text-sm">Negative trend - intervention needed</p>
               )}
               {analysis.trend === 'stable' && (
-                <p className="text-blue-600 text-sm">📊 Stable pattern - monitor for changes</p>
+                <p className="text-brand-600 text-sm">Stable pattern - monitor for changes</p>
               )}
             </div>
 
@@ -252,38 +257,38 @@ const AttendancePatternAnalyzer: React.FC = () => {
                 Risk Level: <span className="font-semibold capitalize">{analysis.riskLevel}</span>
               </p>
               {analysis.riskLevel === 'high' && (
-                <p className="text-sm">🚨 Immediate attention required</p>
+                <p className="text-sm">Immediate attention required</p>
               )}
               {analysis.riskLevel === 'medium' && (
-                <p className="text-sm">⚠️ Monitor closely</p>
+                <p className="text-sm">Monitor closely</p>
               )}
               {analysis.riskLevel === 'low' && (
-                <p className="text-sm">✅ Low risk - continue monitoring</p>
+                <p className="text-sm">Low risk - continue monitoring</p>
               )}
             </div>
           </div>
 
           {/* Detailed Statistics */}
-          <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 mb-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+          <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-6 mb-6">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4">
               Detailed Statistics
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Attendance Rate</p>
-                <p className="text-xl font-bold text-gray-800 dark:text-white">
+                <p className="text-sm text-slate-600 dark:text-slate-400">Attendance Rate</p>
+                <p className="text-xl font-bold text-slate-800 dark:text-white">
                   {analysis.totalDays > 0 ? Math.round((analysis.presentDays / analysis.totalDays) * 100) : 0}%
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Average Work Hours</p>
-                <p className="text-xl font-bold text-gray-800 dark:text-white">
+                <p className="text-sm text-slate-600 dark:text-slate-400">Average Work Hours</p>
+                <p className="text-xl font-bold text-slate-800 dark:text-white">
                   {analysis.averageWorkHours}h/day
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Late Days</p>
-                <p className="text-xl font-bold text-gray-800 dark:text-white">
+                <p className="text-sm text-slate-600 dark:text-slate-400">Late Days</p>
+                <p className="text-xl font-bold text-slate-800 dark:text-white">
                   {analysis.lateDays}
                 </p>
               </div>
@@ -291,8 +296,8 @@ const AttendancePatternAnalyzer: React.FC = () => {
           </div>
 
           {/* Recommendations */}
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+          <div className="bg-white dark:bg-dark-surface rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4">
               AI Recommendations
             </h3>
             <div className="space-y-3">
@@ -309,11 +314,11 @@ const AttendancePatternAnalyzer: React.FC = () => {
               )}
               
               {analysis.consistency < 80 && (
-                <div className="flex items-start gap-3 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                  <Clock className="w-5 h-5 text-yellow-600 mt-0.5" />
+                <div className="flex items-start gap-3 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                  <Clock className="w-5 h-5 text-amber-600 mt-0.5" />
                   <div>
-                    <p className="font-medium text-yellow-800 dark:text-yellow-200">Improve Consistency</p>
-                    <p className="text-sm text-yellow-600 dark:text-yellow-300">
+                    <p className="font-medium text-amber-800 dark:text-amber-200">Improve Consistency</p>
+                    <p className="text-sm text-amber-600 dark:text-amber-300">
                       Implement flexible work arrangements or address underlying issues affecting attendance.
                     </p>
                   </div>
@@ -332,11 +337,11 @@ const AttendancePatternAnalyzer: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-start gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                <Calendar className="w-5 h-5 text-blue-600 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 bg-brand-50 dark:bg-brand-900/20 rounded-lg">
+                <Calendar className="w-5 h-5 text-brand-600 mt-0.5" />
                 <div>
-                  <p className="font-medium text-blue-800 dark:text-blue-200">Regular Monitoring</p>
-                  <p className="text-sm text-blue-600 dark:text-blue-300">
+                  <p className="font-medium text-brand-800 dark:text-brand-200">Regular Monitoring</p>
+                  <p className="text-sm text-brand-600 dark:text-brand-300">
                     Continue monitoring attendance patterns and provide regular feedback.
                   </p>
                 </div>
@@ -346,11 +351,11 @@ const AttendancePatternAnalyzer: React.FC = () => {
 
           {/* Action Buttons */}
           <div className="flex gap-4 mt-6">
-            <button className="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
               <Calendar className="w-5 h-5" />
               Generate Report
             </button>
-            <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
               <Users className="w-5 h-5" />
               Schedule Meeting
             </button>

@@ -1,0 +1,67 @@
+\chapter{System Requirements}
+
+\section{Hardware Requirements}
+\begin{table}[H]
+\centering
+\caption{Recommended Hardware Specifications}
+\label{tab:hw_reqs}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Environment} & \textbf{Component} & \textbf{Minimum / Recommended Specification} \\
+\midrule
+Developer Workstation & CPU & Quad-core x64 processor (2.0\,GHz or higher) \\
+ & RAM & 8\,GB minimum (16\,GB recommended for concurrent Vite, Express, Java Firebase Emulators, and headless Chromium) \\
+ & Storage & 2\,GB free disk space for \code{node\_modules}, emulator binaries, and build artifacts \\
+End-User Client & Browser & Modern evergreen browser (Chrome 110+, Edge 110+, Firefox 115+, Safari 16+) with JavaScript enabled \\
+ & Display & 1280$\times$720 minimum; responsive mobile layout verified at 390$\times$844 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Software and Runtime Requirements}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Node.js}: v22.17.1 (verified in workspace; required for native \code{process.loadEnvFile} and \code{--experimental-strip-types} unit test execution).
+  \item \textbf{npm}: v11.5.2 (package management and script execution).
+  \item \textbf{Java Runtime Environment (JRE)}: Required locally to run the Firebase Firestore and Auth Emulators.
+  \item \textbf{Firebase CLI}: Installed globally (\code{firebase.ps1}) to start the Local Emulator Suite on ports \code{4000}, \code{8082}, and \code{9099}.
+  \item \textbf{Playwright}: v1.66.1 (Chromium) for end-to-end and RBAC verification.
+\end{itemize}
+
+\section{Third-Party Libraries and Dependencies}
+All dependencies are declared in the root \code{package.json} (type \code{"module"}).
+
+\begin{longtable}{p{4.8cm} p{2.2cm} p{7.7cm}}
+\caption{Verified Production and Development Dependencies} \label{tab:dependencies} \\
+\toprule
+\textbf{Package} & \textbf{Version} & \textbf{Role in ENKONIX EMS} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Package} & \textbf{Version} & \textbf{Role in ENKONIX EMS} \\
+\midrule
+\endhead
+\code{react}, \code{react-dom} & \code{\^{}18.3.1} & Core UI rendering library \\
+\code{react-router-dom} & \code{\^{}6.22.2} & Client-side routing and \code{ProtectedRoute} guards \\
+\code{zustand} & \code{\^{}4.5.2} & Global authentication (\code{authStore}) and theme (\code{themeStore}) state \\
+\code{react-query} & \code{\^{}3.39.3} & Data caching and mutation invalidation in \code{Projects}, \code{Tasks}, \code{UserManagement} \\
+\code{firebase} & \code{\^{}10.8.0} & Client SDK for Firebase Auth and Cloud Firestore \\
+\code{firebase-admin} & \code{\^{}14.7.0} & Server-side ID token verification and privileged Firestore reads in \code{backend/} \\
+\code{express}, \code{cors} & \code{\^{}5.3.0}, \code{\^{}2.8.6} & HTTP API server (\code{backend/server.mjs}) on port \code{8787} \\
+\code{langchain}, \code{@langchain/core}, \code{@langchain/groq} & \code{\^{}1.6.14}, \code{\^{}1.5.7}, \code{\^{}1.3.4} & HR Agent tool-calling loop and Groq LLM client (\code{openai/gpt-oss-120b}) \\
+\code{zod} & \code{\^{}4.6.7} & Tool parameter schema validation for LangChain \code{DynamicStructuredTool} \\
+\code{recharts}, \code{chart.js} & \code{\^{}3.0.2}, \code{\^{}4.5.0} & Dashboard KPI charts and analytics visualizations \\
+\code{@fullcalendar/*}, \code{react-big-calendar} & \code{\^{}6.1.18}, \code{\^{}1.19.4} & Calendar libraries (note: custom \code{TeamsCalendar} is primary) \\
+\code{jspdf}, \code{jspdf-autotable} & \code{\^{}3.0.1}, \code{\^{}5.0.2} & Client-side PDF generation for attendance reports and payslips \\
+\code{lucide-react} & \code{\^{}0.344.0} & Enterprise iconography across sidebar and cards \\
+\code{react-hot-toast} & \code{\^{}2.4.1} & Toast notifications for form feedback and errors \\
+\code{date-fns} & \code{\^{}3.6.0} & Date arithmetic and formatting \\
+\code{tailwindcss}, \code{typescript}, \code{vite} & \code{\^{}3.4.17}, \code{\^{}5.5.3}, \code{\^{}5.4.2} & Styling, static typing, and dev/build bundler \\
+\bottomrule
+\end{longtable}
+
+\section{Configuration Requirements}
+Environment variables are loaded from \code{.env} and \code{.env.local} (see \code{.env.example}):
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Frontend (\code{VITE\_*})}: \code{VITE\_FIREBASE\_PROJECT\_ID} (defaults to \code{enkonix-6dd6c}), \code{VITE\_USE\_FIREBASE\_EMULATORS} (defaults to \code{true}), \code{VITE\_AUTH\_EMULATOR\_PORT} (\code{9099}), \code{VITE\_FIRESTORE\_EMULATOR\_PORT} (\code{8082}), and optional \code{VITE\_EMAILJS\_*} keys.
+  \item \textbf{Backend}: \code{GROQ\_API\_KEY} (optional in local dev; enables live Groq LLM calls, otherwise deterministic local fallback runs), \code{GROQ\_MODEL} (defaults to \code{openai/gpt-oss-120b}), and \code{AI\_BACKEND\_PORT} (defaults to \code{8787}).
+\end{itemize}

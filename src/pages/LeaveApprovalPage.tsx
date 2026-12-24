@@ -148,40 +148,40 @@ function AILeaveApprovalPanel({ leaveRequests, aiRecs }: { leaveRequests: (Leave
   const workingDays = calculateWorkingDays(year, month);
 
   return (
-    <div className="mb-6 bg-gradient-to-br from-green-50 via-yellow-50 to-red-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-4">
-      <h3 className="font-bold text-green-700 dark:text-green-300 mb-2 flex items-center gap-2"><span>🤖</span>AI Leave Approval Insights</h3>
+    <div className="mb-6 bg-white dark:bg-dark-surface rounded-xl shadow p-4">
+      <h3 className="font-bold text-green-700 dark:text-green-300 mb-2 flex items-center gap-2"><span></span>AI Leave Approval Insights</h3>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div>
-          <h4 className="font-semibold text-blue-700 dark:text-blue-300 mb-1 text-xs flex items-center gap-1">✅ Recommendation Summary</h4>
-          <div className="text-xs text-gray-700 dark:text-gray-200">
+          <h4 className="font-semibold text-brand-700 dark:text-brand-300 mb-1 text-xs flex items-center gap-1">Recommendation Summary</h4>
+          <div className="text-xs text-slate-700 dark:text-slate-200">
             Paid: {summary.approve}, CF: {summary.approveCF}, LOP: {summary.approveLop}, Deny: {summary.deny}, Review: {summary.review}
           </div>
         </div>
         <div>
-          <h4 className="font-semibold text-purple-700 dark:text-purple-300 mb-1 text-xs flex items-center gap-1">📅 Working Days</h4>
-          <div className="text-xs text-gray-700 dark:text-gray-200">
+          <h4 className="font-semibold text-brand-700 dark:text-brand-300 mb-1 text-xs flex items-center gap-1">Working Days</h4>
+          <div className="text-xs text-slate-700 dark:text-slate-200">
             {workingDays} working days this month (excluding weekends)
           </div>
         </div>
         <div>
-          <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">⚠️ Conflicts</h4>
-          {conflicts.length === 0 ? <div className="text-xs text-gray-400">No conflicts</div> : (
-            <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
+          <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">Conflicts</h4>
+          {conflicts.length === 0 ? <div className="text-xs text-slate-400">No conflicts</div> : (
+            <ul className="text-xs text-slate-700 dark:text-slate-200 space-y-1">
               {conflicts.slice(0, 3).map(([key, arr], i) => <li key={i}>{arr.length} requests for {arr[0].department || 'General'} on {arr[0].date}</li>)}
             </ul>
           )}
         </div>
         <div>
-          <h4 className="font-semibold text-yellow-700 dark:text-yellow-300 mb-1 text-xs flex items-center gap-1">👥 Team Coverage</h4>
-          {lowCoverage.length === 0 ? <div className="text-xs text-gray-400">All teams covered</div> : (
-            <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
+          <h4 className="font-semibold text-amber-700 dark:text-amber-300 mb-1 text-xs flex items-center gap-1">Team Coverage</h4>
+          {lowCoverage.length === 0 ? <div className="text-xs text-slate-400">All teams covered</div> : (
+            <ul className="text-xs text-slate-700 dark:text-slate-200 space-y-1">
               {lowCoverage.slice(0, 3).map((c, i) => <li key={i}>{c.dept} at risk on {c.date} ({c.count} pending leaves)</li>)}
             </ul>
           )}
         </div>
       </div>
-      <div className="mt-3 p-2 bg-blue-50 dark:bg-blue-900/30 rounded text-xs text-blue-800 dark:text-blue-200">
-        <strong>💡 Leave Policy:</strong> 1 paid leave per month. Unused paid leaves carry forward to next month. 
+      <div className="mt-3 p-2 bg-brand-50 dark:bg-brand-900/30 rounded text-xs text-brand-800 dark:text-brand-200">
+        <strong>Leave Policy:</strong> 1 paid leave per month. Unused paid leaves carry forward to next month. 
         Additional leaves are marked as Loss of Pay (LOP). Rejected leaves are considered as working days.
       </div>
     </div>
@@ -495,23 +495,23 @@ export default function LeaveApprovalsPage() {
     req.userId.toLowerCase().includes(searchTerm.toLowerCase());
 
   return (
-    <div className="p-6 max-w-7xl mx-auto text-gray-900 dark:text-gray-200 transition-all duration-500 relative">
+    <div className="p-6 max-w-7xl mx-auto text-slate-900 dark:text-slate-200 transition-all duration-500 relative">
       <h2 className="text-3xl font-bold mb-4 text-center">
-        📋 Leave Approvals
+        Leave Approvals
       </h2>
 
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
         <div className="flex items-center gap-2 mb-4">
           <button
             onClick={() => handleMonthChange('prev')}
-            className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600"
+            className="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-slate-600"
           >
             Prev
           </button>
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="border px-3 py-1 rounded bg-white dark:bg-gray-800 dark:text-gray-100"
+            className="border px-3 py-1 rounded bg-white dark:bg-slate-800 dark:text-slate-100"
           >
             {generateMonthOptions().map((month) => (
               <option key={month} value={month}>
@@ -521,7 +521,7 @@ export default function LeaveApprovalsPage() {
           </select>
           <button
             onClick={() => handleMonthChange('next')}
-            className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600"
+            className="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-slate-600"
           >
             Next
           </button>
@@ -533,23 +533,23 @@ export default function LeaveApprovalsPage() {
             placeholder="Search by Name or Employee ID"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full border px-3 py-2 rounded bg-white dark:bg-gray-800 dark:text-gray-100"
+            className="w-full border px-3 py-2 rounded bg-white dark:bg-slate-800 dark:text-slate-100"
           />
         </div>
       </div>
 
       {/* Pending Requests */}
       <AILeaveApprovalPanel leaveRequests={leaveRequests} aiRecs={aiRecs} />
-      <h3 className="text-xl font-semibold mb-2">⏳ Pending Requests</h3>
+      <h3 className="text-xl font-semibold mb-2">Pending Requests</h3>
       {leaveRequests.filter(filterBySearch).length === 0 ? (
-        <p className="text-gray-500 text-center mb-6">No pending requests.</p>
+        <p className="text-slate-500 text-center mb-6">No pending requests.</p>
       ) : (
         <div className="overflow-x-auto mb-10 animate-fade-in-up transition-all duration-500">
           {aiLoading && (
-            <div className="text-center text-blue-600 font-semibold mb-2 animate-pulse">AI recommendations loading...</div>
+            <div className="text-center text-brand-600 font-semibold mb-2 animate-pulse">AI recommendations loading...</div>
           )}
-          <table className="min-w-[900px] w-full border border-gray-300 text-sm bg-white dark:bg-gray-800 dark:text-gray-100 shadow-md rounded-lg">
-            <thead className="bg-gray-100 dark:bg-gray-700">
+          <table className="min-w-[900px] w-full border border-slate-300 text-sm bg-white dark:bg-slate-800 dark:text-slate-100 shadow-md rounded-lg">
+            <thead className="bg-slate-100 dark:bg-slate-700">
               <tr>
                 {[
                   "Emp ID",
@@ -572,7 +572,7 @@ export default function LeaveApprovalsPage() {
               {leaveRequests.filter(filterBySearch).map((req) => (
                 <tr
                   key={req.id}
-                  className={`text-center hover:bg-sky-50 dark:hover:bg-gray-700 transition ${!req.viewed ? 'ring-2 ring-yellow-400' : ''}`}
+                  className={`text-center hover:bg-brand-50 dark:hover:bg-slate-700 transition ${!req.viewed ? 'ring-2 ring-amber-400' : ''}`}
                   onClick={() => markAsViewed(req)}
                 >
                   <td className="border px-4 py-2">{req.userId}</td>
@@ -583,7 +583,7 @@ export default function LeaveApprovalsPage() {
                     {req.leaveType || "Regular"}
                   </td>
                   <td className="border px-4 py-2">
-                    {req.isExtra ? "✅" : "❌"}
+                    {req.isExtra ? "Yes" : "No"}
                   </td>
                   <td className="border px-4 py-2">{req.reason}</td>
                   <td className="border px-4 py-2">
@@ -595,13 +595,13 @@ export default function LeaveApprovalsPage() {
                           [req.id]: e.target.value,
                         }))
                       }
-                      className="w-full border p-1 rounded bg-white dark:bg-gray-700 dark:text-white"
+                      className="w-full border p-1 rounded bg-white dark:bg-slate-700 dark:text-white"
                       rows={2}
                     />
                     {/* AI Recommendation Panel */}
                     {aiRecs[req.id] && (
-                      <div className={`mt-2 p-2 rounded text-xs font-semibold ${aiRecs[req.id].recommendation === "Approve" ? "bg-green-100 text-green-800" : aiRecs[req.id].recommendation === "Deny" ? "bg-red-100 text-red-800" : "bg-yellow-100 text-yellow-800"}`}>
-                        <span className="block mb-1">🤖 <b>AI Recommendation:</b> {aiRecs[req.id].recommendation}</span>
+                      <div className={`mt-2 p-2 rounded text-xs font-semibold ${aiRecs[req.id].recommendation === "Approve" ? "bg-green-100 text-green-800" : aiRecs[req.id].recommendation === "Deny" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"}`}>
+                        <span className="block mb-1"><b>AI Recommendation:</b> {aiRecs[req.id].recommendation}</span>
                         <span className="block">{aiRecs[req.id].reason}</span>
                       </div>
                     )}
@@ -628,10 +628,10 @@ export default function LeaveApprovalsPage() {
       )}
 
       {/* History */}
-      <h3 className="text-xl font-semibold mb-2">📜 Leave History</h3>
+      <h3 className="text-xl font-semibold mb-2">Leave History</h3>
       <div className="overflow-x-auto">
-        <table className="min-w-full table-auto border border-gray-300 text-sm bg-white dark:bg-gray-800 dark:text-gray-100">
-          <thead className="bg-gray-100 dark:bg-gray-700">
+        <table className="min-w-full table-auto border border-slate-300 text-sm bg-white dark:bg-slate-800 dark:text-slate-100">
+          <thead className="bg-slate-100 dark:bg-slate-700">
             <tr>
               {[
                 "Emp ID",
@@ -655,7 +655,7 @@ export default function LeaveApprovalsPage() {
             {historyRequests.filter(filterBySearch).map((req) => (
               <tr
                 key={req.id}
-                className="text-center hover:bg-sky-50 dark:hover:bg-gray-700 transition"
+                className="text-center hover:bg-brand-50 dark:hover:bg-slate-700 transition"
               >
                 <td className="border px-4 py-2">{req.userId}</td>
                 <td className="border px-4 py-2">{req.name}</td>
@@ -665,7 +665,7 @@ export default function LeaveApprovalsPage() {
                   {req.leaveType || "Regular"}
                 </td>
                 <td className="border px-4 py-2">
-                  {req.isExtra ? "✅" : "❌"}
+                  {req.isExtra ? "Yes" : "No"}
                 </td>
                 <td className="border px-4 py-2">{req.reason}</td>
                 <td className="border px-4 py-2">
@@ -673,21 +673,21 @@ export default function LeaveApprovalsPage() {
                     <span className={`px-2 py-1 rounded text-xs font-semibold ${
                       req.leaveType === "paid" 
                         ? (req.carryForwardUsed || false)
-                          ? "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200"
+                          ? "bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-200"
                           : "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
                         : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
                     }`}>
                       {req.leaveType === "paid" 
-                        ? ((req.carryForwardUsed || false) ? "🔄 CF Leave" : "💰 Paid Leave") 
-                        : "💸 LOP"}
+                        ? ((req.carryForwardUsed || false) ? "CF Leave" : "Paid Leave") 
+                        : "LOP"}
                     </span>
                   ) : req.status === "rejected" ? (
-                    <span className="px-2 py-1 rounded text-xs font-semibold bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200">
-                      ❌ Rejected
+                    <span className="px-2 py-1 rounded text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200">
+                      Rejected
                     </span>
                   ) : (
-                    <span className="px-2 py-1 rounded text-xs font-semibold bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
-                      ⏳ Pending
+                    <span className="px-2 py-1 rounded text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
+                      Pending
                     </span>
                   )}
                 </td>
@@ -702,14 +702,14 @@ export default function LeaveApprovalsPage() {
       <Modal
         isOpen={showNotifications}
         onRequestClose={() => setShowNotifications(false)}
-        className="max-w-lg mx-auto mt-20 bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg animate-fade-in-up text-gray-900 dark:text-white"
+        className="max-w-lg mx-auto mt-20 bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm animate-fade-in-up text-slate-900 dark:text-white"
       >
-        <h2 className="text-xl font-semibold mb-4 text-blue-700 dark:text-blue-400">
-          📬 New Leave Requests
+        <h2 className="text-xl font-semibold mb-4 text-brand-700 dark:text-brand-400">
+          New Leave Requests
         </h2>
         <div className="overflow-y-auto max-h-60">
           {leaveRequests.filter(r => !r.viewed).map((req) => (
-            <div key={req.id} className="bg-gray-100 dark:bg-gray-800 p-2 rounded mb-2 text-sm">
+            <div key={req.id} className="bg-slate-100 dark:bg-slate-800 p-2 rounded mb-2 text-sm">
               <p><strong>Employee:</strong> {req.name} (ID: {req.userId})</p>
               <p><strong>Date:</strong> {req.date}</p>
               <p><strong>Reason:</strong> {req.reason}</p>
@@ -726,13 +726,13 @@ export default function LeaveApprovalsPage() {
             </div>
           ))}
           {leaveRequests.filter(r => !r.viewed).length === 0 && (
-            <p className="text-center text-gray-500">No new leave requests.</p>
+            <p className="text-center text-slate-500">No new leave requests.</p>
           )}
         </div>
         <div className="flex justify-end mt-4">
           <button
             onClick={() => setShowNotifications(false)}
-            className="px-4 py-2 rounded bg-gray-400 text-white"
+            className="px-4 py-2 rounded bg-slate-400 text-white"
           >
             Close
           </button>

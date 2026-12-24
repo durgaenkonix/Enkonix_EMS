@@ -175,8 +175,8 @@ export default function Offboarding() {
       <div className="flex items-center gap-3">
         <UserMinus className="h-7 w-7 text-red-600" />
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Offboarding Management</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Offboarding Management</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Initiate exits, track clearance tasks, asset returns, and account deactivation.
           </p>
         </div>
@@ -184,14 +184,14 @@ export default function Offboarding() {
 
       <form
         onSubmit={handleInitiate}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
+        className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
       >
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-300">Employee</label>
+          <label className="block text-sm font-medium mb-1 dark:text-slate-300">Employee</label>
           <select
             value={selectedEmpId}
             onChange={(e) => setSelectedEmpId(e.target.value)}
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
             required
           >
             <option value="">Select employee...</option>
@@ -201,23 +201,23 @@ export default function Offboarding() {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-300">Last Working Date</label>
+          <label className="block text-sm font-medium mb-1 dark:text-slate-300">Last Working Date</label>
           <input
             type="date"
             value={lastWorkingDate}
             onChange={(e) => setLastWorkingDate(e.target.value)}
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
             required
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-300">Reason</label>
+          <label className="block text-sm font-medium mb-1 dark:text-slate-300">Reason</label>
           <input
             type="text"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="Resignation / End of contract"
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
           />
         </div>
         <button
@@ -230,21 +230,21 @@ export default function Offboarding() {
         </button>
       </form>
 
-      {loading && <div className="text-gray-500">Loading offboarding records...</div>}
+      {loading && <div className="text-slate-500">Loading offboarding records...</div>}
       {error && <div className="p-4 bg-red-50 text-red-700 rounded-lg">{error}</div>}
       {!loading && !error && records.length === 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-8 text-center text-gray-500">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow p-8 text-center text-slate-500">
           No active offboarding records.
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {records.map((rec) => (
-          <div key={rec.id} className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 space-y-3">
+          <div key={rec.id} className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 space-y-3">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="font-semibold text-gray-900 dark:text-white">{rec.name}</h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
+                <h2 className="font-semibold text-slate-900 dark:text-white">{rec.name}</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {rec.email} • LWD: {rec.lastWorkingDate} {rec.reason ? `• ${rec.reason}` : ''}
                 </p>
               </div>
@@ -263,16 +263,16 @@ export default function Offboarding() {
                     type="checkbox"
                     checked={Boolean(item.done)}
                     onChange={() => toggleItem(rec, idx)}
-                    className="rounded border-gray-300 text-red-600"
+                    className="rounded border-slate-300 text-red-600"
                   />
-                  <span className={item.done ? 'line-through text-gray-400' : 'text-gray-700 dark:text-gray-200'}>
+                  <span className={item.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}>
                     {item.label}
                   </span>
                 </label>
               ))}
             </div>
 
-            <div className="pt-2 border-t dark:border-gray-700 flex justify-end">
+            <div className="pt-2 border-t dark:border-slate-700 flex justify-end">
               <button
                 type="button"
                 onClick={() => deactivateAccount(rec)}

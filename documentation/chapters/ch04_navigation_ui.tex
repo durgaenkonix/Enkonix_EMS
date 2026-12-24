@@ -1,0 +1,49 @@
+\chapter{Application Navigation and UI Overview}
+
+\section{Application Shell and Layout (\code{Layout.tsx})}
+All authenticated routes (except \code{/login} and \code{/admin-setup}) render inside \code{src/components/Layout.tsx}, which implements a responsive two-pane enterprise shell:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Collapsible Left Sidebar}: Dark brand-navy panel (\code{bg-brand-950}), \code{w-64} expanded or \code{w-16} collapsed on desktop, and slide-over drawer with backdrop on mobile viewports (\code{< md}).
+  \item \textbf{Sticky Top Header (\code{h-16})}: Houses the mobile hamburger button, breadcrumb (\code{ENKONIX / <PageLabel>}), global module Quick Jump search bar, Notifications bell dropdown, Light/Dark theme toggle, and User Profile menu.
+  \item \textbf{Main Content Viewport}: Scrollable container (\code{max-w-7xl mx-auto}) rendering the active route via React Router's \code{<Outlet />}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{navigation.png}
+\caption{Enterprise Shell Header with Global Quick-Jump Module Search and Role-Filtered Sidebar}
+\label{fig:navigation}
+\end{figure}
+
+\section{Navigation Groups and Role-Scoped Visibility}
+Sidebar items are organized into five logical groups in \code{Layout.tsx} and filtered dynamically using \code{canAccessRoute(userData?.role, user?.email, path)}:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Main}: Dashboard (\code{/}), Attendance (\code{/attendance}), Projects (\code{/projects}), Tasks (\code{/tasks}), Org Chart (\code{/org-chart}).
+  \item \textbf{Workforce and Payroll}: Manage Employees (\code{/ManageEmployes}), User Management (\code{/users}), Work Location (\code{/WorkLocationAssignment}), Shift Assign (\code{/ShiftAssign}), Salary Form (\code{/SalaryForm}), Generate Payslip (\code{/GeneratePayslip}), My Payslip (\code{/UserPayslip}), Leave Approvals (\code{/LeaveApprovalPage}), Leave Request (\code{/leave-request}).
+  \item \textbf{Talent}: Recruitment (\code{/recruitment}), Onboarding (\code{/onboarding}), My Onboarding (\code{/my-onboarding}), Offboarding (\code{/offboarding}), Performance (\code{/performance}), My Performance (\code{/my-performance}), Training (LMS) (\code{/training}), My Training (\code{/my-training}).
+  \item \textbf{Communication and AI}: AI Analytics (\code{/ai-dashboard}), Chatbot (\code{/Chatbot}), Chat \& Meeting Room (\code{/ChatMeetingPage}), Voting (\code{/voting}), Complaints (\code{/complaint-management}), Submit Complaint (\code{/bug-report}).
+  \item \textbf{System}: Office IPs (\code{/OfficeIPConfig}), Check Device (\code{/CheckDevice}), Audit Logs (\code{/audit-logs}), Settings (\code{/settings}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.66\textwidth}
+  \includegraphics[width=\textwidth]{employee_dashboard.png}
+  \caption{Employee-scoped desktop view (\code{emp.rbac@enkonix.com})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.29\textwidth}
+  \includegraphics[width=\textwidth]{mobile_responsive.png}
+  \caption{Mobile responsive (390$\times$844)}
+\end{subfigure}
+\caption{Role-Scoped Navigation and Responsive Layout Adaptation}
+\label{fig:rbac_responsive}
+\end{figure}
+
+\section{Common UI Primitives (\code{EnterpriseUI.tsx} \& \code{EmployeeSearch.tsx})}
+Shared design-system primitives in \code{src/components/ui/EnterpriseUI.tsx} provide consistent styling across newer modules (\code{ManageEmployes}, \code{UserManagement}, \code{AuditLogs}, \code{Onboarding}, \code{Offboarding}, \code{Performance}, \code{Training}, \code{Recruitment}):
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Inputs \& Actions}: \code{Button}, \code{Input}, \code{DateField}, \code{Select}, \code{Textarea}, \code{Checkbox}.
+  \item \textbf{Containers \& Feedback}: \code{Card}, \code{PageHeader}, \code{Badge}, \code{StatCard}, \code{Table}, \code{Modal}, \code{ConfirmDialog}, \code{EmptyState}, \code{Skeleton}, \code{TableSkeleton}, \code{InsightPanel}.
+  \item \textbf{Autocomplete}: \code{EmployeeSearch.tsx} filters an \code{employees} array by \code{name}, \code{email}, \code{employeeId}, or \code{department}, displaying up to 10 matches in a click-outside-dismissible dropdown.
+\end{itemize}

@@ -12,6 +12,7 @@ import {
 import { db } from "../lib/firebase";
 import EmployeeSearch from "../components/ui/EmployeeSearch";
 import toast from "react-hot-toast";
+import { Pencil, Save, X, Download } from "lucide-react";
 
 // Type definitions
 interface Employee {
@@ -582,8 +583,8 @@ const PayslipGenerator = () => {
     // Use LPA-based calculation if available, otherwise use individual components
     let gross;
     if (salary.lpa && salary.lpa > 0) {
-      // Calculate from LPA
-      const monthlyCTC = salary.lpa / 12;
+      // Calculate from LPA (in Lakhs Per Annum -> INR/month)
+      const monthlyCTC = (salary.lpa * 100000) / 12;
       gross = Math.round(monthlyCTC);
     } else {
       // Use individual components
@@ -843,13 +844,13 @@ const PayslipGenerator = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto p-4 transition-colors duration-500 dark:bg-gray-900 dark:text-white bg-gradient-to-br from-blue-50 to-indigo-100 text-black min-h-screen">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 mb-6">
-        <h2 className="text-center text-2xl font-bold mb-6 text-blue-700 dark:text-blue-300 transition-all duration-300">
-          🏢 Auto Payslip Generator
+    <div className="max-w-6xl mx-auto p-4 transition-colors duration-500 dark:bg-slate-900 dark:text-white bg-white dark:bg-dark-surface text-black min-h-screen">
+      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xs p-6 mb-6">
+        <h2 className="text-center text-2xl font-bold mb-6 text-brand-700 dark:text-brand-300 transition-all duration-300">
+          Auto Payslip Generator
         </h2>
 
-        <div className="flex items-center justify-between mb-6 p-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-white">
+        <div className="flex items-center justify-between mb-6 p-4 bg-brand-600 rounded-lg text-white">
           <img src="/logo.jpg" alt="Company Logo" className="h-16 rounded-lg" />
           <div className="text-right">
             <p className="text-lg font-semibold">
@@ -862,7 +863,7 @@ const PayslipGenerator = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
               Employee
             </label>
             <EmployeeSearch
@@ -874,42 +875,42 @@ const PayslipGenerator = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
               Month
             </label>
             <input
               type="month"
-              className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-3 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+              className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-200"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"></label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2"></label>
           </div>
 
           <div className="flex items-end">
             <button
-              className={`w-full transition-all duration-300 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 ${
+              className={`w-full transition-all duration-300 text-white px-6 py-3 rounded-lg font-semibold shadow-sm hover:shadow-xs transform  ${
                 isLoading
-                  ? "bg-gray-500 cursor-not-allowed"
-                  : "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  ? "bg-slate-500 cursor-not-allowed"
+                  : "bg-brand-600 hover:bg-brand-700"
               }`}
               onClick={handlePreview}
               disabled={isLoading}
             >
-              {isLoading ? "⏳ Loading..." : "📄 Preview Payslip"}
+              {isLoading ? "Loading..." : "Preview Payslip"}
             </button>
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Notes
           </label>
           <textarea
-            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-3 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-200"
             placeholder="Add any additional notes..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
@@ -919,48 +920,48 @@ const PayslipGenerator = () => {
       </div>
 
       {employee && salary && summary && payslipData && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 mb-6">
+        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xs p-6 mb-6">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white">
+            <h3 className="text-xl font-bold text-slate-800 dark:text-white">
               Payslip Preview
             </h3>
             <div className="flex gap-2">
               {!isEditing ? (
                 <button
-                  className="bg-blue-600 hover:bg-blue-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold"
+                  className="bg-brand-600 hover:bg-brand-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold inline-flex items-center gap-2"
                   onClick={handleEdit}
                 >
-                  ✏️ Edit
+                  <Pencil className="w-4 h-4" /> Edit
                 </button>
               ) : (
                 <>
                   <button
-                    className="bg-green-600 hover:bg-green-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold"
+                    className="bg-green-600 hover:bg-green-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold inline-flex items-center gap-2"
                     onClick={handleSave}
                   >
-                    💾 Save
+                    <Save className="w-4 h-4" /> Save
                   </button>
                   <button
-                    className="bg-gray-600 hover:bg-gray-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold"
+                    className="bg-slate-600 hover:bg-slate-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold inline-flex items-center gap-2"
                     onClick={handleCancel}
                   >
-                    ❌ Cancel
+                    <X className="w-4 h-4" /> Cancel
                   </button>
                 </>
               )}
 
               <button
-                className="bg-green-600 hover:bg-green-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold"
+                className="bg-green-600 hover:bg-green-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold inline-flex items-center gap-2"
                 onClick={downloadPDF}
               >
-                📥 Download PDF
+                <Download className="w-4 h-4" /> Download PDF
               </button>
             </div>
           </div>
 
           <div
             ref={payslipRef}
-            className="relative bg-white dark:bg-gray-900 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-lg overflow-hidden"
+            className="relative bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-lg shadow-sm overflow-hidden"
           >
             {/* Background watermark */}
             <div
@@ -977,7 +978,7 @@ const PayslipGenerator = () => {
             {/* Payslip content */}
             <div className="relative z-10">
               {/* Header */}
-              <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4">
+              <div className="bg-brand-600 text-white p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <img
@@ -1001,8 +1002,8 @@ const PayslipGenerator = () => {
               </div>
 
               {/* Payslip Title */}
-              <div className="bg-gray-100 dark:bg-gray-700 border-b-2 border-gray-300 dark:border-gray-600 text-center py-3">
-                <h2 className="text-lg font-bold text-gray-800 dark:text-white">
+              <div className="bg-slate-100 dark:bg-slate-700 border-b-2 border-slate-300 dark:border-slate-600 text-center py-3">
+                <h2 className="text-lg font-bold text-slate-800 dark:text-white">
                   Payslip For{" "}
                   {new Date(month + "-01")
                     .toLocaleString("default", {
@@ -1014,8 +1015,8 @@ const PayslipGenerator = () => {
               </div>
 
               {/* Employee Details Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 border-b-2 border-gray-300 dark:border-gray-600">
-                <div className="border-r-2 border-gray-300 dark:border-gray-600">
+              <div className="grid grid-cols-1 md:grid-cols-2 border-b-2 border-slate-300 dark:border-slate-600">
+                <div className="border-r-2 border-slate-300 dark:border-slate-600">
                   {[
                     ["Personnel No.", employee.employeeId],
                     ["Bank", salary.bankName],
@@ -1025,13 +1026,13 @@ const PayslipGenerator = () => {
                     ["Department", employee.department || "-"],
                   ].map(([label, value]) => (
                     <div
-                      className="grid grid-cols-2 border-b border-gray-200 dark:border-gray-600"
+                      className="grid grid-cols-2 border-b border-slate-200 dark:border-slate-600"
                       key={label}
                     >
-                      <div className="bg-blue-50 dark:bg-blue-900 font-semibold p-3 border-r border-gray-200 dark:border-gray-600 text-gray-800 dark:text-white">
+                      <div className="bg-brand-50 dark:bg-brand-900 font-semibold p-3 border-r border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white">
                         {label}
                       </div>
-                      <div className="p-3 text-gray-800 dark:text-white">
+                      <div className="p-3 text-slate-800 dark:text-white">
                         {isEditing && label === "Bank" ? (
                           <input
                             type="text"
@@ -1042,7 +1043,7 @@ const PayslipGenerator = () => {
                                 bankName: e.target.value,
                               })
                             }
-                            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-1 rounded"
+                            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-1 rounded"
                           />
                         ) : (
                           value || "-"
@@ -1076,13 +1077,13 @@ const PayslipGenerator = () => {
                     ["Designation", employee.title || "-"],
                   ].map(([label, value]) => (
                     <div
-                      className="grid grid-cols-2 border-b border-gray-200 dark:border-gray-600"
+                      className="grid grid-cols-2 border-b border-slate-200 dark:border-slate-600"
                       key={label}
                     >
-                      <div className="bg-blue-50 dark:bg-blue-900 font-semibold p-3 border-r border-gray-200 dark:border-gray-600 text-gray-800 dark:text-white">
+                      <div className="bg-brand-50 dark:bg-brand-900 font-semibold p-3 border-r border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white">
                         {label}
                       </div>
-                      <div className="p-3 text-gray-800 dark:text-white">
+                      <div className="p-3 text-slate-800 dark:text-white">
                         {isEditing && label === "Name" ? (
                           <input
                             type="text"
@@ -1090,7 +1091,7 @@ const PayslipGenerator = () => {
                             onChange={(e) =>
                               setEditData({ ...editData, name: e.target.value })
                             }
-                            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-1 rounded"
+                            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-1 rounded"
                           />
                         ) : isEditing && label === "Bank A/c No." ? (
                           <input
@@ -1102,7 +1103,7 @@ const PayslipGenerator = () => {
                                 accountNumber: e.target.value,
                               })
                             }
-                            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-1 rounded"
+                            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-1 rounded"
                           />
                         ) : isEditing && label === "Designation" ? (
                           <input
@@ -1114,7 +1115,7 @@ const PayslipGenerator = () => {
                                 department: e.target.value,
                               })
                             }
-                            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-1 rounded"
+                            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-1 rounded"
                           />
                         ) : isEditing && label === "LOP Days" ? (
                           <input
@@ -1126,7 +1127,7 @@ const PayslipGenerator = () => {
                                 Number(e.target.value)
                               )
                             }
-                            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-1 rounded"
+                            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-1 rounded"
                           />
                         ) : isEditing && label === "Scheduled Work Days" ? (
                           <input
@@ -1138,7 +1139,7 @@ const PayslipGenerator = () => {
                                 Number(e.target.value)
                               )
                             }
-                            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-1 rounded"
+                            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-1 rounded"
                           />
                         ) : isEditing && label === "Worked Days" ? (
                           <input
@@ -1150,7 +1151,7 @@ const PayslipGenerator = () => {
                                 Number(e.target.value)
                               )
                             }
-                            className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-1 rounded"
+                            className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-1 rounded"
                           />
                         ) : (
                           value
@@ -1164,13 +1165,13 @@ const PayslipGenerator = () => {
               {/* Earnings & Deductions */}
               <div className="grid grid-cols-1 md:grid-cols-2">
                 {/* Earnings */}
-                <div className="border-r-2 border-gray-300 dark:border-gray-600">
-                  <div className="bg-green-100 dark:bg-green-900 border-b-2 border-gray-300 dark:border-gray-600 p-3">
+                <div className="border-r-2 border-slate-300 dark:border-slate-600">
+                  <div className="bg-green-100 dark:bg-green-900 border-b-2 border-slate-300 dark:border-slate-600 p-3">
                     <h3 className="font-bold text-green-800 dark:text-green-200 text-center">
                       Earnings
                     </h3>
                   </div>
-                  <div className="divide-y divide-gray-200 dark:divide-gray-600">
+                  <div className="divide-y divide-slate-200 dark:divide-slate-600">
                     {salary &&
                       summary &&
                       (() => {
@@ -1200,7 +1201,7 @@ const PayslipGenerator = () => {
 
                         return (
                           <>
-                            <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                               <div className="font-medium">BASIC</div>
                               <div className="text-right font-semibold">
                                 ₹
@@ -1209,7 +1210,7 @@ const PayslipGenerator = () => {
                                 })}
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                               <div className="font-medium">
                                 HOUSE RENT ALLOWANCE
                               </div>
@@ -1220,7 +1221,7 @@ const PayslipGenerator = () => {
                                 })}
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                               <div className="font-medium">
                                 SPECIAL ALLOWANCE
                               </div>
@@ -1231,7 +1232,7 @@ const PayslipGenerator = () => {
                                 })}
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                               <div className="font-medium">HOT SKILL BONUS</div>
                               <div className="text-right font-semibold">
                                 ₹
@@ -1240,7 +1241,7 @@ const PayslipGenerator = () => {
                                 })}
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 p-3 bg-green-50 dark:bg-green-900 font-bold text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 bg-green-50 dark:bg-green-900 font-bold text-slate-800 dark:text-white">
                               <div>GROSS EARNING</div>
                               <div className="text-right text-green-700 dark:text-green-300">
                                 ₹
@@ -1258,12 +1259,12 @@ const PayslipGenerator = () => {
 
                 {/* Deductions */}
                 <div>
-                  <div className="bg-red-100 dark:bg-red-900 border-b-2 border-gray-300 dark:border-gray-600 p-3">
+                  <div className="bg-red-100 dark:bg-red-900 border-b-2 border-slate-300 dark:border-slate-600 p-3">
                     <h3 className="font-bold text-red-800 dark:text-red-200 text-center">
                       Deductions
                     </h3>
                   </div>
-                  <div className="divide-y divide-gray-200 dark:divide-gray-600">
+                  <div className="divide-y divide-slate-200 dark:divide-slate-600">
                     {salary &&
                       (() => {
                         const pf = salary.providentFund || 0;
@@ -1274,7 +1275,7 @@ const PayslipGenerator = () => {
 
                         return (
                           <>
-                            <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                               <div className="font-medium">PROVIDENT FUND</div>
                               <div className="text-right font-semibold">
                                 ₹
@@ -1284,7 +1285,7 @@ const PayslipGenerator = () => {
                                 })}
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                               <div className="font-medium">
                                 PROFESSIONAL TAX
                               </div>
@@ -1296,7 +1297,7 @@ const PayslipGenerator = () => {
                                 })}
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                               <div className="font-medium">INCOME TAX</div>
                               <div className="text-right font-semibold">
                                 ₹
@@ -1305,7 +1306,7 @@ const PayslipGenerator = () => {
                                 })}
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 p-3 bg-red-50 dark:bg-red-900 font-bold text-gray-800 dark:text-white">
+                            <div className="grid grid-cols-2 p-3 bg-red-50 dark:bg-red-900 font-bold text-slate-800 dark:text-white">
                               <div>GROSS DEDUCTIONS</div>
                               <div className="text-right text-red-700 dark:text-red-300">
                                 ₹
@@ -1323,7 +1324,7 @@ const PayslipGenerator = () => {
               </div>
 
               {/* Net Pay */}
-              <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 text-center">
+              <div className="bg-brand-600 text-white p-4 text-center">
                 <div className="text-2xl font-bold">
                   {salary &&
                     summary &&
@@ -1370,8 +1371,8 @@ const PayslipGenerator = () => {
               </div>
 
               {/* Footer */}
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 text-center">
-                <p className="text-sm italic text-gray-600 dark:text-gray-300">
+              <div className="bg-slate-50 dark:bg-slate-700 p-4 text-center">
+                <p className="text-sm italic text-slate-600 dark:text-slate-300">
                   ** This is a computer generated payslip and does not require
                   signature and stamp.
                 </p>

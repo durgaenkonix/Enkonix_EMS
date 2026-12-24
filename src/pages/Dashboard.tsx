@@ -38,8 +38,14 @@ import {
   AlertTriangle,
   MapPin,
   LogIn,
-  LogOut
+  LogOut,
+  Building2,
+  Laptop,
+  Wifi,
+  WifiOff
 } from "lucide-react";
+import HRDashboardVisuals from "../components/HRDashboardVisuals";
+import TeamsCalendar from "../components/TeamsCalendar";
 import { useCalendarInfo } from '../hooks/useCalendarInfo';
 import { useNavigate } from "react-router-dom";
 
@@ -243,15 +249,15 @@ function AIInsightsPanel({ attendanceData, className = "" }: { attendanceData: a
   }
   
   return (
-    <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden ${className}`}>
-      <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+    <div className={`bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden ${className}`}>
+      <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
         <div className="flex items-center">
-          <Brain className="h-5 w-5 text-purple-500 mr-2" />
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">AI Attendance Insights</h3>
+          <Brain className="h-5 w-5 text-brand-500 mr-2" />
+          <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200">AI Attendance Insights</h3>
         </div>
         <button 
           onClick={() => setExpanded(!expanded)}
-          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+          className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
         >
           {expanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
         </button>
@@ -261,20 +267,20 @@ function AIInsightsPanel({ attendanceData, className = "" }: { attendanceData: a
         <div className="p-4">
           {/* Stats Summary */}
           <div className="grid grid-cols-4 gap-2 mb-4">
-            <div className="bg-blue-50 dark:bg-blue-900/30 p-2 rounded text-center">
-              <div className="text-sm text-gray-600 dark:text-gray-400">Attendance</div>
-              <div className="text-xl font-bold text-blue-600 dark:text-blue-400">{analysis.stats?.attendanceRate?.toFixed(1) ?? '--'}%</div>
+            <div className="bg-brand-50 dark:bg-brand-900/30 p-2 rounded text-center">
+              <div className="text-sm text-slate-600 dark:text-slate-400">Attendance</div>
+              <div className="text-xl font-bold text-brand-600 dark:text-brand-400">{analysis.stats?.attendanceRate?.toFixed(1) ?? '--'}%</div>
             </div>
             <div className="bg-green-50 dark:bg-green-900/30 p-2 rounded text-center">
-              <div className="text-sm text-gray-600 dark:text-gray-400">Present</div>
+              <div className="text-sm text-slate-600 dark:text-slate-400">Present</div>
               <div className="text-xl font-bold text-green-600 dark:text-green-400">{analysis.stats?.presentDays ?? '--'}</div>
             </div>
-            <div className="bg-yellow-50 dark:bg-yellow-900/30 p-2 rounded text-center">
-              <div className="text-sm text-gray-600 dark:text-gray-400">Late</div>
-              <div className="text-xl font-bold text-yellow-600 dark:text-yellow-400">{analysis.stats?.lateDays ?? '--'}</div>
+            <div className="bg-amber-50 dark:bg-amber-900/30 p-2 rounded text-center">
+              <div className="text-sm text-slate-600 dark:text-slate-400">Late</div>
+              <div className="text-xl font-bold text-amber-600 dark:text-amber-400">{analysis.stats?.lateDays ?? '--'}</div>
             </div>
             <div className="bg-red-50 dark:bg-red-900/30 p-2 rounded text-center">
-              <div className="text-sm text-gray-600 dark:text-gray-400">Absent</div>
+              <div className="text-sm text-slate-600 dark:text-slate-400">Absent</div>
               <div className="text-xl font-bold text-red-600 dark:text-red-400">{analysis.stats?.absentDays ?? '--'}</div>
             </div>
           </div>
@@ -282,12 +288,12 @@ function AIInsightsPanel({ attendanceData, className = "" }: { attendanceData: a
           {/* Insights */}
           {analysis.insights.length > 0 && (
             <div className="mb-4">
-              <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Insights</h4>
+              <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Insights</h4>
               <ul className="space-y-1">
                 {analysis.insights.map((insight, index) => (
                   <li key={index} className="flex items-start">
-                    <LightbulbIcon className="h-4 w-4 text-yellow-500 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600 dark:text-gray-400">{insight}</span>
+                    <LightbulbIcon className="h-4 w-4 text-amber-500 mr-2 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-slate-600 dark:text-slate-400">{insight}</span>
                   </li>
                 ))}
               </ul>
@@ -297,12 +303,12 @@ function AIInsightsPanel({ attendanceData, className = "" }: { attendanceData: a
           {/* Recommendations */}
           {analysis.recommendations.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Recommendations</h4>
+              <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Recommendations</h4>
               <ul className="space-y-1">
                 {analysis.recommendations.map((recommendation, index) => (
                   <li key={index} className="flex items-start">
-                    <Sparkles className="h-4 w-4 text-purple-500 mr-2 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600 dark:text-gray-400">{recommendation}</span>
+                    <Sparkles className="h-4 w-4 text-brand-500 mr-2 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-slate-600 dark:text-slate-400">{recommendation}</span>
                   </li>
                 ))}
               </ul>
@@ -406,82 +412,108 @@ function HolidayCalendar({
   }, [holidays]);
   
   return (
-    <div className="bg-gradient-to-br from-blue-50 via-pink-50 to-yellow-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-4 mt-8 w-full max-w-xl mx-auto">
-      <h2 className="text-lg font-bold mb-2 text-center text-blue-700 dark:text-blue-300">
-        📅 {year}-{String(Number(month) + 1).padStart(2, "0")}
-      </h2>
-      
-      {/* AI Leave Suggestion */}
-      {optimalLeaveDate && (
-        <div className="mb-3 p-2 bg-blue-100 dark:bg-blue-900 rounded-lg text-xs text-center">
-          <span className="font-bold">🤖 AI Suggestion:</span> Consider taking leave on {new Date(optimalLeaveDate).toLocaleDateString()} for a long weekend
-        </div>
-      )}
-      
-      <div className="grid grid-cols-7 gap-1 text-xs font-semibold text-center mb-1">
-        {"SMTWTFS".split("").map((d: string, i: number) => (
-          <div key={`${d}-${i}`}>{d}</div>
+    <div className="bg-white dark:bg-dark-surface rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden w-full">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
+          Holiday & Working Day Schedule — {year}-{String(Number(month) + 1).padStart(2, "0")}
+        </h2>
+        {optimalLeaveDate && (
+          <div className="px-2.5 py-1 bg-brand-50 dark:bg-brand-950/50 border border-brand-200/70 dark:border-brand-800/60 rounded-md text-xs text-brand-700 dark:text-brand-300">
+            <span className="font-semibold">Leave Tip:</span> {new Date(optimalLeaveDate).toLocaleDateString()} forms a long weekend
+          </div>
+        )}
+      </div>
+
+      <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
+        <div className="sr-only">SMTWTFS</div>
+        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
+          <div
+            key={d}
+            className="py-2 px-3 text-[11px] font-semibold  text-slate-500 dark:text-slate-400 border-r last:border-r-0 border-slate-200 dark:border-slate-800"
+          >
+            {d}
+          </div>
         ))}
       </div>
       {weeks.map((week: any[], wi: number) => (
-        <div key={wi} className="grid grid-cols-7 gap-1 mb-1">
+        <div key={wi} className="grid grid-cols-7 border-b last:border-b-0 border-slate-200 dark:border-slate-800">
           {week.map((date: any, di: number) => {
-            if (!date) return <div key={`${wi}-${di}`} />;
+            if (!date) {
+              return (
+                <div
+                  key={`${wi}-${di}`}
+                  className="min-h-[76px] bg-slate-50/50 dark:bg-slate-900/20 border-r last:border-r-0 border-slate-200 dark:border-slate-800"
+                />
+              );
+            }
             const info = holidays[date];
             const isWeekend =
               new Date(date).getUTCDay() === 0 || new Date(date).getUTCDay() === 6;
-            let bg = "";
+            let cellBg = "bg-white dark:bg-dark-surface";
+            let badgeClass = "";
             let text = "";
             let importance = getHolidayImportance(date, info);
-            
+
             if (info?.type === "holiday") {
-              // Apply different styles based on holiday importance
-              if (importance === 3) {
-                bg = "bg-gradient-to-br from-red-300 via-pink-200 to-yellow-100 dark:from-red-600 dark:via-pink-700 dark:to-yellow-600";
-              } else if (importance === 2) {
-                bg = "bg-gradient-to-br from-red-200 via-pink-200 to-yellow-100 dark:from-red-700 dark:via-pink-800 dark:to-yellow-700";
-              } else {
-                bg = "bg-gradient-to-br from-red-100 via-pink-100 to-yellow-50 dark:from-red-800 dark:via-pink-900 dark:to-yellow-800";
-              }
+              cellBg = "bg-rose-50/50 dark:bg-rose-950/20";
+              badgeClass = "bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300";
               text = "Holiday";
             } else if (info?.type === "working") {
-              bg = "bg-gradient-to-br from-green-200 via-blue-100 to-green-100 dark:from-green-700 dark:via-blue-900 dark:to-green-800";
+              cellBg = "bg-emerald-50/50 dark:bg-emerald-950/20";
+              badgeClass = "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300";
               text = "Working";
             } else if (isWeekend) {
-              bg = "bg-gradient-to-br from-gray-200 via-gray-100 to-gray-50 dark:from-gray-700 dark:via-gray-800 dark:to-gray-900";
+              cellBg = "bg-slate-50/70 dark:bg-slate-900/40";
+              badgeClass = "bg-slate-200/70 text-slate-600 dark:bg-slate-800 dark:text-slate-400";
               text = "Weekend";
             }
-            
-            // Highlight optimal leave suggestion
+
             if (date === optimalLeaveDate) {
-              bg = "bg-gradient-to-br from-blue-200 via-indigo-100 to-purple-100 dark:from-blue-700 dark:via-indigo-800 dark:to-purple-800";
+              badgeClass = "bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300";
               text = "Suggested Leave";
             }
-            
-            if (date === today) bg += " ring-2 ring-blue-500";
-            
+
+            const isToday = date === today;
+
             return (
-              <div key={`${wi}-${di}`} className={`relative group transition-all duration-200`}>
+              <div
+                key={`${wi}-${di}`}
+                className={`relative group border-r last:border-r-0 border-slate-200 dark:border-slate-800 ${cellBg}`}
+              >
                 <button
-                  className={`rounded p-1 h-14 w-full flex flex-col items-center justify-center ${bg} ${adminMode ? "hover:ring-2 hover:ring-blue-400" : ""} transition-all duration-200 shadow-sm`}
+                  className={`p-2 min-h-[76px] w-full flex flex-col items-start justify-between text-left ${
+                    adminMode ? "hover:bg-slate-100/70 dark:hover:bg-slate-800/60" : ""
+                  } transition-colors`}
                   title={info?.description || info?.reason || text}
                   disabled={!adminMode || loading}
                   onClick={() => adminMode && onToggleDay && onToggleDay(date, info?.type)}
                 >
-                  <span className="font-bold text-base md:text-lg lg:text-xl">{Number(String(date).slice(-2))}</span>
-                  <span className="text-xs md:text-sm">{text}</span>
+                  <span
+                    className={`inline-flex items-center justify-center w-6 h-6 text-xs font-semibold rounded-full tabular-nums ${
+                      isToday
+                        ? "bg-brand-600 text-white"
+                        : "text-slate-700 dark:text-slate-200"
+                    }`}
+                  >
+                    {Number(String(date).slice(-2))}
+                  </span>
+                  {text && (
+                    <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${badgeClass}`}>
+                      {text}
+                    </span>
+                  )}
                   {info?.reason && (
-                    <span className="text-[10px] text-gray-600 dark:text-gray-300 truncate max-w-full">
-                      {importance > 1 && "🌟 "}{info.reason}
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-full">
+                      {info.reason}
                     </span>
                   )}
                 </button>
                 
                 {/* Holiday tooltip with more details */}
                 {info?.type === "holiday" && info.description && (
-                  <div className="absolute z-10 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-opacity duration-300 bottom-full left-1/2 transform -translate-x-1/2 w-48 bg-white dark:bg-gray-800 p-2 rounded shadow-lg text-xs mb-2">
-                    <div className="font-bold text-blue-600 dark:text-blue-300">{info.reason}</div>
-                    <div className="mt-1 text-gray-600 dark:text-gray-300">{info.description}</div>
+                  <div className="absolute z-10 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-opacity duration-300 bottom-full left-1/2 transform -translate-x-1/2 w-48 bg-white dark:bg-slate-800 p-2 rounded shadow-sm text-xs mb-2">
+                    <div className="font-bold text-brand-600 dark:text-brand-300">{info.reason}</div>
+                    <div className="mt-1 text-slate-600 dark:text-slate-300">{info.description}</div>
                   </div>
                 )}
                 
@@ -489,10 +521,10 @@ function HolidayCalendar({
                 {customEventsByDate[date] && (
                   <div className="flex flex-wrap justify-center gap-1 mt-0.5">
                     {customEventsByDate[date].map((ev, idx) => {
-                      let icon = '📌', bg = 'bg-indigo-400', ring = 'ring-indigo-300';
-                      if (ev.extendedProps.customType === 'Meeting') { icon = '🤝'; bg = 'bg-blue-400'; ring = 'ring-blue-300'; }
-                      if (ev.extendedProps.customType === 'Deadline') { icon = '⏳'; bg = 'bg-yellow-400'; ring = 'ring-yellow-300'; }
-                      if (ev.extendedProps.customType === 'Announcement') { icon = '📢'; bg = 'bg-pink-400'; ring = 'ring-pink-300'; }
+                      let icon = '', bg = 'bg-brand-400', ring = 'ring-brand-300';
+                      if (ev.extendedProps.customType === 'Meeting') { icon = ''; bg = 'bg-brand-400'; ring = 'ring-brand-300'; }
+                      if (ev.extendedProps.customType === 'Deadline') { icon = ''; bg = 'bg-amber-400'; ring = 'ring-amber-300'; }
+                      if (ev.extendedProps.customType === 'Announcement') { icon = ''; bg = 'bg-brand-400'; ring = 'ring-brand-300'; }
                       return (
                         <span
                           key={ev.id}
@@ -585,16 +617,24 @@ const AdminAttendanceCalendar = () => {
   }, [events, calendarDays]);
 
   useEffect(() => {
+    if (!user) return;
     const fetchEmployees = async () => {
-      const employeeSnapshot = await getDocs(collection(db, "employees"));
-      const empMap: Record<string, any> = {};
-      employeeSnapshot.forEach((doc) => {
-        empMap[doc.id] = { id: doc.id, ...doc.data() };
-      });
-      setEmployeeMap(empMap);
+      try {
+        const q = isAdmin(userData)
+          ? collection(db, "employees")
+          : query(collection(db, "employees"), where("email", "==", user.email || ""));
+        const employeeSnapshot = await getDocs(q);
+        const empMap: Record<string, any> = {};
+        employeeSnapshot.forEach((doc) => {
+          empMap[doc.id] = { id: doc.id, ...doc.data() };
+        });
+        setEmployeeMap(empMap);
+      } catch (err) {
+        console.error("Failed to fetch employees:", err);
+      }
     };
     fetchEmployees();
-  }, []);
+  }, [user, userData]);
 
   useEffect(() => {
     // Birthday check from ManageEmployes.tsx
@@ -717,7 +757,10 @@ const AdminAttendanceCalendar = () => {
       }
       setLoading(true);
       try {
-      const snapshot = await getDocs(collection(db, "attendanceSummary"));
+      const summaryQuery = isAdmin(userData)
+        ? collection(db, "attendanceSummary")
+        : query(collection(db, "attendanceSummary"), where("userId", "==", user?.uid || ""));
+      const snapshot = await getDocs(summaryQuery);
       const attendanceEvents: any[] = [];
       const deptSet = new Set<string>();
 
@@ -750,7 +793,7 @@ const AdminAttendanceCalendar = () => {
               hours,
               status,
               name: employee?.name || name,
-              email: currentUserEmail,
+              email: employee?.email || currentUserEmail,
               department,
               profileImageUrl: employee?.profileImageUrl,
             },
@@ -959,11 +1002,16 @@ const AdminAttendanceCalendar = () => {
 
   // Attendance Anomaly Detection
   useEffect(() => {
+    if (!user) return;
     const detectAnomalies = async () => {
-      const year = calendarYear;
-      const month = calendarMonth;
-      const monthKey = `${year}-${String(month + 1).padStart(2, "0")}`;
-      const summarySnap = await getDocs(collection(db, "attendanceSummary"));
+      try {
+        const year = calendarYear;
+        const month = calendarMonth;
+        const monthKey = `${year}-${String(month + 1).padStart(2, "0")}`;
+        const summaryQuery = isAdmin(userData)
+          ? collection(db, "attendanceSummary")
+          : query(collection(db, "attendanceSummary"), where("userId", "==", user.uid));
+        const summarySnap = await getDocs(summaryQuery);
       const alerts: any[] = [];
       for (const docSnap of summarySnap.docs) {
         const data = docSnap.data();
@@ -998,18 +1046,26 @@ const AdminAttendanceCalendar = () => {
         }
       }
       setAttendanceAlerts(alerts);
+      } catch (err) {
+        console.error("Failed to detect attendance anomalies:", err);
+      }
     };
     detectAnomalies();
-  }, [calendarMonth, calendarYear, calendarRefresh]);
+  }, [calendarMonth, calendarYear, calendarRefresh, user, userData]);
 
   // Burnout Risk Detection
   useEffect(() => {
+    if (!user) return;
     const detectBurnoutRisk = async () => {
-      const year = calendarYear;
-      const month = calendarMonth;
-      const monthKey = `${year}-${String(month + 1).padStart(2, "0")}`;
+      try {
+        const year = calendarYear;
+        const month = calendarMonth;
+        const monthKey = `${year}-${String(month + 1).padStart(2, "0")}`;
 
-      const summarySnap = await getDocs(collection(db, "attendanceSummary"));
+        const summaryQuery = isAdmin(userData)
+          ? collection(db, "attendanceSummary")
+          : query(collection(db, "attendanceSummary"), where("userId", "==", user.uid));
+        const summarySnap = await getDocs(summaryQuery);
       const alerts: any[] = [];
 
       for (const docSnap of summarySnap.docs) {
@@ -1064,12 +1120,15 @@ const AdminAttendanceCalendar = () => {
         }
       }
       setBurnoutAlerts(alerts);
+      } catch (err) {
+        console.error("Failed to detect burnout risk:", err);
+      }
     };
 
     if(!calendarLoading) {
         detectBurnoutRisk();
     }
-  }, [calendarMonth, calendarYear, calendarDays, calendarLoading]);
+  }, [calendarMonth, calendarYear, calendarDays, calendarLoading, user, userData]);
 
   const renderEventContent = (eventInfo: any) => {
     const { profileImageUrl, name, status, type, customType, title, logoUrl } = eventInfo.event.extendedProps;
@@ -1083,9 +1142,9 @@ const AdminAttendanceCalendar = () => {
           </div>
         );
       }
-        const icon = customType === 'Meeting' ? '🤝' : customType === 'Deadline' ? '⏳' : customType === 'Announcement' ? '📢' : '📌';
-        const bgColor = customType === 'Meeting' ? 'bg-blue-100' : customType === 'Deadline' ? 'bg-yellow-100' : customType === 'Announcement' ? 'bg-purple-100' : 'bg-indigo-100';
-        const textColor = customType === 'Meeting' ? 'text-blue-800' : customType === 'Deadline' ? 'text-yellow-800' : customType === 'Announcement' ? 'text-purple-800' : 'text-indigo-800';
+        const icon = customType === 'Meeting' ? '' : customType === 'Deadline' ? '' : customType === 'Announcement' ? '' : '';
+        const bgColor = customType === 'Meeting' ? 'bg-brand-100' : customType === 'Deadline' ? 'bg-amber-100' : customType === 'Announcement' ? 'bg-brand-100' : 'bg-brand-100';
+        const textColor = customType === 'Meeting' ? 'text-brand-800' : customType === 'Deadline' ? 'text-amber-800' : customType === 'Announcement' ? 'text-brand-800' : 'text-brand-800';
         return (
              <div title={title} className={`flex items-center gap-1.5 w-full h-full p-1 ${bgColor} border rounded-md`}>
                 <span className="text-sm">{icon}</span>
@@ -1098,10 +1157,10 @@ const AdminAttendanceCalendar = () => {
         return (
           <div className="flip-card w-full h-full">
             <div className="flip-card-inner">
-              <div className="flip-card-front flex items-center justify-center bg-pink-100 border border-pink-200 rounded-md">
-                <PartyPopper className="h-5 w-5 text-pink-600" />
+              <div className="flip-card-front flex items-center justify-center bg-brand-100 border border-brand-200 rounded-md">
+                <PartyPopper className="h-5 w-5 text-brand-600" />
               </div>
-              <div className="flip-card-back bg-gradient-to-br from-pink-400 to-yellow-300 text-white p-1">
+              <div className="flip-card-back bg-white dark:bg-dark-surface text-white p-1">
                 <img
                   src={profileImageUrl || '/public/logo.jpg'}
                   alt={name}
@@ -1161,7 +1220,7 @@ const AdminAttendanceCalendar = () => {
       case "leave":
         return "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200";
       default:
-        return "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200";
+        return "bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200";
     }
   };
 
@@ -1267,13 +1326,13 @@ const AdminAttendanceCalendar = () => {
       customEventsByDate[ev.start].push(ev);
     });
     return (
-      <div className="bg-gradient-to-br from-blue-50 via-pink-50 to-yellow-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-2 sm:p-4 w-full max-w-6xl mx-auto overflow-x-auto">
+      <div className="bg-white dark:bg-dark-surface rounded-xl shadow p-2 sm:p-4 w-full max-w-6xl mx-auto overflow-x-auto">
         <div className="flex justify-between items-center mb-2">
-          <button onClick={onPrevMonth} className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600">Prev</button>
-          <h2 className="text-lg font-bold text-blue-700 dark:text-blue-300">
+          <button onClick={onPrevMonth} className="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-slate-600">Prev</button>
+          <h2 className="text-lg font-bold text-brand-700 dark:text-brand-300">
             {months[month]} {year}
           </h2>
-          <button onClick={onNextMonth} className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600">Next</button>
+          <button onClick={onNextMonth} className="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-slate-600">Next</button>
         </div>
         <div className="grid grid-cols-7 gap-1 text-xs font-semibold text-center mb-1">
           {"SMTWTFS".split("").map((d: string, i: number) => (
@@ -1287,12 +1346,12 @@ const AdminAttendanceCalendar = () => {
               const info = holidays[date];
               const isWeekend = new Date(date).getUTCDay() === 0 || new Date(date).getUTCDay() === 6;
               let bg = "";
-              if (date === today) bg = "ring-2 ring-blue-500";
-              else if (info?.type === "holiday") bg = "bg-gradient-to-br from-red-200 via-yellow-100 to-pink-100 dark:from-red-700 dark:via-red-800 dark:to-pink-800";
-              else if (isWeekend) bg = "bg-gradient-to-br from-gray-200 via-gray-100 to-gray-50 dark:from-gray-700 dark:via-gray-800 dark:to-gray-900";
-              else bg = "bg-white dark:bg-gray-800";
+              if (date === today) bg = "ring-2 ring-brand-500";
+              else if (info?.type === "holiday") bg = "bg-white dark:bg-dark-surface";
+              else if (isWeekend) bg = "bg-white dark:bg-dark-surface";
+              else bg = "bg-white dark:bg-slate-800";
     return (
-                <div key={`${wi}-${di}`} className={`relative group transition-all duration-200 rounded-lg shadow-sm p-1 h-20 sm:h-24 flex flex-col items-center justify-start ${bg} hover:scale-105`}>
+                <div key={`${wi}-${di}`} className={`relative group transition-all duration-200 rounded-lg shadow-sm p-1 h-20 sm:h-24 flex flex-col items-center justify-start ${bg} `}>
                   <span className="font-bold text-base md:text-lg lg:text-xl mb-1">{Number(String(date).slice(-2))}</span>
                   {/* Active users avatars or count */}
                   {activeUsersByDate[date] && activeUsersByDate[date].length > 0 ? (
@@ -1307,7 +1366,7 @@ const AdminAttendanceCalendar = () => {
                             title={user.name}
                           />
                         ) : (
-                          <span key={idx} className="w-6 h-6 rounded-full bg-blue-400 flex items-center justify-center text-white text-xs font-bold shadow" title={user.name}>{user.name ? user.name.charAt(0) : '?'}</span>
+                          <span key={idx} className="w-6 h-6 rounded-full bg-brand-400 flex items-center justify-center text-white text-xs font-bold shadow" title={user.name}>{user.name ? user.name.charAt(0) : '?'}</span>
                         )
                       ))}
                       {activeUsersByDate[date].length > 3 && (
@@ -1315,23 +1374,27 @@ const AdminAttendanceCalendar = () => {
                       )}
                     </div>
                   ) : (
-                    <span className="text-xs text-gray-400 mb-1">No active</span>
+                    <span className="text-xs text-slate-400 mb-1">No active</span>
                   )}
                   {/* Holiday/event icons */}
                   <div className="flex flex-wrap gap-1 justify-center">
-                    {info?.type === "holiday" && <span title={info.reason} className="text-lg">🎉</span>}
+                    {info?.type === "holiday" && (
+                      <span title={info.reason} className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                        Holiday
+                      </span>
+                    )}
                     {customEventsByDate[date] && customEventsByDate[date].map((ev, idx) => {
-                      let icon = '📌';
-                      if (ev.extendedProps?.customType === 'Meeting') icon = '🤝';
-                      if (ev.extendedProps?.customType === 'Deadline') icon = '⏳';
-                      if (ev.extendedProps?.customType === 'Announcement') icon = '📢';
+                      let icon = '';
+                      if (ev.extendedProps?.customType === 'Meeting') icon = '';
+                      if (ev.extendedProps?.customType === 'Deadline') icon = '';
+                      if (ev.extendedProps?.customType === 'Announcement') icon = '';
                       return <span key={idx} title={ev.title} className="text-lg">{icon}</span>;
                     })}
                 </div>
                   {/* Add event button for admin */}
                   {adminMode && (
                 <button
-                      className="absolute top-1 right-1 p-1 rounded bg-blue-200 hover:bg-blue-400 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="absolute top-1 right-1 p-1 rounded bg-brand-200 hover:bg-brand-400 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
                       onClick={() => onAddEvent(date)}
                       disabled={new Date(date) < new Date(new Date().toISOString().slice(0, 10))}
                       title={new Date(date) < new Date(new Date().toISOString().slice(0, 10)) ? 'Cannot add to past days' : 'Add event/holiday'}
@@ -1397,8 +1460,10 @@ const AdminAttendanceCalendar = () => {
   const [attendanceUsers, setAttendanceUsers] = useState<{ online: { id: string; name: string; wfh: boolean }[]; offline: { id: string; name: string; wfh: boolean }[] }>({ online: [], offline: [] });
 
   useEffect(() => {
+    if (!user || !isAdmin(userData)) return;
     const fetchAttendanceStatus = async () => {
-      const employeeSnap = await getDocs(collection(db, "employees"));
+      try {
+        const employeeSnap = await getDocs(collection(db, "employees"));
       const employeeData = employeeSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
       const attendanceSnap = await getDocs(collection(db, "attendance"));
       const todayStr = new Date().toISOString().split("T")[0];
@@ -1447,19 +1512,22 @@ const AdminAttendanceCalendar = () => {
         }
       }
       setAttendanceUsers({ online, offline });
+      } catch (err) {
+        console.error("Failed to fetch attendance status:", err);
+      }
     };
     fetchAttendanceStatus();
-  }, [calendarRefresh]);
+  }, [calendarRefresh, user, userData]);
 
   useEffect(() => {
-    if (attendanceUsers.online.length > 0) {
+    if (isAdmin(userData) && attendanceUsers.online.length > 0) {
       // Write the list to Firestore (overwrite each time)
       setDoc(doc(db, "onlineUsers", "current"), {
         users: attendanceUsers.online.map(u => u.name),
         updatedAt: new Date().toISOString(),
-      });
+      }).catch(() => {});
     }
-  }, [attendanceUsers.online]);
+  }, [attendanceUsers.online, userData]);
 
   // Filter user lists by selected department for all user panels
   const filteredWfhUsers = React.useMemo(() => {
@@ -1578,7 +1646,7 @@ const AdminAttendanceCalendar = () => {
 
     return (
       <div 
-        className="fixed z-[9999] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-2xl p-4 min-w-80 max-w-96 pointer-events-none"
+        className="fixed z-[9999] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-lg shadow-sm p-4 min-w-80 max-w-96 pointer-events-none"
         style={{
           left: tooltipPosition.x - 160, // Center the tooltip
           top: tooltipPosition.y - 200, // Position above the cursor
@@ -1586,9 +1654,9 @@ const AdminAttendanceCalendar = () => {
       >
         <div className="flex items-center gap-2 mb-3">
           <div className="w-3 h-3 rounded-full bg-green-500"></div>
-          <span className="font-semibold text-gray-800 dark:text-white">{user.name}</span>
+          <span className="font-semibold text-slate-800 dark:text-white">{user.name}</span>
           {user.wfh && (
-            <span className="text-xs text-blue-600 bg-blue-100 dark:bg-blue-900 dark:text-blue-300 px-2 py-1 rounded-full">
+            <span className="text-xs text-brand-600 bg-brand-100 dark:bg-brand-900 dark:text-brand-300 px-2 py-1 rounded-full">
               WFH
             </span>
           )}
@@ -1596,76 +1664,116 @@ const AdminAttendanceCalendar = () => {
         
         {loading ? (
           <div className="text-center py-4">
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="text-sm text-gray-500 mt-2">Loading attendance data...</p>
+            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-brand-600 mx-auto"></div>
+            <p className="text-sm text-slate-500 mt-2">Loading attendance data...</p>
           </div>
         ) : attendanceData ? (
           <div className="space-y-3">
-            <div className="border-b border-gray-200 dark:border-gray-600 pb-2">
+            <div className="border-b border-slate-200 dark:border-slate-600 pb-2">
               <div className="flex items-center gap-2 text-green-600 dark:text-green-400 mb-1">
                 <LogIn className="w-4 h-4" />
                 <span className="font-medium text-sm">First Login</span>
               </div>
-              <div className="text-sm text-gray-700 dark:text-gray-300 ml-6">
-                <div className="font-mono">{attendanceData.firstLogin}</div>
-                <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
+              <div className="text-sm text-slate-700 dark:text-slate-300 ml-6">
+                <div className="tabular-nums">{attendanceData.firstLogin}</div>
+                <div className="flex items-center gap-1 text-xs text-slate-500 mt-1">
                   <MapPin className="w-3 h-3" />
                   <span className="truncate">{attendanceData.firstLoginLocation}</span>
                 </div>
               </div>
             </div>
             
-            <div className="border-b border-gray-200 dark:border-gray-600 pb-2">
+            <div className="border-b border-slate-200 dark:border-slate-600 pb-2">
               <div className="flex items-center gap-2 text-red-600 dark:text-red-400 mb-1">
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium text-sm">Last Logout</span>
               </div>
-              <div className="text-sm text-gray-700 dark:text-gray-300 ml-6">
-                <div className="font-mono">{attendanceData.lastLogout}</div>
-                <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
+              <div className="text-sm text-slate-700 dark:text-slate-300 ml-6">
+                <div className="tabular-nums">{attendanceData.lastLogout}</div>
+                <div className="flex items-center gap-1 text-xs text-slate-500 mt-1">
                   <MapPin className="w-3 h-3" />
                   <span className="truncate">{attendanceData.lastLogoutLocation}</span>
                 </div>
               </div>
             </div>
             
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-slate-500">
               <span className="font-medium">Sessions today:</span> {attendanceData.totalSessions}
             </div>
           </div>
         ) : (
-          <div className="text-center py-4 text-gray-500">
+          <div className="text-center py-4 text-slate-500">
             <p className="text-sm">No attendance data available</p>
           </div>
         )}
         
         {/* Arrow pointing down */}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-200 dark:border-t-gray-600"></div>
+        <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-slate-200 dark:border-t-slate-600"></div>
       </div>
     );
   };
 
   // State for hover/clicked user for chat
   const [selectedChatUser, setSelectedChatUser] = useState<any>(null);
+  const [pendingApprovalsCount, setPendingApprovalsCount] = useState(0);
+  const [onLeaveTodayCount, setOnLeaveTodayCount] = useState(0);
+
+  useEffect(() => {
+    if (!user) return;
+    const fetchLeaveCounts = async () => {
+      try {
+        const q = isAdmin(userData)
+          ? collection(db, "leaveManage")
+          : query(collection(db, "leaveManage"), where("userId", "==", user.uid));
+        const snap = await getDocs(q);
+        const todayStr = new Date().toISOString().slice(0, 10);
+        let pending = 0;
+        let onLeaveToday = 0;
+        snap.forEach((d) => {
+          const data = d.data();
+          if (data.status === "pending") pending++;
+          if (data.status === "accepted" && data.date === todayStr) onLeaveToday++;
+        });
+        setPendingApprovalsCount(pending);
+        setOnLeaveTodayCount(onLeaveToday);
+      } catch {
+        // Non-blocking
+      }
+    };
+    fetchLeaveCounts();
+  }, [user, userData]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4 md:p-6 space-y-6">
+    <div className="space-y-6">
+      {/* Enterprise HR KPI & Visual Analytics */}
+      <HRDashboardVisuals
+        userName={userData?.fullName || user?.email || "HR Administrator"}
+        role={normalizeRole(userData?.role, user?.email)}
+        wfhCount={filteredWfhUsers.length}
+        officeCount={filteredOfficeUsers.length}
+        onlineCount={filteredOnlineUsers.length}
+        offlineCount={filteredOfflineUsers.length}
+        pendingApprovalsCount={pendingApprovalsCount}
+        onLeaveCount={onLeaveTodayCount}
+        events={events}
+        employeeMap={employeeMap}
+      />
       {/* Birthday wishes */}
       {todaysBirthdays.length > 0 && (
         <div className="mb-6 flex flex-wrap gap-4 items-center justify-center animate-fade-in">
           {todaysBirthdays.map(emp => (
             <div
               key={emp.id}
-              className="flex items-center gap-3 bg-gradient-to-r from-pink-200 via-yellow-100 to-blue-100 dark:from-pink-700 dark:via-yellow-700 dark:to-blue-800 rounded-2xl shadow-xl px-6 py-4 border border-pink-200 dark:border-pink-600 hover:scale-105 transition-all duration-300"
+              className="flex items-center gap-3 bg-white dark:bg-dark-surface rounded-2xl shadow-sm px-6 py-4 border border-brand-200 dark:border-brand-600  transition-all duration-300"
             >
               {emp.profileImageUrl ? (
-                <img src={emp.profileImageUrl} alt={emp.name} className="w-14 h-14 rounded-full object-cover border-4 border-pink-400 shadow-lg" />
+                <img src={emp.profileImageUrl} alt={emp.name} className="w-14 h-14 rounded-full object-cover border-4 border-brand-400 shadow-sm" />
               ) : (
-                <span className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg">{emp.name.charAt(0)}</span>
+                <span className="w-14 h-14 rounded-full bg-white dark:bg-dark-surface flex items-center justify-center text-white text-2xl font-bold shadow-sm">{emp.name.charAt(0)}</span>
               )}
               <div>
-                <div className="font-bold text-pink-700 dark:text-pink-200 text-xl flex items-center gap-2">🎉 Happy Birthday, {emp.name}!</div>
-                <div className="text-sm text-gray-600 dark:text-gray-200">Wishing you a wonderful year ahead!</div>
+                <div className="font-bold text-brand-700 dark:text-brand-200 text-xl flex items-center gap-2">Happy Birthday, {emp.name}!</div>
+                <div className="text-sm text-slate-600 dark:text-slate-200">Wishing you a wonderful year ahead!</div>
               </div>
             </div>
           ))}
@@ -1674,63 +1782,65 @@ const AdminAttendanceCalendar = () => {
 
       {/* Highlights Bar */}
       <div className="w-full mb-8">
-        <div className="flex flex-nowrap gap-4 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50">
+        <div className="flex flex-nowrap gap-4 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-brand-200 scrollbar-track-brand-50">
           {highlightAllEvents.length === 0 && (
-            <div className="text-gray-500 dark:text-gray-300 text-sm p-6 bg-white/50 dark:bg-gray-800/50 rounded-xl">No upcoming events, birthdays, or holidays in the next 30 days.</div>
+            <div className="text-slate-500 dark:text-slate-300 text-sm p-6 bg-white/50 dark:bg-slate-800/50 rounded-xl">No upcoming events, birthdays, or holidays in the next 30 days.</div>
           )}
           {highlightAllEvents.map(ev => {
             if (ev.type === 'birthday') {
               return (
                 <div
                   key={ev.id}
-                  className="min-w-[250px] max-w-xs flex-shrink-0 bg-gradient-to-br from-pink-200 via-pink-100 to-yellow-100 dark:from-pink-800 dark:via-pink-700 dark:to-yellow-700 rounded-2xl shadow-xl p-6 flex items-center gap-4 hover:scale-105 transition-all duration-300 cursor-pointer border border-pink-200 dark:border-pink-600"
+                  className="min-w-[250px] max-w-xs flex-shrink-0 bg-white dark:bg-dark-surface rounded-2xl shadow-sm p-6 flex items-center gap-4  transition-all duration-300 cursor-pointer border border-brand-200 dark:border-brand-600"
                   title={`Wish Happy Birthday to ${ev.name}!`}
                 >
                   <img
                     src={ev.profileImageUrl || '/public/logo.jpg'}
                     alt={ev.name}
-                    className="w-14 h-14 rounded-full object-cover border-4 border-pink-400 shadow-lg"
+                    className="w-14 h-14 rounded-full object-cover border-4 border-brand-400 shadow-sm"
                   />
                   <div>
-                    <div className="font-bold text-pink-700 dark:text-pink-200 text-lg flex items-center gap-2">
-                      🎂 {ev.name}
+                    <div className="font-bold text-brand-700 dark:text-brand-200 text-lg flex items-center gap-2">
+                      {ev.name}
                     </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-200 mt-1">
+                    <div className="text-sm text-slate-600 dark:text-slate-200 mt-1">
                       {format(new Date(ev.date), 'MMM d')}
                     </div>
-                    <div className="text-sm text-pink-600 dark:text-pink-200 font-semibold">Birthday</div>
+                    <div className="text-sm text-brand-600 dark:text-brand-200 font-semibold">Birthday</div>
                   </div>
                 </div>
               );
             }
             if (ev.type === 'custom') {
-              let icon = '📌', bg = 'from-indigo-200 via-indigo-100 to-blue-100', text = 'text-indigo-800', border = 'border-indigo-200';
-              if (ev.customType === 'Meeting') { icon = '🤝'; bg = 'from-blue-200 via-blue-100 to-green-100'; text = 'text-blue-800'; border = 'border-blue-200'; }
-              if (ev.customType === 'Deadline') { icon = '⏳'; bg = 'from-yellow-200 via-yellow-100 to-pink-100'; text = 'text-yellow-800'; border = 'border-yellow-200'; }
-              if (ev.customType === 'Announcement') { icon = '📢'; bg = 'from-purple-200 via-purple-100 to-pink-100'; text = 'text-purple-800'; border = 'border-purple-200'; }
+              let icon = '', bg = 'bg-white dark:bg-dark-surface', text = 'text-brand-800', border = 'border-brand-200';
+              if (ev.customType === 'Meeting') { icon = ''; bg = 'bg-white dark:bg-dark-surface'; text = 'text-brand-800'; border = 'border-brand-200'; }
+              if (ev.customType === 'Deadline') { icon = ''; bg = 'bg-white dark:bg-dark-surface'; text = 'text-amber-800'; border = 'border-amber-200'; }
+              if (ev.customType === 'Announcement') { icon = ''; bg = 'bg-white dark:bg-dark-surface'; text = 'text-brand-800'; border = 'border-brand-200'; }
               return (
                 <div
                   key={ev.id}
-                  className={`min-w-[250px] max-w-xs flex-shrink-0 bg-gradient-to-br ${bg} rounded-2xl shadow-xl p-6 flex items-center gap-4 hover:scale-105 transition-all duration-300 cursor-pointer relative border ${border}`}
+                  className="min-w-[250px] max-w-xs flex-shrink-0 bg-white dark:bg-dark-surface rounded-xl p-5 flex items-center gap-4 cursor-pointer relative border border-slate-200 dark:border-slate-800"
                   title={ev.title}
                 >
                   {ev.logoUrl ? (
-                    <img src={ev.logoUrl} alt={ev.title} className="w-14 h-14 rounded-xl object-cover shadow-lg border-2 border-white" />
+                    <img src={ev.logoUrl} alt={ev.title} className="w-14 h-14 rounded-xl object-cover shadow-sm border-2 border-white" />
                   ) : (
-                    <span className="w-14 h-14 rounded-xl flex items-center justify-center text-4xl shadow-lg border-2 border-white bg-white">{icon}</span>
+                    <span className="w-14 h-14 rounded-xl flex items-center justify-center text-4xl shadow-sm border-2 border-white bg-white">{icon}</span>
                   )}
                   <div>
                     <div className={`font-bold ${text} text-lg flex items-center gap-2`}>{ev.title}</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-200 mt-1">{format(new Date(ev.date), 'MMM d')}</div>
+                    <div className="text-sm text-slate-600 dark:text-slate-200 mt-1">{format(new Date(ev.date), 'MMM d')}</div>
                     <div className={`text-sm font-semibold ${text}`}>{ev.customType}</div>
                   </div>
-                  <button
-                    onClick={() => handleDeleteEvent(ev.id)}
-                    className="absolute top-3 right-3 bg-white/80 hover:bg-red-100 rounded-full p-2 text-red-600 hover:text-red-800 transition-all duration-200 shadow-md"
-                    title="Delete Event"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {isAdminOrManager && (
+                    <button
+                      onClick={() => handleDeleteEvent(ev.id)}
+                      className="absolute top-3 right-3 bg-white/80 hover:bg-red-100 rounded-full p-2 text-red-600 hover:text-red-800 transition-all duration-200 shadow-md"
+                      title="Delete Event"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               );
             }
@@ -1738,13 +1848,13 @@ const AdminAttendanceCalendar = () => {
               return (
                 <div
                   key={ev.id}
-                  className="min-w-[250px] max-w-xs flex-shrink-0 bg-gradient-to-br from-red-200 via-yellow-100 to-pink-100 dark:from-red-700 dark:via-red-800 dark:to-pink-800 rounded-2xl shadow-xl p-6 flex items-center gap-4 hover:scale-105 transition-all duration-300 cursor-pointer border border-red-200 dark:border-red-600"
+                  className="min-w-[250px] max-w-xs flex-shrink-0 bg-white dark:bg-dark-surface rounded-2xl shadow-sm p-6 flex items-center gap-4  transition-all duration-300 cursor-pointer border border-red-200 dark:border-red-600"
                   title={ev.reason}
                 >
-                  <span className="w-14 h-14 rounded-xl flex items-center justify-center text-4xl shadow-lg border-2 border-white bg-white">🎉</span>
+                  <span className="w-12 h-12 rounded-xl flex items-center justify-center text-xs font-semibold uppercase tracking-wide border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300">Hol</span>
                   <div>
                     <div className="font-bold text-red-700 dark:text-red-200 text-lg flex items-center gap-2">{ev.reason}</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-200 mt-1">{format(new Date(ev.date), 'MMM d')}</div>
+                    <div className="text-sm text-slate-600 dark:text-slate-200 mt-1">{format(new Date(ev.date), 'MMM d')}</div>
                     <div className="text-sm font-semibold text-red-600 dark:text-red-200">Holiday</div>
                   </div>
                 </div>
@@ -1770,81 +1880,94 @@ const AdminAttendanceCalendar = () => {
       )}
       
       {/* Status Panels */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
         {[
           {
             title: "Work From Home",
             users: filteredWfhUsers,
-            bg: "bg-gradient-to-br from-blue-500 to-blue-600",
-            icon: "🏠",
+            dot: "bg-brand-600",
+            Icon: Laptop,
+            iconBg: "bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400",
           },
           {
             title: "Work From Office",
             users: filteredOfficeUsers,
-            bg: "bg-gradient-to-br from-purple-500 to-purple-600",
-            icon: "🏢",
+            dot: "bg-brand-600",
+            Icon: Building2,
+            iconBg: "bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400",
           },
-        ].map(({ title, users, bg, icon }, i) => (
+        ].map(({ title, users, dot, Icon, iconBg }, i) => (
           <div
             key={i}
-            className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50 hover:shadow-2xl transition-all duration-300"
+            className="bg-white dark:bg-dark-surface rounded-xl shadow-xs p-5 border border-slate-200 dark:border-slate-800"
           >
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-2xl">{icon}</span>
-              <h2 className="text-xl font-bold text-gray-800 dark:text-white">
-              {title} ({users.length})
-            </h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {title} ({users.length})
+              </h2>
+              <div className={`p-2 rounded-lg ${iconBg}`}>
+                <Icon className="w-4 h-4" />
+              </div>
             </div>
-            <div className="max-h-[280px] overflow-y-auto space-y-3">
-              {users.map((user) => (
-                <div
-                  key={user.id || user.uid}
-                  className="flex items-center gap-3 p-3 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border border-gray-200/50 dark:border-gray-600/50 hover:scale-105 transition-all duration-200"
-                >
-                  <div className={`w-3 h-3 ${bg} rounded-full shadow-md`} />
-                  <div className="text-sm">
-                    <p className="font-semibold text-gray-800 dark:text-white flex items-center gap-2">
-                      {user.name}
-                    </p>
-                    {user.login && (
-                      <p className="text-xs text-gray-500 dark:text-gray-300">
-                        Login: {user.login}
-                      </p>
-                    )}
-                  </div>
+            <div className="max-h-[260px] overflow-y-auto space-y-2">
+              {users.length === 0 ? (
+                <div className="text-xs text-slate-500 dark:text-slate-400 py-3">
+                  No employees in this category.
                 </div>
-              ))}
+              ) : (
+                users.map((user) => (
+                  <div
+                    key={user.id || user.uid}
+                    className="flex items-center gap-2.5 p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/70 dark:border-slate-700/70"
+                  >
+                    <div className={`w-2 h-2 ${dot} rounded-full`} />
+                    <div className="text-xs">
+                      <p className="font-medium text-slate-800 dark:text-slate-100">
+                        {user.name}
+                      </p>
+                      {user.login && (
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          Login: {user.login}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         ))}
         
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-2xl">🟢</span>
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Online Users ({filteredOnlineUsers.length})</h2>
+        <div className="bg-white dark:bg-dark-surface rounded-xl shadow-xs p-5 border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+              Online Users ({filteredOnlineUsers.length})
+            </h2>
+            <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+              <Wifi className="w-4 h-4" />
+            </div>
           </div>
           <ul className="space-y-2 max-h-64 overflow-y-auto">
             {filteredOnlineUsers.length === 0 ? (
-              <li className="text-gray-500 dark:text-gray-300 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">No users currently online.</li>
+              <li className="text-xs text-slate-500 dark:text-slate-400 py-3">No users currently online.</li>
             ) : (
               filteredOnlineUsers.map((user) => (
                 <li
                   key={user.name}
-                  className="relative flex items-center gap-3 p-2 bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 rounded-lg border border-green-200/50 dark:border-green-600/50 cursor-pointer hover:from-green-100 hover:to-green-200 dark:hover:from-green-800/50 dark:hover:to-green-700/50 transition-all duration-200"
+                  className="relative flex items-center gap-2.5 p-2.5 bg-emerald-50/60 dark:bg-emerald-950/30 rounded-lg border border-emerald-200/70 dark:border-emerald-800/50 cursor-pointer hover:bg-emerald-100/60 transition-colors"
                   onMouseEnter={(e) => handleMouseEnter(user, e)}
                   onMouseLeave={handleMouseLeave}
                   onMouseMove={handleMouseMove}
                   onClick={() => setSelectedChatUser(user)}
                 >
-                  <span className="inline-block w-3 h-3 rounded-full bg-green-500 shadow-md" aria-label="Online"></span>
-                  <span className="font-medium text-gray-800 dark:text-white">{user.name}</span>
+                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" aria-label="Online"></span>
+                  <span className="text-xs font-medium text-slate-800 dark:text-slate-100">{user.name}</span>
                   {user.wfh && (
-                    <span className="text-xs text-blue-600 bg-blue-100 dark:bg-blue-900 dark:text-blue-300 px-2 py-1 rounded-full">WFH</span>
+                    <span className="text-[10px] font-semibold text-brand-700 bg-brand-100 dark:bg-brand-900/50 dark:text-brand-300 px-1.5 py-0.5 rounded">WFH</span>
                   )}
-                  {/* Chat Button Popover */}
                   {selectedChatUser?.id === user.id && (
                     <button
-                      className="ml-4 px-3 py-1 rounded bg-blue-500 text-white text-xs font-semibold shadow hover:bg-blue-600 transition-all"
+                      className="ml-auto px-2.5 py-1 rounded-md bg-brand-600 text-white text-[11px] font-medium hover:bg-brand-700"
                       onClick={e => {
                         e.stopPropagation();
                         navigate(`/chat/${user.id}`);
@@ -1853,7 +1976,6 @@ const AdminAttendanceCalendar = () => {
                       Chat
                     </button>
                   )}
-                  {/* Hover Tooltip */}
                   {hoveredUser === user && tooltipVisible && (
                     <UserAttendanceTooltip user={user} isVisible={tooltipVisible} />
                   )}
@@ -1863,26 +1985,27 @@ const AdminAttendanceCalendar = () => {
           </ul>
         </div>
         
-        {/* Global Tooltip */}
-        {tooltipVisible && hoveredUser && (
-          <UserAttendanceTooltip user={hoveredUser} isVisible={tooltipVisible} />
-        )}
+        {/* Tooltip removed from outside <li> to prevent duplicate rendering */}
         
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-2xl">🔴</span>
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Offline Users ({filteredOfflineUsers.length})</h2>
+        <div className="bg-white dark:bg-dark-surface rounded-xl shadow-xs p-5 border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+              Offline Users ({filteredOfflineUsers.length})
+            </h2>
+            <div className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+              <WifiOff className="w-4 h-4" />
+            </div>
           </div>
           <ul className="space-y-2 max-h-64 overflow-y-auto">
             {filteredOfflineUsers.length === 0 ? (
-              <li className="text-gray-500 dark:text-gray-300 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">No users currently offline.</li>
+              <li className="text-xs text-slate-500 dark:text-slate-400 py-3">No users currently offline.</li>
             ) : (
               filteredOfflineUsers.map((user) => (
-                <li key={user.name} className="flex items-center gap-3 p-2 bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 rounded-lg border border-red-200/50 dark:border-red-600/50">
-                  <span className="inline-block w-3 h-3 rounded-full bg-red-500 shadow-md" aria-label="Offline"></span>
-                  <span className="font-medium text-gray-800 dark:text-white">{user.name}</span>
+                <li key={user.name} className="flex items-center gap-2.5 p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-200/70 dark:border-slate-700/70">
+                  <span className="inline-block w-2 h-2 rounded-full bg-slate-400" aria-label="Offline"></span>
+                  <span className="text-xs font-medium text-slate-700 dark:text-slate-200">{user.name}</span>
                   {user.wfh && (
-                    <span className="text-xs text-blue-600 bg-blue-100 dark:bg-blue-900 dark:text-blue-300 px-2 py-1 rounded-full">WFH</span>
+                    <span className="text-[10px] font-semibold text-brand-700 bg-brand-100 dark:bg-brand-900/50 dark:text-brand-300 px-1.5 py-0.5 rounded">WFH</span>
                   )}
                 </li>
               ))
@@ -1892,29 +2015,29 @@ const AdminAttendanceCalendar = () => {
       </div>
 
       {/* Header Section */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 sticky top-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-10 py-6 px-6 rounded-2xl shadow-lg border border-gray-200/50 dark:border-gray-700/50">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-dark-surface py-4 px-5 rounded-xl shadow-xs border border-slate-200 dark:border-slate-800">
+        <div>
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
             Attendance Dashboard
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             View and manage employee attendance, status, and daily assignments.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3 items-center">
+        <div className="flex flex-wrap gap-2.5 items-center">
           {isAdminOrManager && (
             <button
               onClick={() => setShowEventModal(true)}
-              className="px-6 py-3 rounded-xl shadow-lg transition-all duration-300 bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 flex items-center gap-2 font-semibold hover:scale-105"
+              className="px-4 py-2 rounded-lg transition-colors bg-brand-600 text-white hover:bg-brand-700 flex items-center gap-2 text-xs font-semibold"
             >
-              <PlusCircle className="w-5 h-5" />
+              <PlusCircle className="w-4 h-4" />
               <span className="hidden sm:inline">Add Event</span>
             </button>
           )}
           <select
             value={selectedDepartment}
             onChange={(e) => setSelectedDepartment(e.target.value)}
-            className="px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl text-sm dark:bg-gray-800 dark:text-white bg-white shadow-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-xs dark:bg-slate-800 dark:text-white bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent"
           >
             {departments.map((dept) => (
               <option key={dept} value={dept}>
@@ -1925,20 +2048,20 @@ const AdminAttendanceCalendar = () => {
           <div className="flex gap-2">
           <button
             onClick={() => setViewMode("calendar")}
-              className={`p-3 rounded-xl shadow-lg transition-all duration-300 ${
+              className={`p-3 rounded-xl shadow-sm transition-all duration-300 ${
               viewMode === "calendar"
-                  ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white"
-                  : "bg-white/80 dark:bg-gray-800/80 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  ? "bg-brand-600 text-white"
+                  : "bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
             }`}
           >
             <LayoutGrid className="w-5 h-5" />
           </button>
           <button
             onClick={() => setViewMode("list")}
-              className={`p-3 rounded-xl shadow-lg transition-all duration-300 ${
+              className={`p-3 rounded-xl shadow-sm transition-all duration-300 ${
               viewMode === "list"
-                  ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white"
-                  : "bg-white/80 dark:bg-gray-800/80 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  ? "bg-brand-600 text-white"
+                  : "bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
             }`}
           >
             <List className="w-5 h-5" />
@@ -1950,56 +2073,71 @@ const AdminAttendanceCalendar = () => {
       {/* Calendar or List View */}
       {loading ? (
         <div className="flex justify-center items-center h-48">
-          <div className="animate-spin h-12 w-12 border-4 border-blue-600 border-t-transparent rounded-full"></div>
+          <div className="animate-spin h-12 w-12 border-4 border-brand-600 border-t-transparent rounded-full"></div>
         </div>
       ) : viewMode === "calendar" ? (
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-gray-200/50 dark:border-gray-700/50">
-        <AttractiveCalendar
+        <TeamsCalendar
           year={calendarYear}
-            month={calendarMonth}
+          month={calendarMonth}
+          defaultView="month"
           activeUsersByDate={activeUsersByDate}
-          holidays={calendarDays}
-          customEvents={customEvents}
-          onPrevMonth={() => setCalendarMonth(m => m === 0 ? 11 : m - 1)}
-          onNextMonth={() => setCalendarMonth(m => m === 11 ? 0 : m + 1)}
+          events={[
+            ...filteredEvents.map((ev: any) => ({
+              id: ev.id,
+              title: ev.title,
+              start: ev.start,
+              type: ev.extendedProps?.type,
+              status: ev.extendedProps?.status,
+              hours: ev.extendedProps?.hours,
+              department: ev.extendedProps?.department,
+            })),
+            ...customEvents.map((ce: any) => ({
+              id: `custom_${ce.id}`,
+              title: ce.title,
+              start: ce.start || ce.date,
+              type: ce.extendedProps?.customType || ce.customType || "Meeting",
+            })),
+          ]}
+          onPrevMonth={() => setCalendarMonth((m) => (m === 0 ? 11 : m - 1))}
+          onNextMonth={() => setCalendarMonth((m) => (m === 11 ? 0 : m + 1))}
           adminMode={isAdminOrManager}
           onAddEvent={openAddEventModal}
-          events={filteredEvents}
+          daySchedules={calendarDays}
+          onToggleDay={handleToggleDay}
         />
-        </div>
       ) : (
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl overflow-hidden border border-gray-200/50 dark:border-gray-700/50">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-sm overflow-hidden border border-slate-200/50 dark:border-slate-700/50">
         <div className="overflow-x-auto w-full">
             <table className="min-w-full table-auto text-sm">
-              <thead className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800">
+              <thead className="bg-white dark:bg-dark-surface">
               <tr>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-white">
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700 dark:text-white">
                   Name
                 </th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-white">
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700 dark:text-white">
                   Email
                 </th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-white">
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700 dark:text-white">
                   Date
                 </th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-white">
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700 dark:text-white">
                   Status
                 </th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-white">
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-slate-700 dark:text-white">
                   Hours
                 </th>
               </tr>
             </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
               {filteredEvents.map((event) => (
-                  <tr key={event.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200">
-                    <td className="px-6 py-4 text-sm text-gray-900 dark:text-white font-medium">
+                  <tr key={event.id} className="hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-200">
+                    <td className="px-6 py-4 text-sm text-slate-900 dark:text-white font-medium">
                     {event.extendedProps.name}
                   </td>
-                    <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+                    <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-300">
                     {event.extendedProps.email}
                   </td>
-                    <td className="px-6 py-4 text-sm text-gray-900 dark:text-white">
+                    <td className="px-6 py-4 text-sm text-slate-900 dark:text-white">
                     {format(new Date(event.extendedProps.date), "PPP")}
                   </td>
                     <td className="px-6 py-4 text-sm">
@@ -2011,7 +2149,7 @@ const AdminAttendanceCalendar = () => {
                       {event.extendedProps.status}
                     </span>
                   </td>
-                    <td className="px-6 py-4 text-sm text-gray-900 dark:text-white">
+                    <td className="px-6 py-4 text-sm text-slate-900 dark:text-white">
                     {event.extendedProps.hours}
                   </td>
                 </tr>
@@ -2024,22 +2162,22 @@ const AdminAttendanceCalendar = () => {
 
       {/* Event Details Modal */}
       {selectedEvent && (
-        <div className="mt-6 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-gray-200/50 dark:border-gray-700/50">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+        <div className="mt-6 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm rounded-2xl shadow-sm p-8 border border-slate-200/50 dark:border-slate-700/50">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
             Event Details
           </h2>
           {selectedEvent.extendedProps.type === 'birthday' ? (
             <div className="flex flex-col items-center justify-center text-center p-8">
-                <PartyPopper className="h-16 w-16 text-pink-500 mb-6" />
-                <h3 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">Happy Birthday!</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-lg">
-                    Wishing a wonderful birthday to <span className="font-semibold text-pink-600 dark:text-pink-400">{selectedEvent.extendedProps.name}</span>!
+                <PartyPopper className="h-16 w-16 text-brand-500 mb-6" />
+                <h3 className="text-3xl font-bold text-slate-800 dark:text-white mb-4">Happy Birthday!</h3>
+                <p className="text-slate-600 dark:text-slate-300 text-lg">
+                    Wishing a wonderful birthday to <span className="font-semibold text-brand-600 dark:text-brand-400">{selectedEvent.extendedProps.name}</span>!
                 </p>
             </div>
           ) : selectedEvent.extendedProps.type === 'custom' ? (
             <div className="p-6">
-                <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">{selectedEvent.extendedProps.title}</h3>
-                <p className="text-lg text-gray-600 dark:text-gray-300">
+                <h3 className="text-2xl font-bold text-slate-800 dark:text-white mb-4">{selectedEvent.extendedProps.title}</h3>
+                <p className="text-lg text-slate-600 dark:text-slate-300">
                     {selectedEvent.extendedProps.customType} on {format(new Date(selectedEvent.start), "PPP")}
                 </p>
             </div>
@@ -2047,19 +2185,19 @@ const AdminAttendanceCalendar = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-4">
               <div>
-                  <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">
+                  <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">
                   Employee
                 </h3>
-                  <div className="flex items-center text-lg text-gray-900 dark:text-white">
-                    <Users className="h-5 w-5 mr-3 text-blue-500" />
+                  <div className="flex items-center text-lg text-slate-900 dark:text-white">
+                    <Users className="h-5 w-5 mr-3 text-brand-500" />
                   {selectedEvent.extendedProps.name}
                 </div>
               </div>
               <div>
-                  <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">
+                  <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">
                   Date
                 </h3>
-                  <div className="flex items-center text-lg text-gray-900 dark:text-white">
+                  <div className="flex items-center text-lg text-slate-900 dark:text-white">
                     <CalendarIcon className="h-5 w-5 mr-3 text-green-500" />
                   {format(new Date(selectedEvent.extendedProps.date), "PPP")}
                 </div>
@@ -2067,7 +2205,7 @@ const AdminAttendanceCalendar = () => {
               </div>
               <div className="space-y-4">
               <div>
-                  <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">
+                  <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">
                   Status
                 </h3>
                 <span
@@ -2079,11 +2217,11 @@ const AdminAttendanceCalendar = () => {
                 </span>
               </div>
               <div>
-                  <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">
+                  <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">
                   Hours
                 </h3>
-                  <div className="flex items-center text-lg text-gray-900 dark:text-white">
-                    <Clock className="h-5 w-5 mr-3 text-purple-500" />
+                  <div className="flex items-center text-lg text-slate-900 dark:text-white">
+                    <Clock className="h-5 w-5 mr-3 text-brand-500" />
                   {selectedEvent.extendedProps.hours}
                   </div>
                 </div>
@@ -2095,43 +2233,43 @@ const AdminAttendanceCalendar = () => {
 
       {showEventModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-center items-center">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm w-full max-w-md">
             <h2 className="text-xl font-bold mb-4">Add New Event</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Title</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Title</label>
                 <input
                   type="text"
                   value={newEvent.title}
                   onChange={e => setNewEvent({...newEvent, title: e.target.value})}
-                  className="mt-1 block w-full p-2 border rounded-md dark:bg-gray-900 dark:text-white"
+                  className="mt-1 block w-full p-2 border rounded-md dark:bg-slate-900 dark:text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Date</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Date</label>
                 <input
                   type="date"
                   value={newEvent.date}
                   onChange={e => setNewEvent({...newEvent, date: e.target.value})}
-                  className="mt-1 block w-full p-2 border rounded-md dark:bg-gray-900 dark:text-white"
+                  className="mt-1 block w-full p-2 border rounded-md dark:bg-slate-900 dark:text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Logo URL (Optional)</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Logo URL (Optional)</label>
                 <input
                   type="text"
                   value={newEvent.logoUrl}
                   onChange={e => setNewEvent({...newEvent, logoUrl: e.target.value})}
-                  className="mt-1 block w-full p-2 border rounded-md dark:bg-gray-900 dark:text-white"
+                  className="mt-1 block w-full p-2 border rounded-md dark:bg-slate-900 dark:text-white"
                   placeholder="https://example.com/logo.png"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Type</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Type</label>
                 <select
                     value={newEvent.type}
                     onChange={e => setNewEvent({...newEvent, type: e.target.value})}
-                    className="mt-1 block w-full p-2 border rounded-md dark:bg-gray-900 dark:text-white"
+                    className="mt-1 block w-full p-2 border rounded-md dark:bg-slate-900 dark:text-white"
                 >
                     <option>Meeting</option>
                     <option>Deadline</option>
@@ -2142,14 +2280,14 @@ const AdminAttendanceCalendar = () => {
             <div className="mt-6 flex justify-end gap-3">
               <button
                 onClick={() => setShowEventModal(false)}
-                className="px-4 py-2 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white"
+                className="px-4 py-2 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white"
                 disabled={isSubmittingEvent}
               >
                 Cancel
               </button>
               <button
                 onClick={handleAddNewEvent}
-                className="px-4 py-2 rounded-md bg-blue-600 text-white"
+                className="px-4 py-2 rounded-md bg-brand-600 text-white"
                 disabled={isSubmittingEvent}
               >
                 {isSubmittingEvent ? "Adding..." : "Add Event"}
@@ -2159,7 +2297,7 @@ const AdminAttendanceCalendar = () => {
         </div>
       )}
       {attendanceAlerts.length > 0 && (
-        <div className="bg-yellow-100 border border-yellow-400 text-yellow-900 px-4 py-3 rounded relative mb-4">
+        <div className="bg-amber-100 border border-amber-400 text-amber-900 px-4 py-3 rounded relative mb-4">
           <strong className="font-bold">Attendance Alerts:</strong>
           <ul className="mt-2 ml-4 list-disc text-sm">
             {attendanceAlerts.map((a, i) => (
@@ -2169,54 +2307,19 @@ const AdminAttendanceCalendar = () => {
         </div>
       )}
       {burnoutAlerts.length > 0 && (
-        <div className="bg-red-100 border border-red-400 text-red-900 px-4 py-3 rounded relative mb-4">
-          <strong className="font-bold">🔥 Burnout Risk Alerts:</strong>
-          <ul className="mt-2 ml-4 list-disc text-sm">
+        <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 px-4 py-3 rounded-xl mb-4">
+          <strong className="font-semibold text-xs ">Burnout Risk Alerts</strong>
+          <ul className="mt-2 ml-4 list-disc text-xs space-y-1">
             {burnoutAlerts.map((a, i) => (
               <li key={i}><span className="font-semibold">{a.name}</span> - {a.type}: {a.message}</li>
             ))}
           </ul>
         </div>
       )}
-      <div className="flex items-center gap-2 mb-2">
-        <select
-          value={calendarMonth}
-          onChange={e => setCalendarMonth(Number(e.target.value))}
-          className="p-2 border rounded text-sm dark:bg-gray-900 dark:text-white"
-        >
-          {months.map((m, i) => (
-            <option key={m} value={i}>{m}</option>
-          ))}
-        </select>
-        <input
-          type="number"
-          value={calendarYear}
-          onChange={e => setCalendarYear(Number(e.target.value))}
-          className="p-2 border rounded text-sm w-20 dark:bg-gray-900 dark:text-white"
-          min={2000}
-          max={2100}
-        />
-        <button
-          className="ml-2 px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded text-sm"
-          onClick={() => setExternalHolidays(undefined)}
-        >
-          Use Firestore
-        </button>
-      </div>
-      <HolidayCalendar
-        year={calendarYear}
-        month={calendarMonth}
-        calendarDays={calendarDays}
-        onToggleDay={handleToggleDay}
-        loading={calendarLoading}
-        adminMode={isAdminOrManager}
-        externalHolidays={externalHolidays}
-        customEvents={[]}
-      />
       {/* AI Personalized Widgets removed - using local holiday data instead */}
       {addEventDate && (
         <div className="fixed inset-0 bg-black bg-opacity-40 z-50 flex items-center justify-center">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-sm">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm w-full max-w-sm">
             <h2 className="text-lg font-bold mb-2">Add to {addEventDate}</h2>
             <div className="mb-2">
               <label className="block text-sm font-medium mb-1">Type</label>
@@ -2235,8 +2338,8 @@ const AdminAttendanceCalendar = () => {
               <input value={addEventReason} onChange={e => setAddEventReason(e.target.value)} className="w-full p-2 border rounded" />
         </div>
             <div className="flex gap-2 mt-4">
-              <button onClick={() => setAddEventDate(null)} className="px-4 py-2 bg-gray-200 rounded">Cancel</button>
-              <button onClick={handleAddEventSubmit} className="px-4 py-2 bg-blue-600 text-white rounded" disabled={addEventLoading}>{addEventLoading ? 'Saving...' : 'Save'}</button>
+              <button onClick={() => setAddEventDate(null)} className="px-4 py-2 bg-slate-200 rounded">Cancel</button>
+              <button onClick={handleAddEventSubmit} className="px-4 py-2 bg-brand-600 text-white rounded" disabled={addEventLoading}>{addEventLoading ? 'Saving...' : 'Save'}</button>
         </div>
       </div>
     </div>

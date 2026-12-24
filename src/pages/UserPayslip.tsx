@@ -5,6 +5,7 @@ import { getDoc, doc, getDocs, collection, query, where, onSnapshot } from "fire
 import { db } from "../lib/firebase";
 import { useAuthStore } from "../store/authStore";
 import toast from "react-hot-toast";
+import { Download } from "lucide-react";
 
 // Type definitions
 interface Employee {
@@ -360,13 +361,13 @@ const UserPayslip = () => {
 
   if (!employee) {
     return (
-      <div className="max-w-6xl mx-auto p-4 transition-colors duration-500 dark:bg-gray-900 dark:text-white bg-gradient-to-br from-blue-50 to-indigo-100 text-black min-h-screen">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6">
+      <div className="max-w-6xl mx-auto p-4 transition-colors duration-500 dark:bg-slate-900 dark:text-white bg-white dark:bg-dark-surface text-black min-h-screen">
+        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xs p-6">
           <div className="text-center">
-            <h2 className="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-300">
+            <h2 className="text-2xl font-bold mb-4 text-brand-700 dark:text-brand-300">
               Employee Record Not Found
             </h2>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Please contact HR to set up your employee record.
             </p>
           </div>
@@ -376,13 +377,13 @@ const UserPayslip = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto p-4 transition-colors duration-500 dark:bg-gray-900 dark:text-white bg-gradient-to-br from-blue-50 to-indigo-100 text-black min-h-screen">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 mb-6">
-        <h2 className="text-center text-2xl font-bold mb-6 text-blue-700 dark:text-blue-300 transition-all duration-300">
-          📄 My Payslip
+    <div className="max-w-6xl mx-auto p-4 transition-colors duration-500 dark:bg-slate-900 dark:text-white bg-white dark:bg-dark-surface text-black min-h-screen">
+      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xs p-6 mb-6">
+        <h2 className="text-center text-2xl font-bold mb-6 text-brand-700 dark:text-brand-300 transition-all duration-300">
+          My Payslip
         </h2>
         
-        <div className="flex items-center justify-between mb-6 p-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-white">
+        <div className="flex items-center justify-between mb-6 p-4 bg-brand-600 rounded-lg text-white">
           <img src="/logo.jpg" alt="Company Logo" className="h-16 rounded-lg" />
           <div className="text-right">
             <p className="text-lg font-semibold">Enkonix Software Services Pvt Ltd</p>
@@ -393,9 +394,9 @@ const UserPayslip = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Month</label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Select Month</label>
             <select
-              className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white p-3 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+              className="w-full border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-200"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
             >
@@ -410,10 +411,10 @@ const UserPayslip = () => {
 
           <div className="flex items-end">
             <button
-              className={`w-full transition-all duration-300 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 ${
+              className={`w-full transition-all duration-300 text-white px-6 py-3 rounded-lg font-semibold shadow-sm hover:shadow-xs transform  ${
                 isLoading 
-                  ? 'bg-gray-500 cursor-not-allowed' 
-                  : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700'
+                  ? 'bg-slate-500 cursor-not-allowed' 
+                  : 'bg-brand-600 hover:bg-brand-700'
               }`}
               onClick={async () => {
                 // Force refetch of payslip from saved salaryDetails only
@@ -435,49 +436,49 @@ const UserPayslip = () => {
               }}
               disabled={isLoading || !selectedMonth}
             >
-              {isLoading ? '⏳ Loading...' : '📄 Generate Payslip'}
+              {isLoading ? 'Loading...' : 'Generate Payslip'}
             </button>
           </div>
         </div>
 
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-6">
-          <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Employee Information</h3>
+        <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 mb-6">
+          <h3 className="font-semibold text-slate-800 dark:text-white mb-2">Employee Information</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
-              <span className="text-gray-600 dark:text-gray-400">Name:</span>
-              <span className="ml-2 font-medium text-gray-800 dark:text-white">{employee.name}</span>
+              <span className="text-slate-600 dark:text-slate-400">Name:</span>
+              <span className="ml-2 font-medium text-slate-800 dark:text-white">{employee.name}</span>
             </div>
             <div>
-              <span className="text-gray-600 dark:text-gray-400">Employee ID:</span>
-              <span className="ml-2 font-medium text-gray-800 dark:text-white">{employee.employeeId}</span>
+              <span className="text-slate-600 dark:text-slate-400">Employee ID:</span>
+              <span className="ml-2 font-medium text-slate-800 dark:text-white">{employee.employeeId}</span>
             </div>
             <div>
-              <span className="text-gray-600 dark:text-gray-400">Department:</span>
-              <span className="ml-2 font-medium text-gray-800 dark:text-white">{employee.department}</span>
+              <span className="text-slate-600 dark:text-slate-400">Department:</span>
+              <span className="ml-2 font-medium text-slate-800 dark:text-white">{employee.department}</span>
             </div>
             <div>
-              <span className="text-gray-600 dark:text-gray-400">Designation:</span>
-              <span className="ml-2 font-medium text-gray-800 dark:text-white">{employee.title}</span>
+              <span className="text-slate-600 dark:text-slate-400">Designation:</span>
+              <span className="ml-2 font-medium text-slate-800 dark:text-white">{employee.title}</span>
             </div>
           </div>
         </div>
       </div>
 
       {payslipData && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 mb-6">
+        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xs p-6 mb-6">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white">Payslip</h3>
+            <h3 className="text-xl font-bold text-slate-800 dark:text-white">Payslip</h3>
             <button
-              className="bg-green-600 hover:bg-green-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold"
+              className="bg-green-600 hover:bg-green-700 transition-all duration-300 text-white px-4 py-2 rounded-lg font-semibold inline-flex items-center gap-2"
               onClick={downloadPDF}
             >
-              📥 Download PDF
+              <Download className="w-4 h-4" /> Download PDF
             </button>
           </div>
 
           <div
             ref={payslipRef}
-            className="relative bg-white dark:bg-gray-900 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-lg overflow-hidden"
+            className="relative bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-lg shadow-sm overflow-hidden"
           >
             {/* Background watermark */}
             <div
@@ -494,7 +495,7 @@ const UserPayslip = () => {
             {/* Payslip content */}
             <div className="relative z-10">
               {/* Header */}
-              <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4">
+              <div className="bg-brand-600 text-white p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <img
@@ -514,8 +515,8 @@ const UserPayslip = () => {
               </div>
 
               {/* Payslip Title */}
-              <div className="bg-gray-100 dark:bg-gray-700 border-b-2 border-gray-300 dark:border-gray-600 text-center py-3">
-                <h2 className="text-lg font-bold text-gray-800 dark:text-white">
+              <div className="bg-slate-100 dark:bg-slate-700 border-b-2 border-slate-300 dark:border-slate-600 text-center py-3">
+                <h2 className="text-lg font-bold text-slate-800 dark:text-white">
                   Payslip For {new Date(selectedMonth + "-01")
                     .toLocaleString("default", { month: "long", year: "numeric" })
                     .toUpperCase()}
@@ -523,8 +524,8 @@ const UserPayslip = () => {
               </div>
 
               {/* Employee Details Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 border-b-2 border-gray-300 dark:border-gray-600">
-                <div className="border-r-2 border-gray-300 dark:border-gray-600">
+              <div className="grid grid-cols-1 md:grid-cols-2 border-b-2 border-slate-300 dark:border-slate-600">
+                <div className="border-r-2 border-slate-300 dark:border-slate-600">
                   {[
                     ["Personnel No.", employee.employeeId || employee.id],
                     ["Bank", payslipData.bankName],
@@ -533,11 +534,11 @@ const UserPayslip = () => {
                     ["Location", employee.location || "-"],
                     ["Department", employee.department || "-"],
                   ].map(([label, value]) => (
-                    <div className="grid grid-cols-2 border-b border-gray-200 dark:border-gray-600" key={label}>
-                      <div className="bg-blue-50 dark:bg-blue-900 font-semibold p-3 border-r border-gray-200 dark:border-gray-600 text-gray-800 dark:text-white">
+                    <div className="grid grid-cols-2 border-b border-slate-200 dark:border-slate-600" key={label}>
+                      <div className="bg-brand-50 dark:bg-brand-900 font-semibold p-3 border-r border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white">
                         {label}
                       </div>
-                      <div className="p-3 text-gray-800 dark:text-white">
+                      <div className="p-3 text-slate-800 dark:text-white">
                         {value || "-"}
                       </div>
                     </div>
@@ -552,11 +553,11 @@ const UserPayslip = () => {
                     ["Worked Days", payslipData.presentDays],
                     ["Designation", employee.title || "-"],
                   ].map(([label, value]) => (
-                    <div className="grid grid-cols-2 border-b border-gray-200 dark:border-gray-600" key={label}>
-                      <div className="bg-blue-50 dark:bg-blue-900 font-semibold p-3 border-r border-gray-200 dark:border-gray-600 text-gray-800 dark:text-white">
+                    <div className="grid grid-cols-2 border-b border-slate-200 dark:border-slate-600" key={label}>
+                      <div className="bg-brand-50 dark:bg-brand-900 font-semibold p-3 border-r border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white">
                         {label}
                       </div>
-                      <div className="p-3 text-gray-800 dark:text-white">
+                      <div className="p-3 text-slate-800 dark:text-white">
                         {value}
                       </div>
                     </div>
@@ -567,11 +568,11 @@ const UserPayslip = () => {
               {/* Earnings & Deductions */}
               <div className="grid grid-cols-1 md:grid-cols-2">
                 {/* Earnings */}
-                <div className="border-r-2 border-gray-300 dark:border-gray-600">
-                  <div className="bg-green-100 dark:bg-green-900 border-b-2 border-gray-300 dark:border-gray-600 p-3">
+                <div className="border-r-2 border-slate-300 dark:border-slate-600">
+                  <div className="bg-green-100 dark:bg-green-900 border-b-2 border-slate-300 dark:border-slate-600 p-3">
                     <h3 className="font-bold text-green-800 dark:text-green-200 text-center">Earnings</h3>
                   </div>
-                  <div className="divide-y divide-gray-200 dark:divide-gray-600">
+                  <div className="divide-y divide-slate-200 dark:divide-slate-600">
                     {(() => {
                       const stdDays = payslipData.totalWorkingDays || 23;
                       const workedDays = payslipData.presentDays ?? 0;
@@ -587,31 +588,31 @@ const UserPayslip = () => {
 
                       return (
                         <>
-                          <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                             <div className="font-medium">BASIC</div>
                             <div className="text-right font-semibold">
                               ₹{basic.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                             <div className="font-medium">HOUSE RENT ALLOWANCE</div>
                             <div className="text-right font-semibold">
                               ₹{hra.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                             <div className="font-medium">SPECIAL ALLOWANCE</div>
                             <div className="text-right font-semibold">
                               ₹{special.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                             <div className="font-medium">HOT SKILL BONUS</div>
                             <div className="text-right font-semibold">
                               ₹{hotSkill.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 p-3 bg-green-50 dark:bg-green-900 font-bold text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 bg-green-50 dark:bg-green-900 font-bold text-slate-800 dark:text-white">
                             <div>GROSS EARNING</div>
                             <div className="text-right text-green-700 dark:text-green-300">
                               ₹{gross.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
@@ -625,10 +626,10 @@ const UserPayslip = () => {
 
                 {/* Deductions */}
                 <div>
-                  <div className="bg-red-100 dark:bg-red-900 border-b-2 border-gray-300 dark:border-gray-600 p-3">
+                  <div className="bg-red-100 dark:bg-red-900 border-b-2 border-slate-300 dark:border-slate-600 p-3">
                     <h3 className="font-bold text-red-800 dark:text-red-200 text-center">Deductions</h3>
                   </div>
-                  <div className="divide-y divide-gray-200 dark:divide-gray-600">
+                  <div className="divide-y divide-slate-200 dark:divide-slate-600">
                     {(() => {
                       const pf = Math.round(Number(salary?.providentFund || 0));
                       const proTax = Math.round(Number(salary?.professionalTax || 0));
@@ -637,25 +638,25 @@ const UserPayslip = () => {
 
                       return (
                         <>
-                          <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                             <div className="font-medium">PROVIDENT FUND</div>
                             <div className="text-right font-semibold">
                               ₹{pf.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                             <div className="font-medium">PROFESSIONAL TAX</div>
                             <div className="text-right font-semibold">
                               ₹{proTax.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 p-3 text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 text-slate-800 dark:text-white">
                             <div className="font-medium">INCOME TAX</div>
                             <div className="text-right font-semibold">
                               ₹{incomeTax.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 p-3 bg-red-50 dark:bg-red-900 font-bold text-gray-800 dark:text-white">
+                          <div className="grid grid-cols-2 p-3 bg-red-50 dark:bg-red-900 font-bold text-slate-800 dark:text-white">
                             <div>GROSS DEDUCTIONS</div>
                             <div className="text-right text-red-700 dark:text-red-300">
                               ₹{grossDeductions.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
@@ -669,7 +670,7 @@ const UserPayslip = () => {
               </div>
 
               {/* Net Pay */}
-              <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 text-center">
+              <div className="bg-brand-600 text-white p-4 text-center">
                 <div className="text-2xl font-bold">
                   {(() => {
                     const stdDays = payslipData.totalWorkingDays || 23;
@@ -688,7 +689,7 @@ const UserPayslip = () => {
                     const proTax = Math.round(Number(salary?.professionalTax || 0));
                     const incomeTax = Math.round(Number(salary?.incomeTax || 0));
                     const grossDeductions = salary ? (pf + proTax + incomeTax) : Number(payslipData.deductions || 0);
-                    const netPay = salary ? Math.max(0, gross - grossDeductions) : Number((payslipData as any).netPay ?? Math.max(0, gross - grossDeductions));
+                    const netPay = salary ? Math.max(0, gross - grossDeductions) : Number(payslipData.net ?? (payslipData as any).netPay ?? Math.max(0, gross - grossDeductions));
 
                     return `NET PAY ₹${netPay.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
                   })()}
@@ -696,8 +697,8 @@ const UserPayslip = () => {
               </div>
 
               {/* Footer */}
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 text-center">
-                <p className="text-sm italic text-gray-600 dark:text-gray-300">
+              <div className="bg-slate-50 dark:bg-slate-700 p-4 text-center">
+                <p className="text-sm italic text-slate-600 dark:text-slate-300">
                   ** This is a computer generated payslip and does not require signature and stamp.
                 </p>
               </div>

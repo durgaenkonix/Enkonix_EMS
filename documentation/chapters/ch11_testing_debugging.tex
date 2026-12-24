@@ -1,0 +1,41 @@
+\chapter{Testing and Debugging} \label{ch:testing}
+
+\section{Automated Test Suite Execution}
+All automated test suites were executed against the running Firebase Emulators and Express AI backend on December 24, 2026:
+
+\begin{table}[H]
+\centering
+\caption{Verified Automated Test Execution Summary}
+\label{tab:test_results}
+\begin{tabularx}{\textwidth}{l l l X}
+\toprule
+\textbf{Suite} & \textbf{Command} & \textbf{Result} & \textbf{Verified Coverage} \\
+\midrule
+Unit Tests & \code{npm run test:unit} & \statusbadge{okGreen}{11/11 Pass} & Attendance math (weekends, midnight crossing, Present/Half Day/Absent thresholds), two-role RBAC normalization, route scopes, permission sets. \\
+AI Agent Tests & \code{node --test tests/unit/ai-agent.test.mjs} & \statusbadge{okGreen}{5/5 Pass} & All 5 read-only tools, employee cross-user denial, admin cross-user read, HR agent + sentiment calls, HTTP 401/200 auth enforcement. \\
+Firestore Rules & \code{npm run test:rules} & \statusbadge{okGreen}{14/14 Pass} & Default-deny posture, unauthenticated denial, employee restrictions (BUG-001/002/016, self-role escalation, single vote, audit log denial), admin authorization. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Live Browser Debugging Observations}
+Live end-to-end inspection via headless Chromium (1440$\times$900 desktop and 390$\times$844 mobile) across 27 Admin and Employee routes yielded the following verified findings:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Firestore Rules Denial on Subcollection Queries}: Navigating to \code{/}, \code{/WorkLocationAssignment}, and \code{/ShiftAssign} logged \code{FirebaseError: No matching allow statements} in the browser console/page errors when querying \code{geoAssignments/\{empId\}/dates} and \code{shiftAssignments/\{empId\}/dates}.
+  \item \textbf{Invalid Login Error Handling}: Submitting \code{wrong@enkonix.in} on \code{/login} returned HTTP 400 (\code{auth/user-not-found}) and displayed the toast ``Invalid email or password'' cleanly.
+  \item \textbf{RBAC Route Guard}: Navigating directly to \code{/ManageEmployes} while signed in as \code{emp.rbac@enkonix.com} (\code{employee}) redirected immediately to \code{/}.
+  \item \textbf{Live HR Agent Execution}: Asking ``What is my leave balance and assigned tasks?'' on \code{/Chatbot} invoked \code{leave\_status\_read} and \code{tasks\_progress\_read} via \code{POST /api/ai/agent} and returned an accurate grounded response. \textit{Visual defect}: Markdown bold syntax (\code{**no tasks assigned**}) renders literally because \code{Chatbot.tsx} outputs plain text.
+  \item \textbf{Light-Mode Contrast Defect}: In \code{SalaryForm.tsx} and the 9 dedicated AI tool components, header icons/buttons use \code{text-white} on \code{bg-white}, rendering invisible white boxes in light mode (visible in Figure~\ref{fig:payroll}a).
+\end{enumerate}
+
+\section{Code-Level Bugs Identified \& Resolved}
+During live debugging and code audit, the following defects were identified and subsequently resolved and verified via \code{npm run build} and all 30 automated tests:
+\begin{itemize}[leftmargin=*]
+  \item \code{firestore.rules}: Added \code{dates/\{dateId\}} subcollection rules for \code{geoAssignments} and \code{shiftAssignments}, plus \code{departments} rules.
+  \item \code{Tasks.tsx}: Wired delete button to \code{setShowDeleteConfirm(task.id)}, replaced \code{serverTimestamp()} in comment arrays with ISO timestamps, and preserved \code{formData.status}.
+  \item \code{WorkLocationAssignment.tsx} \& \code{ShiftAssign.tsx}: Fixed \code{handleEditSave()} state-clearing order and preserved \code{lat}/\code{lng}/\code{radius} and \code{isNextDay}.
+  \item \code{ManageEmployes.tsx} \& \code{UserManagement.tsx}: Updated \code{handleDelete()} to batch-delete \code{employees/\{id\}}, synced \code{status} to \code{users/\{id\}}, and added \code{?edit=<id>} deep-linking.
+  \item \code{SalaryForm.tsx}, \code{GeneratePayslip.tsx}, \code{UserPayslip.tsx}: Fixed light-mode header icon contrast, fixed \code{(salary.lpa * 100000) / 12} in \code{recalculatePayslip()}, and aligned \code{netPay} fallback.
+  \item \code{AIDashboard.tsx}, \code{aiUtils.ts}, \code{Chatbot.tsx}: Replaced hardcoded ``9'' with \code{aiFeatures.length} (14), fixed light-mode button contrast across all 9 AI tool screens, aligned empty-department return shapes, and added sanitized Markdown bold rendering in \code{Chatbot.tsx}.
+  \item \code{Settings.tsx}, \code{BugReportPage.tsx}, \code{attendanceUtils.ts}: Persisted departments to Firestore with ``Manage Members'' trigger, rendered both \code{bugReports} and \code{complaints} tables, and aligned \code{totalmonthHours}/\code{dailyHours}/\code{countedDates}.
+\end{itemize}

@@ -212,20 +212,39 @@ export async function analyzeSalaryOptimization(employeeId: string): Promise<Sal
     }
 
     // Calculate performance score based on attendance
-    const attendanceRate = totalDays > 0 ? totalPresent / totalDays : 0;
-    const performanceScore = Math.round(attendanceRate * 100);
+    const hasAttendanceData = totalDays > 0;
+    const attendanceRate = hasAttendanceData ? totalPresent / totalDays : 0;
+    const performanceScore = hasAttendanceData ? Math.round(attendanceRate * 100) : 0;
 
-    // Simulate market average (in real implementation, this would come from external API)
+    // Deterministic market average from peer salary records in Firestore (fallback to currentSalary)
     const currentSalary = salaryData.lpa || 0;
-    const marketAverage = currentSalary * (0.9 + Math.random() * 0.2); // ±10% variation
+    let marketAverage = currentSalary;
+    try {
+      const allSalariesSnap = await getDocs(collection(db, "salary"));
+      const peerSalaries: number[] = [];
+      allSalariesSnap.forEach((d) => {
+        const val = d.data()?.lpa;
+        if (typeof val === "number" && val > 0) peerSalaries.push(val);
+      });
+      if (peerSalaries.length > 0) {
+        marketAverage = peerSalaries.reduce((sum, v) => sum + v, 0) / peerSalaries.length;
+      }
+    } catch {
+      marketAverage = currentSalary;
+    }
 
-    // AI logic for salary recommendation
+    // AI logic for salary recommendation (never penalize missing attendance data)
     let recommendation: 'increase' | 'decrease' | 'maintain' = 'maintain';
     let suggestedAmount = currentSalary;
-    let reasoning = "";
+    let reasoning = "Compensation is aligned with current attendance and market benchmark";
     const factors: string[] = [];
 
-    if (performanceScore >= 90) {
+    if (!hasAttendanceData) {
+      recommendation = 'maintain';
+      suggestedAmount = currentSalary;
+      reasoning = "Insufficient attendance data for the last 3 months — maintaining current salary";
+      factors.push("Missing attendance data");
+    } else if (performanceScore >= 90) {
       recommendation = 'increase';
       suggestedAmount = currentSalary * 1.1; // 10% increase
       reasoning = "Excellent attendance and performance";
@@ -242,7 +261,7 @@ export async function analyzeSalaryOptimization(employeeId: string): Promise<Sal
       factors.push("Low attendance rate", "Performance concerns");
     }
 
-    if (currentSalary < marketAverage * 0.8) {
+    if (hasAttendanceData && currentSalary > 0 && currentSalary < marketAverage * 0.8) {
       factors.push("Below market average");
       if (recommendation === 'maintain') {
         recommendation = 'increase';
@@ -476,7 +495,10 @@ export async function analyzeWorkloadBalance(department?: string): Promise<Workl
 
     // Calculate department averages
     const totalEmployees = workloadData.length;
-    const averageWorkload = workloadData.reduce((sum, emp) => sum + emp.workload, 0) / totalEmployees;
+    const averageWorkload =
+      totalEmployees > 0
+        ? Math.round(workloadData.reduce((sum, emp) => sum + emp.workload, 0) / totalEmployees)
+        : 0;
 
     // Identify overloaded and underutilized employees
     const overloadedEmployees = workloadData
@@ -552,10 +574,39 @@ export async function analyzeEmployeeEngagement(employeeId: string): Promise<Eng
       if (data.status === 'accepted') approvedLeaves++;
     });
 
-    // Calculate engagement scores
+    // Calculate deterministic engagement scores from tasks & performance records
     const attendanceScore = attendancePattern.consistency;
-    const projectParticipation = 75 + Math.random() * 20; // Simulated data
-    const feedbackScore = 70 + Math.random() * 25; // Simulated data
+    let projectParticipation = 0;
+    try {
+      const taskSnap = await getDocs(query(collection(db, "tasks"), where("assigned_to", "==", employeeId)));
+      let totalTasks = 0;
+      let completedOrActive = 0;
+      taskSnap.forEach((d) => {
+        totalTasks++;
+        const st = String(d.data()?.status || "").toLowerCase();
+        if (st === "completed" || st === "in_progress" || st === "in progress") completedOrActive++;
+      });
+      projectParticipation = totalTasks > 0 ? Math.round((completedOrActive / totalTasks) * 100) : attendanceScore;
+    } catch {
+      projectParticipation = attendanceScore;
+    }
+
+    let feedbackScore = attendanceScore;
+    try {
+      const perfSnap = await getDocs(query(collection(db, "performanceReviews"), where("employeeId", "==", employeeId)));
+      const ratings: number[] = [];
+      perfSnap.forEach((d) => {
+        const rating = Number(d.data()?.rating || d.data()?.score || 0);
+        if (rating > 0) ratings.push(rating <= 5 ? rating * 20 : rating);
+      });
+      if (ratings.length > 0) {
+        feedbackScore = Math.round(ratings.reduce((a, b) => a + b, 0) / ratings.length);
+      } else if (leaveRequests > 0) {
+        feedbackScore = Math.round(Math.min(100, attendanceScore * 0.8 + (approvedLeaves / leaveRequests) * 20));
+      }
+    } catch {
+      feedbackScore = attendanceScore;
+    }
     
     const overallEngagement = Math.round(
       (attendanceScore * 0.4) + 
@@ -873,6 +924,24 @@ export async function analyzeTeamCompatibility(department: string): Promise<Team
     const employeesDocs = await getDocs(employeesQuery);
     const employees = employeesDocs.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
+    if (employees.length === 0) {
+      return {
+        teamId: department.toLowerCase(),
+        teamName: `${department} Team`,
+        compatibilityScore: 0,
+        teamDynamics: {
+          collaboration: 0,
+          communication: 0,
+          conflictResolution: 0,
+          productivity: 0,
+        },
+        strengths: [],
+        weaknesses: ['No employees found in this department yet.'],
+        recommendations: ['Add employees in Manage Employees to analyze team compatibility.'],
+        optimalTeamSize: 0,
+      };
+    }
+
     // Analyze individual performance and engagement
     const employeeAnalyses = await Promise.all(
       employees.map(async (emp) => {
@@ -1096,7 +1165,9 @@ export async function analyzeRetentionRisk(employeeId: string): Promise<Retentio
                     retentionRisk === 'high' ? '1-3 months' : 
                     retentionRisk === 'medium' ? '3-6 months' : 'Ongoing';
 
-    const costOfReplacement = 50000 + Math.random() * 100000; // Simulated cost
+    const salarySnap = await getDoc(doc(db, "salary", employeeId));
+    const annualSalary = salarySnap.exists() ? Number(salarySnap.data()?.lpa || 0) : 0;
+    const costOfReplacement = annualSalary > 0 ? Math.round(annualSalary * 0.25) : 50000;
 
     return {
       employeeId,
@@ -1214,6 +1285,18 @@ export async function predictTeamConflicts(department: string): Promise<Conflict
     );
     const employeesDocs = await getDocs(employeesQuery);
     const employees = employeesDocs.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+    if (employees.length === 0) {
+      return {
+        teamId: department.toLowerCase(),
+        teamName: `${department} Team`,
+        conflictProbability: 0,
+        potentialConflicts: [],
+        riskFactors: ['There are no employees in this department yet.'],
+        preventiveActions: ['Add employees in Manage Employees to run conflict prediction.'],
+        resolutionStrategies: [],
+      };
+    }
 
     // Analyze individual characteristics
     const employeeAnalyses = await Promise.all(

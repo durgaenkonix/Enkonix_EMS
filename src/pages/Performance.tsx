@@ -134,10 +134,10 @@ export default function Performance() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <TrendingUp className="h-7 w-7 text-indigo-600" />
+        <TrendingUp className="h-7 w-7 text-brand-600" />
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Performance Management</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Performance Management</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Create review cycles, assign goals/OKRs, and record evaluations.
           </p>
         </div>
@@ -145,14 +145,14 @@ export default function Performance() {
 
       <form
         onSubmit={handleCreate}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
+        className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
       >
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-300">Employee</label>
+          <label className="block text-sm font-medium mb-1 dark:text-slate-300">Employee</label>
           <select
             value={employeeId}
             onChange={(e) => setEmployeeId(e.target.value)}
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
             required
           >
             <option value="">Select employee...</option>
@@ -162,80 +162,80 @@ export default function Performance() {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-300">Cycle</label>
+          <label className="block text-sm font-medium mb-1 dark:text-slate-300">Cycle</label>
           <input
             type="text"
             value={cycle}
             onChange={(e) => setCycle(e.target.value)}
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
             required
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-300">Goals / OKRs</label>
+          <label className="block text-sm font-medium mb-1 dark:text-slate-300">Goals / OKRs</label>
           <input
             type="text"
             value={goals}
             onChange={(e) => setGoals(e.target.value)}
             placeholder="Key objectives for cycle"
-            className="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="w-full px-3 py-2 border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
             required
           />
         </div>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium"
         >
           <Plus className="h-4 w-4" />
           Assign Review
         </button>
       </form>
 
-      {loading && <div className="text-gray-500">Loading performance reviews...</div>}
+      {loading && <div className="text-slate-500">Loading performance reviews...</div>}
       {error && <div className="p-4 bg-red-50 text-red-700 rounded-lg">{error}</div>}
       {!loading && !error && reviews.length === 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-8 text-center text-gray-500">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow p-8 text-center text-slate-500">
           No performance reviews assigned yet.
         </div>
       )}
 
       <div className="space-y-4">
         {reviews.map((rev) => (
-          <div key={rev.id} className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 space-y-3">
+          <div key={rev.id} className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 space-y-3">
             <div className="flex justify-between items-start gap-2">
               <div>
-                <h2 className="font-semibold text-gray-900 dark:text-white">
+                <h2 className="font-semibold text-slate-900 dark:text-white">
                   {rev.employeeName} — {rev.cycle}
                 </h2>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
                   <strong>Goals:</strong> {rev.goals}
                 </p>
                 {rev.selfAssessment && (
-                  <p className="text-sm text-blue-700 dark:text-blue-300 mt-1">
+                  <p className="text-sm text-brand-700 dark:text-brand-300 mt-1">
                     <strong>Self-Assessment:</strong> {rev.selfAssessment}
                   </p>
                 )}
               </div>
-              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 capitalize">
+              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 capitalize">
                 {rev.status.replace('_', ' ')}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2 border-t dark:border-gray-700">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2 border-t dark:border-slate-700">
               <div className="md:col-span-2">
                 <input
                   type="text"
                   value={feedbackDraft[rev.id] ?? rev.adminFeedback ?? ''}
                   onChange={(e) => setFeedbackDraft((p) => ({ ...p, [rev.id]: e.target.value }))}
                   placeholder="Admin evaluation feedback..."
-                  className="w-full px-3 py-1.5 text-sm border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-3 py-1.5 text-sm border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                 />
               </div>
               <div>
                 <select
                   value={ratingDraft[rev.id] ?? rev.rating ?? 0}
                   onChange={(e) => setRatingDraft((p) => ({ ...p, [rev.id]: Number(e.target.value) }))}
-                  className="w-full px-3 py-1.5 text-sm border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-3 py-1.5 text-sm border rounded-lg dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                 >
                   <option value={0}>Rating...</option>
                   <option value={1}>1 — Needs Improvement</option>
@@ -248,7 +248,7 @@ export default function Performance() {
               <button
                 type="button"
                 onClick={() => handleSaveEvaluation(rev)}
-                className="px-3 py-1.5 text-sm bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium"
+                className="px-3 py-1.5 text-sm bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium"
               >
                 Save Evaluation
               </button>

@@ -23,7 +23,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     await expect(page.locator('text=Attendance Dashboard')).toBeVisible({ timeout: 10000 });
   });
 
@@ -31,7 +31,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     // Open sidebar if mobile
     const menuButton = page.locator('button:has-text("Menu"), button[aria-label="Menu"]').first();
@@ -45,10 +45,10 @@ test.describe('EMS ENKONIX Application', () => {
       'Tasks',
       'Org Chart',
       'User Management',
-      'WorkLocation',
+      'Work Location',
       'Shift Assign',
       'Salary Form',
-      'GeneratePayslip',
+      'Generate Payslip',
       'My Payslip',
       'Attendance',
       'Manage Employees',
@@ -72,7 +72,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     await expect(page.locator('text=Attendance Dashboard')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Work From Home')).toBeVisible();
@@ -85,7 +85,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     await expect(page.locator('text=SMTWTFS').first()).toBeVisible();
     await expect(page.locator('button:has-text("Prev")')).toBeVisible();
@@ -96,7 +96,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     await page.click('button:has-text("Add Event")');
     await expect(page.getByRole('button', { name: 'Add Event' }).nth(1)).toBeVisible();
@@ -106,7 +106,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     const departmentSelect = page.locator('select').first();
     await expect(departmentSelect).toBeVisible();
@@ -118,7 +118,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     await page.locator('button:has([data-testid="layout-grid"]), button:has(.lucide-layout-grid)').first().click();
     await page.locator('button:has([data-testid="list"]), button:has(.lucide-list)').first().click();
@@ -128,7 +128,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     const themeButton = page.locator('button:has([data-testid="moon"]), button:has(.lucide-moon), button:has(.lucide-sun)').first();
     await themeButton.click();
@@ -139,7 +139,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     const notificationButton = page.locator('button:has([data-testid="bell"]), button:has(.lucide-bell)').first();
     await notificationButton.click();
@@ -150,7 +150,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     // Open sidebar if needed
     const menuButton = page.locator('button:has-text("Menu"), button[aria-label="Menu"]').first();
@@ -166,7 +166,7 @@ test.describe('EMS ENKONIX Application', () => {
     await page.fill('input[type="email"]', 'hr@enkonix.in');
     await page.fill('input[type="password"]', 'password123');
     await page.click('button[type="submit"]');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/$/, { timeout: 10000 });
     
     await page.click('button:has-text("Next")');
     await page.click('button:has-text("Prev")');

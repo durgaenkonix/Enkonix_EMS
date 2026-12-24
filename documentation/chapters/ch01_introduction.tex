@@ -1,0 +1,66 @@
+\chapter{Product Introduction}
+
+\section{Product Overview}
+The \textbf{ENKONIX Employee Management System (EMS)} is a full-stack, role-based enterprise workforce management web application built with React, TypeScript, Tailwind CSS, Firebase (Authentication and Cloud Firestore), and an Express.js AI backend powered by LangChain and Groq \cite{react2024,firebase2024,langchainjs2025}. It centralizes core Human Resources (HR), payroll, attendance, project/task tracking, talent lifecycle management, internal communication, and AI-assisted HR analytics within a single unified portal.
+
+Access across the platform is governed by a strict two-role Role-Based Access Control (RBAC) model: \textbf{Admin} (\code{admin}) and \textbf{Employee} (\code{employee}), enforced both in client-side route guards (\code{src/lib/rbac.ts}) and server-side Cloud Firestore security rules (\code{firestore.rules}).
+
+\section{Purpose and Objectives}
+ENKONIX EMS is designed to replace fragmented spreadsheets and disconnected HR tools with a cohesive internal platform. Its primary objectives are:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Centralized Workforce Records}: Maintain a single source of truth for employee profiles, organizational hierarchy, work locations (geo-fenced office vs.\ Work From Home), and shift schedules.
+  \item \textbf{Automated Attendance \& Leave Accounting}: Track daily attendance sessions, calculate working days and Leave Without Pay (LOP), and link approved or rejected leave requests directly to monthly attendance summaries.
+  \item \textbf{Attendance-Aware Payroll}: Compute pro-rated and LOP-adjusted monthly salaries from Lakhs Per Annum (LPA) packages and generate downloadable PDF payslips.
+  \item \textbf{End-to-End Talent Lifecycle}: Support recruitment pipelines, employee onboarding checklists, offboarding exit clearance, quarterly performance reviews, and Learning Management System (LMS) course enrollments.
+  \item \textbf{Permission-Checked AI Assistance}: Provide an HR Chatbot backed by a single LangChain + Groq agent with five read-only Firestore tools, alongside 14 deterministic workforce analytics tools with optional Groq narrative explainability.
+\end{itemize}
+
+\section{Problem Statement}
+Growing organizations frequently struggle with disconnected HR workflows where attendance logs, leave approvals, payroll deductions, employee onboarding, and policy queries live in separate tools. Manual reconciliation between attendance sheets and payroll leads to calculation errors, delayed payslips, lack of auditability, and high HR support overhead for routine policy or balance questions. ENKONIX EMS addresses these gaps by unifying operational HR data in Cloud Firestore and exposing role-scoped self-service and administrative interfaces.
+
+\section{Scope and Target Users}
+\begin{table}[H]
+\centering
+\caption{Target User Personas and System Scope}
+\label{tab:target_users}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Role} & \textbf{Canonical ID} & \textbf{Primary Capabilities \& Scope} \\
+\midrule
+HR / System Administrator & \code{admin} & Full administrative access across 34+ routes: employee provisioning, salary configuration, payslip generation, leave approvals, geo-fencing, shift assignment, recruitment, onboarding/offboarding, performance, LMS, AI analytics, IP allowlisting, and audit logs. \\
+Employee & \code{employee} & Self-service access across 16 permissions: personal dashboard, attendance view, personal payslips, leave requests, projects, assigned tasks, org chart, personal onboarding/performance/training, HR chatbot, chat rooms, voting, bug/complaint submission, and device login history. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Implementation Status Matrix}
+A rigorous source-code and runtime audit distinguishes between fully implemented features, partially implemented features (containing runtime bugs or incomplete wiring), UI-only elements, and planned items \cite{enkonix_ai_report_2026}.
+
+\begin{longtable}{p{4.2cm} p{3.0cm} p{7.5cm}}
+\caption{Verified Feature Implementation Status Matrix} \label{tab:impl_status} \\
+\toprule
+\textbf{Module / Feature} & \textbf{Status} & \textbf{Verified Implementation Notes} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Module / Feature} & \textbf{Status} & \textbf{Verified Implementation Notes} \\
+\midrule
+\endhead
+Authentication \& Two-Role RBAC & \statusbadge{okGreen}{Fully Implemented} & Firebase Auth, \code{users/\{uid\}} role resolution, \code{ProtectedRoute}, and 472-line \code{firestore.rules}. \\
+HR Agent (\code{/api/ai/agent}) & \statusbadge{okGreen}{Fully Implemented} & Express + LangChain + Groq (\code{openai/gpt-oss-120b}) with 5 read-only Firestore tools and deterministic fallback. \\
+Leave Request (\code{/leave-request}) & \statusbadge{okGreen}{Fully Implemented} & Real-time \code{leaveManage} subscription, duplicate-decision guard, and validation. \\
+Org Chart (\code{/org-chart}) & \statusbadge{okGreen}{Fully Implemented} & Doubly-linked sibling ordering, zoom, SVG connectors, and admin CRUD. \\
+Performance \& Training (Admin \& Self) & \statusbadge{okGreen}{Fully Implemented} & Review cycles, self-assessments, course catalog, enrollments, and progress tracking. \\
+Audit Logs (\code{/audit-logs}) & \statusbadge{okGreen}{Fully Implemented} & Admin-only viewer querying \code{auditLogs} ordered by timestamp. \\
+Voting \& Polls (\code{/voting}) & \statusbadge{okGreen}{Fully Implemented} & Admin poll creation/deletion and single-vote-per-user enforcement. \\
+Dashboard (\code{/}) & \statusbadge{okGreen}{Fully Implemented} & KPIs, Recharts, and TeamsCalendar work; \code{geoAssignments} subcollection rules, list-view email mapping, and tooltip duplication resolved. \\
+Manage Employees \& Users & \statusbadge{okGreen}{Fully Implemented} & Provisioning, status sync, \code{writeBatch} deletion, and \code{?edit=<id>} deep-linking from User Management implemented. \\
+Work Location \& Shift Assign & \statusbadge{okGreen}{Fully Implemented} & Date-range assignment, \code{dates/\{dateId\}} Firestore rules, and edit-modal state ordering fixed. \\
+Salary Form \& Payslips & \statusbadge{okGreen}{Fully Implemented} & LPA calculation, PDF export, light-mode header contrast, and inline recalculation (\code{lpa * 100000 / 12}) fixed. \\
+Tasks (\code{/tasks}) & \statusbadge{okGreen}{Fully Implemented} & Creation, status updates, ISO-timestamped comments, and delete confirmation modal wired. \\
+AI Analytics Dashboard (\code{/ai-dashboard}) & \statusbadge{okGreen}{Fully Implemented} & 14 deterministic analyzers (no \code{Math.random()}), dynamic tool count, light-mode button contrast, and empty-department schemas fixed. \\
+Settings (\code{/settings}) & \statusbadge{okGreen}{Fully Implemented} & Theme, password change, Firestore-persisted \code{departments}, and ``Manage Members'' modal trigger implemented. \\
+Complaint / Bug Submission & \statusbadge{okGreen}{Fully Implemented} & Admin resolution and employee \code{BugReportPage} rendering both \code{bugReports} and \code{complaints} tables. \\
+Multi-Agent Supervisor System & \statusbadge{enkonixSlate}{Planned} & Noted in \cite{enkonix_ai_report_2026} only as a future fallback if the single HR agent proves unreliable; not implemented. \\
+\bottomrule
+\end{longtable}

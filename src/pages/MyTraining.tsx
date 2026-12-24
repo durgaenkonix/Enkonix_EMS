@@ -99,17 +99,17 @@ export default function MyTraining() {
       <div className="flex items-center gap-3">
         <GraduationCap className="h-7 w-7 text-emerald-600" />
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Training</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Training</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Browse courses, enroll, and track your learning progress.
           </p>
         </div>
       </div>
 
-      {loading && <div className="text-gray-500">Loading courses...</div>}
+      {loading && <div className="text-slate-500">Loading courses...</div>}
       {error && <div className="p-4 bg-red-50 text-red-700 rounded-lg">{error}</div>}
       {!loading && !error && courses.length === 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-8 text-center text-gray-500">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow p-8 text-center text-slate-500">
           No training courses available yet.
         </div>
       )}
@@ -118,15 +118,15 @@ export default function MyTraining() {
         {courses.map((c) => {
           const enr = enrollments.find((e) => e.courseId === c.id);
           return (
-            <div key={c.id} className="bg-white dark:bg-gray-800 rounded-xl shadow p-5 space-y-3">
+            <div key={c.id} className="bg-white dark:bg-slate-800 rounded-xl shadow p-5 space-y-3">
               <div className="flex justify-between items-center">
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
                   {c.category}
                 </span>
-                <span className="text-xs text-gray-500">{c.duration}</span>
+                <span className="text-xs text-slate-500">{c.duration}</span>
               </div>
-              <h2 className="font-semibold text-gray-900 dark:text-white">{c.title}</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">{c.description || 'No description.'}</p>
+              <h2 className="font-semibold text-slate-900 dark:text-white">{c.title}</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{c.description || 'No description.'}</p>
 
               {!enr ? (
                 <button
@@ -136,22 +136,22 @@ export default function MyTraining() {
                   Enroll
                 </button>
               ) : (
-                <div className="space-y-2 pt-2 border-t dark:border-gray-700">
-                  <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
+                <div className="space-y-2 pt-2 border-t dark:border-slate-700">
+                  <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400">
                     <span className="flex items-center gap-1">
                       {enr.completed && <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />}
                       {enr.completed ? 'Completed' : 'In Progress'}
                     </span>
                     <span>{enr.progress}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
                     <div className="bg-emerald-600 h-2 rounded-full" style={{ width: `${enr.progress}%` }} />
                   </div>
                   {!enr.completed && (
                     <div className="flex gap-2">
                       <button
                         onClick={() => updateProgress(enr, Math.min(100, enr.progress + 25))}
-                        className="flex-1 py-1.5 text-xs bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:text-white rounded-lg"
+                        className="flex-1 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:text-white rounded-lg"
                       >
                         +25% Progress
                       </button>

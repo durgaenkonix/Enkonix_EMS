@@ -270,9 +270,9 @@ export default function ChatPage() {
   );
 
   return (
-    <div className="flex flex-col md:flex-row h-[calc(100vh-8rem)] min-h-[500px] bg-gray-50 dark:bg-gray-900 rounded-xl shadow overflow-hidden border border-gray-200 dark:border-gray-700 transition-colors duration-300">
+    <div className="flex flex-col md:flex-row h-[calc(100vh-8rem)] min-h-[500px] bg-slate-50 dark:bg-slate-900 rounded-xl shadow overflow-hidden border border-slate-200 dark:border-slate-700 transition-colors duration-300">
       {/* Sidebar */}
-      <div className="w-full md:w-1/4 p-4 border-r bg-white dark:bg-gray-800 dark:border-gray-700 text-gray-800 dark:text-gray-100 overflow-y-auto">
+      <div className="w-full md:w-1/4 p-4 border-r bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-slate-100 overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold">Chats</h2>
         </div>
@@ -282,7 +282,7 @@ export default function ChatPage() {
           placeholder="Search..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full px-3 py-2 mb-4 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+          className="w-full px-3 py-2 mb-4 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-white"
         />
 
         <button
@@ -291,20 +291,20 @@ export default function ChatPage() {
           }
           className={`flex items-center gap-2 w-full py-2 px-3 rounded transition ${
             chatMode === "global"
-              ? "bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-semibold"
-              : "hover:bg-gray-100 dark:hover:bg-gray-700"
+              ? "bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 font-semibold"
+              : "hover:bg-slate-100 dark:hover:bg-slate-700"
           }`}
         >
           <Globe className="w-4 h-4" /> Global Chat
           {unreadCounts["globalRoom"] > 0 && (
-            <span className="ml-auto text-xs text-red-600 font-bold">🔴</span>
+            <span className="ml-auto w-2 h-2 rounded-full bg-red-600" aria-label="Unread messages" />
           )}
         </button>
 
         <p className="mt-4 font-medium">Private Chats</p>
         <div className="max-h-48 overflow-y-auto">
           {filteredEmployees.length === 0 ? (
-            <p className="text-xs text-gray-400 px-3 py-1">No colleagues found</p>
+            <p className="text-xs text-slate-400 px-3 py-1">No colleagues found</p>
           ) : (
             filteredEmployees.map((emp) => {
               const pid = [user?.uid, emp.id].sort().join("_");
@@ -314,15 +314,13 @@ export default function ChatPage() {
                   onClick={() => handleChatSwitch("private", pid, emp.name)}
                   className={`flex items-center gap-2 w-full py-2 px-3 rounded transition ${
                     chatMode === "private" && chatId === pid
-                      ? "bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-semibold"
-                      : "hover:bg-gray-100 dark:hover:bg-gray-700"
+                      ? "bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 font-semibold"
+                      : "hover:bg-slate-100 dark:hover:bg-slate-700"
                   }`}
                 >
                   <Users className="w-4 h-4" /> {emp.name}
                   {unreadCounts[pid] > 0 && (
-                    <span className="ml-auto text-xs text-red-600 font-bold">
-                      🔴
-                    </span>
+                    <span className="ml-auto w-2 h-2 rounded-full bg-red-600" aria-label="Unread messages" />
                   )}
                 </button>
               );
@@ -335,14 +333,14 @@ export default function ChatPage() {
           <button
             type="button"
             onClick={() => setShowGroupModal(true)}
-            className="inline-flex items-center gap-1 text-xs bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded"
+            className="inline-flex items-center gap-1 text-xs bg-brand-600 hover:bg-brand-700 text-white px-2 py-1 rounded"
           >
             <Plus className="w-3 h-3" /> New Group
           </button>
         </div>
         <div className="max-h-48 overflow-y-auto mt-1">
           {filteredGroups.length === 0 ? (
-            <p className="text-xs text-gray-400 px-3 py-1">No groups yet</p>
+            <p className="text-xs text-slate-400 px-3 py-1">No groups yet</p>
           ) : (
             filteredGroups.map((grp) => (
               <button
@@ -350,15 +348,13 @@ export default function ChatPage() {
                 onClick={() => handleChatSwitch("group", grp.id, grp.name)}
                 className={`flex items-center gap-2 w-full py-2 px-3 rounded transition ${
                   chatMode === "group" && chatId === grp.id
-                    ? "bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-semibold"
-                    : "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    ? "bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 font-semibold"
+                    : "hover:bg-slate-100 dark:hover:bg-slate-700"
                 }`}
               >
                 <MessageCircle className="w-4 h-4" /> {grp.name}
                 {unreadCounts[grp.id] > 0 && (
-                  <span className="ml-auto text-xs text-red-600 font-bold">
-                    🔴
-                  </span>
+                  <span className="ml-auto w-2 h-2 rounded-full bg-red-600" aria-label="Unread messages" />
                 )}
               </button>
             ))
@@ -367,9 +363,9 @@ export default function ChatPage() {
       </div>
 
       {/* Chat pane */}
-      <div className="flex-1 p-4 flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+      <div className="flex-1 p-4 flex flex-col bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100">
         <h2 className="text-xl font-semibold mb-2 text-center animate-fade">
-          💬 {activeChatName}
+          {activeChatName}
         </h2>
         <div className="flex-1 overflow-y-auto px-2 space-y-1">
           {messages.map((msg) => (
@@ -377,7 +373,7 @@ export default function ChatPage() {
               key={msg.id}
               className={`relative p-2 rounded max-w-xs animate-fade ${
                 msg.sender === user?.uid
-                  ? "ml-auto bg-blue-200 dark:bg-blue-700 text-right"
+                  ? "ml-auto bg-brand-200 dark:bg-brand-700 text-right"
                   : "mr-auto bg-green-200 dark:bg-green-700 text-left"
               }`}
             >
@@ -387,12 +383,12 @@ export default function ChatPage() {
                   <input
                     value={editingText}
                     onChange={(e) => setEditingText(e.target.value)}
-                    className="border rounded px-2 py-1 w-full dark:bg-gray-800 dark:text-white dark:border-gray-600"
+                    className="border rounded px-2 py-1 w-full dark:bg-slate-800 dark:text-white dark:border-slate-600"
                   />
                   <div className="flex gap-2 mt-1">
                     <button
                       onClick={() => updateMessage(msg.id)}
-                      className="text-sm text-blue-600"
+                      className="text-sm text-brand-600"
                     >
                       Save
                     </button>
@@ -401,7 +397,7 @@ export default function ChatPage() {
                         setEditingId(null);
                         setEditingText("");
                       }}
-                      className="text-sm text-gray-500"
+                      className="text-sm text-slate-500"
                     >
                       Cancel
                     </button>
@@ -410,7 +406,7 @@ export default function ChatPage() {
               ) : (
                 <>
                   <div>{msg.text}</div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                  <div className="text-xs text-slate-600 dark:text-slate-400">
                     {formatTimestamp(msg.timestamp)}
                   </div>
                   {msg.sender === user?.uid && (
@@ -421,7 +417,7 @@ export default function ChatPage() {
                           setEditingText(msg.text);
                         }}
                       >
-                        <Edit2 className="w-4 h-4 text-blue-500" />
+                        <Edit2 className="w-4 h-4 text-brand-500" />
                       </button>
                       <button onClick={() => deleteMessage(msg.id)}>
                         <Trash2 className="w-4 h-4 text-red-500" />
@@ -444,11 +440,11 @@ export default function ChatPage() {
               e.key === "Enter" && newMsg.trim() && sendMessage()
             }
             placeholder="Type a message..."
-            className="flex-1 border px-3 py-2 rounded shadow dark:bg-gray-800 dark:text-white dark:border-gray-600"
+            className="flex-1 border px-3 py-2 rounded shadow dark:bg-slate-800 dark:text-white dark:border-slate-600"
           />
           <button
             onClick={sendMessage}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow transition"
+            className="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded shadow transition"
           >
             Send
           </button>
@@ -469,22 +465,22 @@ export default function ChatPage() {
       {/* Create Group Modal */}
       {showGroupModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl max-w-md w-full p-6">
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xs max-w-md w-full p-6">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                 Create Group Chat
               </h3>
               <button
                 type="button"
                 onClick={() => setShowGroupModal(false)}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-300"
+                className="text-slate-500 hover:text-slate-700 dark:text-slate-300"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={createGroupChat} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Group Name
                 </label>
                 <input
@@ -493,21 +489,21 @@ export default function ChatPage() {
                   value={newGroupName}
                   onChange={(e) => setNewGroupName(e.target.value)}
                   placeholder="e.g. Engineering Sync"
-                  className="w-full px-3 py-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-3 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Select Members
                 </label>
-                <div className="max-h-48 overflow-y-auto border rounded p-2 space-y-1 dark:border-gray-600">
+                <div className="max-h-48 overflow-y-auto border rounded p-2 space-y-1 dark:border-slate-600">
                   {employees.length === 0 ? (
-                    <p className="text-xs text-gray-400">No other members available</p>
+                    <p className="text-xs text-slate-400">No other members available</p>
                   ) : (
                     employees.map((emp) => (
                       <label
                         key={emp.id}
-                        className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200 cursor-pointer"
+                        className="flex items-center gap-2 text-sm text-slate-800 dark:text-slate-200 cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -532,14 +528,14 @@ export default function ChatPage() {
                 <button
                   type="button"
                   onClick={() => setShowGroupModal(false)}
-                  className="px-4 py-2 text-sm rounded border dark:border-gray-600 text-gray-700 dark:text-gray-300"
+                  className="px-4 py-2 text-sm rounded border dark:border-slate-600 text-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingGroup}
-                  className="px-4 py-2 text-sm rounded bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50"
+                  className="px-4 py-2 text-sm rounded bg-brand-600 hover:bg-brand-700 text-white disabled:opacity-50"
                 >
                   {creatingGroup ? "Creating..." : "Create Group"}
                 </button>

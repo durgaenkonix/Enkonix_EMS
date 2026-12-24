@@ -1,0 +1,35 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces ENKONIX EMS Overall System Architecture}}{6}{figure.caption.6}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces ENKONIX HR Agent and Five Read-Only Tools Architecture (Based on PDF Report \cite {enkonix_ai_report_2026} and Verified in \texttt {\small backend/agent/})}}{7}{figure.caption.7}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Enterprise Shell Header with Global Quick-Jump Module Search and Role-Filtered Sidebar}}{9}{figure.caption.9}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Role-Scoped Navigation and Responsive Layout Adaptation}}{10}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces ENKONIX EMS Login Screen and Validation Error Feedback}}{11}{figure.caption.11}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Admin Dashboard Live Rendering (\texttt {\small /})}}{12}{figure.caption.12}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Attendance Lookup and Employee Session Detail View}}{12}{figure.caption.13}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Manage Employees Screen (\texttt {\small /ManageEmployes})}}{13}{figure.caption.14}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Org Chart and Projects Modules}}{13}{figure.caption.15}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Workforce Location and Shift Scheduling Screens}}{14}{figure.caption.16}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Payroll Configuration and Payslip Generation}}{14}{figure.caption.17}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Leave Management Workflows}}{15}{figure.caption.18}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Talent Acquisition and Learning Management Screens}}{15}{figure.caption.19}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces AI Analytics Hub and Live LangChain HR Agent Chatbot}}{16}{figure.caption.20}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces System Audit Logs and Settings Screens}}{16}{figure.caption.21}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces User Authentication and Role Resolution Flowchart}}{19}{figure.caption.22}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces HR AI Agent Request-Response Sequence Diagram}}{20}{figure.caption.23}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {C.1}{\ignorespaces Additional Live Application Modules: Voting and Complaint Management}}{33}{figure.caption.25}%

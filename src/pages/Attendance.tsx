@@ -101,21 +101,21 @@ function AIAttendancePanel({ workLogs, summaries, employee }: { workLogs: WorkLo
   else if (anomalies.length > 0) tip = "Some days have short hours or missing logouts. Please ensure to complete your work hours and logout properly.";
 
   return (
-    <div className="mb-6 bg-gradient-to-br from-yellow-50 via-blue-50 to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-4">
-      <h3 className="font-bold text-blue-700 dark:text-blue-300 mb-2 flex items-center gap-2"><span>🤖</span>AI Attendance Insights</h3>
-      <div className="mb-2 text-sm text-gray-700 dark:text-gray-200">{tip}</div>
+    <div className="mb-6 bg-white dark:bg-dark-surface rounded-xl shadow p-4">
+      <h3 className="font-bold text-brand-700 dark:text-brand-300 mb-2 flex items-center gap-2"><span></span>AI Attendance Insights</h3>
+      <div className="mb-2 text-sm text-slate-700 dark:text-slate-200">{tip}</div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">⚠️ Anomalies</h4>
-          {anomalies.length === 0 ? <div className="text-xs text-gray-400">None</div> : (
-            <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
+          <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">Anomalies</h4>
+          {anomalies.length === 0 ? <div className="text-xs text-slate-400">None</div> : (
+            <ul className="text-xs text-slate-700 dark:text-slate-200 space-y-1">
               {anomalies.map((log, i) => <li key={i}>{log.date}: {log.duration} {(!log.logout ? '(No logout)' : '')}</li>)}
             </ul>
           )}
         </div>
         <div>
-          <h4 className="font-semibold text-yellow-700 dark:text-yellow-300 mb-1 text-xs flex items-center gap-1">🚫 Absenteeism Risk</h4>
-          <div className="text-xs text-gray-700 dark:text-gray-200">{absentCount} absences in last 30 days</div>
+          <h4 className="font-semibold text-amber-700 dark:text-amber-300 mb-1 text-xs flex items-center gap-1">Absenteeism Risk</h4>
+          <div className="text-xs text-slate-700 dark:text-slate-200">{absentCount} absences in last 30 days</div>
         </div>
       </div>
     </div>
@@ -270,7 +270,7 @@ export default function SearchAttendanceDashboard() {
   // Responsive: show loading/error/empty states
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen text-blue-600 animate-pulse">
+      <div className="flex flex-col items-center justify-center min-h-screen text-brand-600 animate-pulse">
         Loading attendance data...
       </div>
     );
@@ -375,8 +375,8 @@ export default function SearchAttendanceDashboard() {
     : [];
 
   return (
-    <div className="p-4 sm:p-6 text-gray-800 dark:text-gray-100 bg-gray-50 dark:bg-gray-900 min-h-screen relative">
-      <h2 className="text-3xl font-bold mb-6 text-center text-blue-700 dark:text-blue-400 animate-fade-in">
+    <div className="p-4 sm:p-6 text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-900 min-h-screen relative">
+      <h2 className="text-3xl font-bold mb-6 text-center text-brand-700 dark:text-brand-400 animate-fade-in">
         Employee Attendance & Leave Dashboard
       </h2>
 
@@ -391,9 +391,9 @@ export default function SearchAttendanceDashboard() {
             />
           </div>
 
-          <div className="max-w-6xl mx-auto bg-white dark:bg-gray-800 shadow-lg rounded overflow-x-auto animate-slide-up relative z-0">
-            <table className="min-w-full table-auto text-sm border border-gray-300 dark:border-gray-700">
-              <thead className="bg-blue-100 dark:bg-blue-900 text-gray-800 dark:text-gray-200 font-semibold">
+          <div className="max-w-6xl mx-auto bg-white dark:bg-slate-800 shadow-sm rounded overflow-x-auto animate-slide-up relative z-0">
+            <table className="min-w-full table-auto text-sm border border-slate-300 dark:border-slate-700">
+              <thead className="bg-brand-100 dark:bg-brand-900 text-slate-800 dark:text-slate-200 font-semibold">
                 <tr>
                   <th className="px-4 py-2 border">Name</th>
                   <th className="px-4 py-2 border">Email</th>
@@ -404,7 +404,7 @@ export default function SearchAttendanceDashboard() {
               <tbody>
                 {employees.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="text-center py-4 text-gray-500">
+                    <td colSpan={4} className="text-center py-4 text-slate-500">
                       No employees found.
                     </td>
                   </tr>
@@ -412,14 +412,14 @@ export default function SearchAttendanceDashboard() {
                   employees.map((emp, idx) => (
                     <tr
                       key={idx}
-                      className="hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-150"
+                      className="hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-150"
                     >
                       <td className="px-4 py-2 border">{emp.name}</td>
                       <td className="px-4 py-2 border">{emp.email}</td>
                       <td className="px-4 py-2 border">{emp.department}</td>
                       <td className="px-4 py-2 border">
                         <button
-                          className="text-white bg-blue-600 hover:bg-blue-700 transition px-3 py-1 rounded shadow-sm text-xs sm:text-sm"
+                          className="text-white bg-brand-600 hover:bg-brand-700 transition px-3 py-1 rounded shadow-sm text-xs sm:text-sm"
                           onClick={() => setSelected(emp)}
                           aria-label={`View attendance for ${emp.name}`}
                         >
@@ -438,7 +438,7 @@ export default function SearchAttendanceDashboard() {
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <button
               onClick={() => setSelected(null)}
-              className="bg-gray-100 dark:bg-gray-800 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 px-4 py-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition duration-200"
+              className="bg-slate-100 dark:bg-slate-800 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 px-4 py-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition duration-200"
               aria-label="Back to Employee List"
             >
               ← Back to Employee List
@@ -452,7 +452,7 @@ export default function SearchAttendanceDashboard() {
               </button>
               <button
                 onClick={exportPDF}
-                className="bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded transition duration-200"
+                className="bg-brand-600 hover:bg-brand-700 text-white text-sm px-4 py-2 rounded transition duration-200"
               >
                 Export PDF
               </button>
@@ -460,22 +460,22 @@ export default function SearchAttendanceDashboard() {
           </div>
 
           <div className="max-w-6xl mx-auto px-4 py-6">
-            <h1 className="text-2xl font-bold text-center mb-2 text-blue-600 dark:text-blue-400 animate-fade-in-down">
-              📅 Attendance History
+            <h1 className="text-2xl font-bold text-center mb-2 text-brand-600 dark:text-brand-400 animate-fade-in-down">
+              Attendance History
             </h1>
-            <p className="text-center text-gray-600 dark:text-gray-300 mb-4">
+            <p className="text-center text-slate-600 dark:text-slate-300 mb-4">
               {selected?.name}
             </p>
             {/* AI Attendance Panel */}
             <AIAttendancePanel workLogs={selected.workLogs} summaries={summaries} employee={selected} />
 
             <div className="flex items-center justify-center flex-wrap gap-3 mb-6">
-              <label className="text-gray-700 dark:text-gray-200 font-medium">
+              <label className="text-slate-700 dark:text-slate-200 font-medium">
                 Select Date:
               </label>
               <input
                 type="date"
-                className="border border-gray-300 dark:border-gray-700 px-3 py-2 rounded shadow-sm focus:outline-none focus:ring focus:ring-blue-200 dark:bg-gray-800 dark:text-white"
+                className="border border-slate-300 dark:border-slate-700 px-3 py-2 rounded shadow-sm focus:outline-none focus:ring focus:ring-brand-200 dark:bg-slate-800 dark:text-white"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 max={new Date().toISOString().split("T")[0]}
@@ -498,9 +498,9 @@ export default function SearchAttendanceDashboard() {
               </p>
             )}
 
-            <div className="overflow-x-auto bg-white dark:bg-gray-800 shadow-md rounded-md animate-slide-up">
-              <table className="w-full text-sm text-left border border-gray-300 dark:border-gray-700 min-w-[800px]">
-                <thead className="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold">
+            <div className="overflow-x-auto bg-white dark:bg-slate-800 shadow-md rounded-md animate-slide-up">
+              <table className="w-full text-sm text-left border border-slate-300 dark:border-slate-700 min-w-[800px]">
+                <thead className="bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold">
                   <tr>
                     <th className="border px-4 py-2">#</th>
                     <th className="border px-4 py-2">Date</th>
@@ -511,7 +511,7 @@ export default function SearchAttendanceDashboard() {
                 <tbody>
                   {attendanceList.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="text-center py-4 text-gray-500">
+                      <td colSpan={4} className="text-center py-4 text-slate-500">
                         No attendance records found for this date.
                       </td>
                     </tr>
@@ -525,7 +525,7 @@ export default function SearchAttendanceDashboard() {
                       return (
                         <tr
                           key={index}
-                          className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
+                          className="hover:bg-slate-50 dark:hover:bg-slate-700 transition-all"
                         >
                           <td className="border px-4 py-2">{index + 1}</td>
                           <td className="border px-4 py-2">{att.date}</td>
@@ -543,24 +543,26 @@ export default function SearchAttendanceDashboard() {
                                   key={i}
                                   className="pb-2 border-b border-dashed last:border-b-0 text-sm"
                                 >
-                                  <div>
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="inline-block w-2 h-2 rounded-full bg-green-600" />
                                     <span className="text-green-600 font-semibold">
-                                      🟢 Login:
+                                      Login:
                                     </span>{" "}
                                     {s.login || "—"}
                                   </div>
-                                  <div className="ml-4 text-xs text-gray-600 dark:text-gray-300">
-                                    📍 {s.loginLocation.address}
+                                  <div className="ml-4 text-xs text-slate-600 dark:text-slate-300">
+                                    {s.loginLocation.address}
                                   </div>
 
-                                  <div className="mt-1">
+                                  <div className="mt-1 flex items-center gap-1.5">
+                                    <span className="inline-block w-2 h-2 rounded-full bg-red-600" />
                                     <span className="text-red-600 font-semibold">
-                                      🔴 Logout:
+                                      Logout:
                                     </span>{" "}
-                                    {s.logout || "⏳"}
+                                    {s.logout || "Active"}
                                   </div>
-                                  <div className="ml-4 text-xs text-gray-600 dark:text-gray-300">
-                                    📍 {s.logoutLocation.address}
+                                  <div className="ml-4 text-xs text-slate-600 dark:text-slate-300">
+                                    {s.logoutLocation.address}
                                   </div>
                                 </li>
                               ))}
@@ -578,21 +580,21 @@ export default function SearchAttendanceDashboard() {
           {/* Monthly Summary */}
           <div className="p-4 sm:p-6">
             <h2 className="text-2xl font-bold text-center mb-4 text-green-700 dark:text-green-400 animate-fade-in">
-              📋 Monthly Attendance Summary
+              Monthly Attendance Summary
             </h2>
 
             {summaryLoading ? (
-              <div className="text-center text-blue-600 animate-pulse">Loading summary...</div>
+              <div className="text-center text-brand-600 animate-pulse">Loading summary...</div>
             ) : summaryError ? (
               <div className="text-center text-red-600">{summaryError}</div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full table-auto border text-sm text-center shadow bg-white dark:bg-gray-800 rounded-md min-w-[900px] animate-slide-up">
-                  <thead className="bg-green-100 dark:bg-green-900 text-black dark:text-gray-200 font-bold">
+                <table className="w-full table-auto border text-sm text-center shadow bg-white dark:bg-slate-800 rounded-md min-w-[900px] animate-slide-up">
+                  <thead className="bg-green-100 dark:bg-green-900 text-black dark:text-slate-200 font-bold">
                     <tr>
                       <th className="border px-3 py-2">Month</th>
                       <th className="border px-3 py-2">Business Days</th>
-                      <th className="border px-3 py-2 text-blue-600 dark:text-blue-300">
+                      <th className="border px-3 py-2 text-brand-600 dark:text-brand-300">
                         Business Days (Till Today)
                       </th>
                       <th className="border px-3 py-2">Present</th>
@@ -611,7 +613,7 @@ export default function SearchAttendanceDashboard() {
                   <tbody>
                     {getEmployeeSummaries(selected.id).length === 0 ? (
                       <tr>
-                        <td colSpan={10} className="text-center py-4 text-gray-500">
+                        <td colSpan={10} className="text-center py-4 text-slate-500">
                           No summary data found for this employee.
                         </td>
                       </tr>
@@ -626,7 +628,7 @@ export default function SearchAttendanceDashboard() {
 
                         return (
                           <React.Fragment key={idx}>
-                            <tr className="bg-white dark:bg-gray-900 font-semibold">
+                            <tr className="bg-white dark:bg-slate-900 font-semibold">
                               <td className="border px-3 py-2">{row.month}</td>
                               <td className="border px-3 py-2">
                                 {row.totalWorkingDays}
@@ -653,13 +655,13 @@ export default function SearchAttendanceDashboard() {
                               </td>
                             </tr>
                             {Object.entries(extraHours).length > 0 && (
-                              <tr className="bg-gray-50 dark:bg-gray-800 text-xs text-gray-700 dark:text-gray-300">
+                              <tr className="bg-slate-50 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-300">
                                 <td
                                   colSpan={10}
                                   className="border px-3 py-2 text-left"
                                 >
                                   <span className="font-semibold text-green-700 dark:text-green-300">
-                                    🕒 Extra Hours Worked:
+                                    Extra Hours Worked:
                                   </span>
                                   <ul className="list-disc list-inside mt-1 space-y-1">
                                     {Object.entries(extraHours).map(

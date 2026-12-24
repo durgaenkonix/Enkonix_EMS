@@ -79,15 +79,21 @@ function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center dark:bg-gray-900">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-dark-canvas">
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-brand-600 border-t-transparent"></div>
       </div>
     );
   }
 
   return (
     <>
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          className:
+            "font-sans text-sm bg-white text-slate-900 border border-slate-200 shadow-sm dark:bg-dark-surface dark:text-slate-100 dark:border-slate-800",
+        }}
+      />
       <Routes>
         <Route
           path="/login"
@@ -101,16 +107,10 @@ function App() {
             </ProtectedRoute>
           }
         />
-        <Route
-          path="/org-chart"
-          element={user ? <OrgChart /> : <Navigate to="/login" replace />}
-        />
-        <Route
-          path="/voting"
-          element={user ? <VotingPage /> : <Navigate to="/login" replace />}
-        />
         <Route path="/" element={user ? <Layout /> : <Navigate to="/login" />}>
           <Route index element={<Dashboard />} />
+          <Route path="org-chart" element={<OrgChart />} />
+          <Route path="voting" element={<VotingPage />} />
           <Route path="users" element={<ProtectedRoute path="/users"><UserManagement /></ProtectedRoute>} />
           <Route path="calendar" element={<Calendar />} />
           <Route path="projects" element={<Projects />} />

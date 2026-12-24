@@ -1,0 +1,23 @@
+\chapter{Installation and Deployment}
+
+\section{Prerequisites and Environment Setup}
+\begin{enumerate}[leftmargin=*]
+  \item Install Node.js v22+, npm 11+, Java (JRE/JDK), and Firebase CLI.
+  \item Clone the repository and install dependencies: \code{npm install}.
+  \item Copy \code{.env.example} to \code{.env.local} and configure Firebase project variables and (optionally) \code{GROQ\_API\_KEY}.
+\end{enumerate}
+
+\section{Running Locally with Firebase Emulators}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Start Emulators}: \code{firebase emulators:start} (Auth on \code{9099}, Firestore on \code{8082}, UI on \code{4000}).
+  \item \textbf{Seed Two-Role Accounts}: \code{npm run seed:emulator} (creates \code{hr@enkonix.in} as \code{admin} and \code{emp.rbac@enkonix.com}, \code{mgr.rbac@enkonix.com} as \code{employee}, password \code{password123}).
+  \item \textbf{Start Express AI Backend}: \code{npm run backend} (listens on \code{http://127.0.0.1:8787}).
+  \item \textbf{Start Vite Frontend}: \code{npm run dev} (listens on \code{http://localhost:5173}).
+\end{enumerate}
+
+\section{Production Build and Deployment}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Frontend Build}: \code{npm run build} runs \code{tsc \&\& vite build}, outputting static assets to \code{dist/}. Configuration for Vercel SPA routing is present in \code{vercel.json}.
+  \item \textbf{Firestore Rules}: Deploy with \code{firebase deploy --only firestore:rules}.
+  \item \textbf{Backend}: Deploy \code{backend/server.mjs} to a Node.js host with \code{NODE\_ENV=production}, Firebase Admin credentials, and \code{GROQ\_API\_KEY}.
+\end{itemize}

@@ -27,7 +27,7 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() && hasUserDoc() && userData().role == 'admin';
+      return isSignedIn() && hasUserDoc() && ('role' in userData()) && userData().role == 'admin';
     }
 
     function isSelf(uid) {
@@ -49,13 +49,15 @@ service cloud.firestore {
     // ---------- Identity & roles ----------
     match /users/{userId} {
       allow read: if isAdmin() || isSelf(userId);
-      // A new authenticated account may create ONLY its own non-privileged profile.
-      allow create: if isSelf(userId)
+      // An admin may provision a user profile, or a new authenticated account may create ONLY its own non-privileged profile.
+      allow create: if isAdmin() || (
+        isSelf(userId)
         && !exists(/databases/$(database)/documents/users/$(userId))
         && request.resource.data.uid == userId
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.role == 'employee'
-        && request.resource.data.get('status', 'active') == 'active';
+        && request.resource.data.get('status', 'active') == 'active'
+      );
       // Employees can edit limited personal fields, never role/email/uid/status.
       allow update: if isAdmin() || (
         isSelf(userId)
@@ -81,7 +83,9 @@ service cloud.firestore {
 
     // ---------- Employee master data ----------
     match /employees/{empId} {
-      allow read: if isAdmin() || isSelf(empId) || isOwnId(empId)
+      allow get: if isAdmin() || isSelf(empId) || isOwnId(empId)
+        || (isSignedIn() && resource.data.get('email', '') == request.auth.token.email);
+      allow list: if isAdmin()
         || (isSignedIn() && resource.data.get('email', '') == request.auth.token.email);
       allow create, update, delete: if isAdmin();
     }
@@ -129,7 +133,8 @@ service cloud.firestore {
     }
 
     match /attendanceSummary/{docId} {
-      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid) || isOwnId(docId);
+      allow get: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid) || isOwnId(docId);
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       allow create: if isAdmin() || (
         isOwnId(docId)
         && request.resource.data.userId == request.auth.uid
@@ -390,6 +395,11 @@ service cloud.firestore {
     match /geoAssignments/{docId} {
       allow read: if isAdmin() || (isSignedIn() && (resource.data.employeeId == request.auth.uid || isOwnId(docId)));
       allow write: if isAdmin();
+
+      match /dates/{dateId} {
+        allow read: if isAdmin() || isSelf(docId);
+        allow write: if isAdmin();
+      }
     }
 
     match /workLocations/{docId} {
@@ -399,6 +409,16 @@ service cloud.firestore {
 
     match /shiftAssignments/{docId} {
       allow read: if isAdmin() || (isSignedIn() && (resource.data.employeeId == request.auth.uid || isOwnId(docId)));
+      allow write: if isAdmin();
+
+      match /dates/{dateId} {
+        allow read: if isAdmin() || isSelf(docId);
+        allow write: if isAdmin();
+      }
+    }
+
+    match /departments/{deptId} {
+      allow read: if isSignedIn();
       allow write: if isAdmin();
     }
 

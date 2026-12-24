@@ -66,26 +66,18 @@ export default function AssignGeoFenceWithReverse() {
         await setDoc(dateDocRef, zone, { merge: true });
       }
       setEditEmployee(null);
+      setEditFromDate("");
+      setEditToDate("");
+      setEditAddress("");
+      setEditWFH(false);
+      window.dispatchEvent(new Event('shiftOrWorkLocationChanged'));
+      window.location.reload();
     } catch (err) {
       console.error("Failed to save geo-fence edit:", err);
       alert("Failed to update work location.");
     } finally {
       setEditSaving(false);
     }
-    setEditFromDate("");
-    setEditToDate("");
-    setEditAddress("");
-    setEditWFH(false);
-    // Ensure today is updated if in range
-    const today = format(new Date(), "yyyy-MM-dd");
-    const editRange = eachDayOfInterval({ start: parseISO(editFromDate), end: parseISO(editToDate) });
-    const editDates = editRange.map(d => format(d, "yyyy-MM-dd"));
-    if (editEmployee && editDates.includes(today)) {
-      const dateDocRef = doc(db, "geoAssignments", editEmployee.id, "dates", today);
-      await setDoc(dateDocRef, { lat: editWFH ? 0 : 0, lng: editWFH ? 0 : 0, radius: editWFH ? 0 : 0, address: editWFH ? "Work From Home" : editAddress, workFromHome: editWFH, date: today });
-    }
-    window.dispatchEvent(new Event('shiftOrWorkLocationChanged'));
-    window.location.reload();
   };
 
   useEffect(() => {
@@ -126,7 +118,10 @@ export default function AssignGeoFenceWithReverse() {
               name: emp.name,
               assignedUntil: latestAssignment.id,
               location: assignmentData.address,
-              workFromHome: assignmentData.workFromHome
+              workFromHome: assignmentData.workFromHome,
+              lat: assignmentData.lat,
+              lng: assignmentData.lng,
+              radius: assignmentData.radius,
             });
             
             return {
@@ -301,20 +296,20 @@ export default function AssignGeoFenceWithReverse() {
   );
 
   return (
-    <div className="p-6 mx-auto max-w-4xl text-gray-800 dark:text-gray-100">
+    <div className="p-6 mx-auto max-w-4xl text-slate-800 dark:text-slate-100">
       <h2 className="text-2xl font-bold mb-4 text-center">
         Assign Geo-Fence with Auto Address
       </h2>
 
       {/* Employee Selection */}
-      <div className="bg-white dark:bg-gray-800 p-4 rounded shadow mb-6">
+      <div className="bg-white dark:bg-slate-800 p-4 rounded shadow mb-6">
         <h3 className="font-semibold mb-2">Select Employees</h3>
         <input
           type="text"
           placeholder="Search by name or email"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full p-2 border rounded mb-2 dark:bg-gray-900 dark:border-gray-700"
+          className="w-full p-2 border rounded mb-2 dark:bg-slate-900 dark:border-slate-700"
         />
         <label className="flex items-center font-semibold mb-2">
           <input
@@ -325,7 +320,7 @@ export default function AssignGeoFenceWithReverse() {
           />
           Select All
         </label>
-        <div className="grid grid-cols-1 gap-2 max-h-64 overflow-y-auto border p-2 rounded dark:border-gray-700">
+        <div className="grid grid-cols-1 gap-2 max-h-64 overflow-y-auto border p-2 rounded dark:border-slate-700">
           {filteredEmployees.length > 0 ? (
             filteredEmployees.map((emp) => (
               <label key={emp.id} className="flex items-center gap-2">
@@ -334,18 +329,18 @@ export default function AssignGeoFenceWithReverse() {
                   checked={selected.includes(emp.id)}
                   onChange={() => toggleSelect(emp.id)}
                 />
-                <span>{emp.name} <span className="text-xs text-gray-500">({emp.email})</span></span>
+                <span>{emp.name} <span className="text-xs text-slate-500">({emp.email})</span></span>
               </label>
             ))
           ) : (
-            <p className="col-span-2 text-center py-4 text-gray-500 dark:text-gray-400">
+            <p className="col-span-2 text-center py-4 text-slate-500 dark:text-slate-400">
               No available employees found. Employees with active assignments are hidden.
             </p>
           )}
         </div>
         {/* Info message about filtered employees */}
         {employees.length > 0 && filteredEmployees.length === 0 && (
-          <div className="mt-2 p-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-sm">
+          <div className="mt-2 p-2 bg-brand-100 dark:bg-brand-900 text-brand-800 dark:text-brand-200 rounded text-sm">
             <p>
               No employees match the current search filter.
             </p>
@@ -354,7 +349,7 @@ export default function AssignGeoFenceWithReverse() {
       </div>
 
       {/* Geo-Fence Assignment */}
-      <div className="bg-white dark:bg-gray-800 p-4 rounded shadow mb-6">
+      <div className="bg-white dark:bg-slate-800 p-4 rounded shadow mb-6">
         <h3 className="font-semibold mb-2">Define Geo-Fence</h3>
 
         <label className="font-medium flex items-center gap-2 mb-4">
@@ -373,7 +368,7 @@ export default function AssignGeoFenceWithReverse() {
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="w-full border p-2 rounded dark:bg-gray-900 dark:border-gray-700"
+              className="w-full border p-2 rounded dark:bg-slate-900 dark:border-slate-700"
             />
           </div>
           <div>
@@ -382,7 +377,7 @@ export default function AssignGeoFenceWithReverse() {
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="w-full border p-2 rounded dark:bg-gray-900 dark:border-gray-700"
+              className="w-full border p-2 rounded dark:bg-slate-900 dark:border-slate-700"
             />
           </div>
         </div>
@@ -394,7 +389,7 @@ export default function AssignGeoFenceWithReverse() {
               step="0.000001"
               value={lat}
               onChange={(e) => setLat(e.target.value)}
-              className="w-full border p-2 rounded dark:bg-gray-900 dark:border-gray-700"
+              className="w-full border p-2 rounded dark:bg-slate-900 dark:border-slate-700"
               placeholder="Latitude"
             />
             <input
@@ -402,7 +397,7 @@ export default function AssignGeoFenceWithReverse() {
               step="0.000001"
               value={lng}
               onChange={(e) => setLng(e.target.value)}
-              className="w-full border p-2 rounded dark:bg-gray-900 dark:border-gray-700"
+              className="w-full border p-2 rounded dark:bg-slate-900 dark:border-slate-700"
               placeholder="Longitude"
             />
             <input
@@ -411,12 +406,12 @@ export default function AssignGeoFenceWithReverse() {
               min="0.1"
               value={radius}
               onChange={(e) => setRadius(e.target.value)}
-              className="w-full border p-2 rounded dark:bg-gray-900 dark:border-gray-700"
+              className="w-full border p-2 rounded dark:bg-slate-900 dark:border-slate-700"
               placeholder="Radius (km)"
             />
             <button
               onClick={getGPSLocation}
-              className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 flex items-center justify-center"
+              className="w-full bg-brand-600 text-white p-2 rounded hover:bg-brand-700 flex items-center justify-center"
               disabled={gpsLoading}
             >
               {gpsLoading ? (
@@ -441,7 +436,7 @@ export default function AssignGeoFenceWithReverse() {
                   ></path>
                 </svg>
               ) : (
-                "📍 Use My GPS Location"
+                "Use My GPS Location"
               )}
             </button>
           </div>
@@ -451,7 +446,7 @@ export default function AssignGeoFenceWithReverse() {
           type="text"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          className="w-full border p-2 rounded mb-4 dark:bg-gray-900 dark:border-gray-700"
+          className="w-full border p-2 rounded mb-4 dark:bg-slate-900 dark:border-slate-700"
           placeholder="Address or Zone Name"
         />
 
@@ -491,12 +486,12 @@ export default function AssignGeoFenceWithReverse() {
       </div>
 
       {/* Currently Allocated Employees */}
-      <div className="bg-white dark:bg-gray-800 rounded shadow p-4 mb-6">
+      <div className="bg-white dark:bg-slate-800 rounded shadow p-4 mb-6">
         <h3 className="font-semibold mb-2">Currently Allocated Employees</h3>
         {allocatedEmployees.length > 0 ? (
           <div className="overflow-x-auto">
-            <table className="w-full table-auto border text-center text-sm dark:text-gray-200">
-              <thead className="bg-gray-100 dark:bg-gray-700">
+            <table className="w-full table-auto border text-center text-sm dark:text-slate-200">
+              <thead className="bg-slate-100 dark:bg-slate-700">
                 <tr>
                   <th className="p-2 border">Employee</th>
                   <th className="p-2 border">Allocated Until</th>
@@ -518,7 +513,7 @@ export default function AssignGeoFenceWithReverse() {
                     </td>
                     <td className="p-2 border">
                       <button
-                        className="px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600"
+                        className="px-2 py-1 bg-amber-500 text-white rounded hover:bg-amber-600"
                         onClick={() => openEditModal(emp)}
                       >
                         Edit
@@ -530,7 +525,7 @@ export default function AssignGeoFenceWithReverse() {
             </table>
           </div>
         ) : (
-          <p className="text-center py-4 text-gray-500 dark:text-gray-400">
+          <p className="text-center py-4 text-slate-500 dark:text-slate-400">
             No employees are currently allocated to any work location.
           </p>
         )}
@@ -538,11 +533,11 @@ export default function AssignGeoFenceWithReverse() {
 
       {/* Preview Assignments */}
       {assignments.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded shadow p-4">
+        <div className="bg-white dark:bg-slate-800 rounded shadow p-4">
           <h3 className="font-semibold mb-2">Assigned Geo‑Zones</h3>
           <div className="overflow-x-auto">
-            <table className="w-full table-auto border text-center text-sm dark:text-gray-200">
-              <thead className="bg-gray-100 dark:bg-gray-700">
+            <table className="w-full table-auto border text-center text-sm dark:text-slate-200">
+              <thead className="bg-slate-100 dark:bg-slate-700">
                 <tr>
                   <th className="p-2 border">Employee</th>
                   <th className="p-2 border">Date</th>
@@ -577,27 +572,27 @@ export default function AssignGeoFenceWithReverse() {
 
       {editEmployee && (
         <div className="fixed inset-0 bg-black bg-opacity-40 z-50 flex items-center justify-center">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xs w-full max-w-md">
             <h2 className="text-xl font-bold mb-4">Edit Work Location for {editEmployee.name}</h2>
             <div className="mb-2">
               <label className="block font-semibold mb-1">From Date</label>
-              <input type="date" value={editFromDate} onChange={e => setEditFromDate(e.target.value)} className="w-full border p-2 rounded dark:bg-gray-900" />
+              <input type="date" value={editFromDate} onChange={e => setEditFromDate(e.target.value)} className="w-full border p-2 rounded dark:bg-slate-900" />
             </div>
             <div className="mb-2">
               <label className="block font-semibold mb-1">To Date</label>
-              <input type="date" value={editToDate} onChange={e => setEditToDate(e.target.value)} className="w-full border p-2 rounded dark:bg-gray-900" />
+              <input type="date" value={editToDate} onChange={e => setEditToDate(e.target.value)} className="w-full border p-2 rounded dark:bg-slate-900" />
             </div>
             <div className="mb-2">
               <label className="block font-semibold mb-1">Address</label>
-              <input type="text" value={editAddress} onChange={e => setEditAddress(e.target.value)} className="w-full border p-2 rounded dark:bg-gray-900" />
+              <input type="text" value={editAddress} onChange={e => setEditAddress(e.target.value)} className="w-full border p-2 rounded dark:bg-slate-900" />
             </div>
             <div className="mb-2 flex items-center gap-2">
               <input type="checkbox" checked={editWFH} onChange={e => setEditWFH(e.target.checked)} />
               <label className="font-semibold">Work From Home</label>
             </div>
             <div className="flex justify-end gap-2 mt-4">
-              <button onClick={() => setEditEmployee(null)} className="px-4 py-2 rounded bg-gray-400 text-white">Cancel</button>
-              <button onClick={handleEditSave} className="px-4 py-2 rounded bg-blue-600 text-white" disabled={editSaving}>{editSaving ? "Saving..." : "Save"}</button>
+              <button onClick={() => setEditEmployee(null)} className="px-4 py-2 rounded bg-slate-400 text-white">Cancel</button>
+              <button onClick={handleEditSave} className="px-4 py-2 rounded bg-brand-600 text-white" disabled={editSaving}>{editSaving ? "Saving..." : "Save"}</button>
             </div>
           </div>
         </div>

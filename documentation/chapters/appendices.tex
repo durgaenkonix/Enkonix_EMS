@@ -1,0 +1,55 @@
+\chapter{Project Directory Structure}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+ENKONIX_EMS/
+|-- backend/
+|   |-- agent/
+|   |   |-- hrAgent.mjs       # LangChain + Groq agent & local fallback
+|   |   `-- tools.mjs         # 5 read-only permission-checked Firestore tools
+|   |-- firebaseAdmin.mjs     # Firebase Admin SDK & verifyCallerToken()
+|   `-- server.mjs            # Express 5 API (/api/health, /api/ai/*)
+|-- src/
+|   |-- components/
+|   |   |-- ai/               # AIDashboard, AdvancedAIAnalyzers, 9 AI tools
+|   |   |-- ui/               # EnterpriseUI.tsx, EmployeeSearch.tsx
+|   |   |-- HRDashboardVisuals.tsx
+|   |   |-- Layout.tsx        # Sidebar, topbar, notifications, theme
+|   |   `-- TeamsCalendar.tsx
+|   |-- lib/                  # firebase.ts, rbac.ts, aiClient.ts, aiUtils.ts
+|   |-- pages/                # 35 route page components
+|   |-- store/                # authStore.ts, themeStore.ts
+|   `-- utils/                # adminSetup.ts, attendanceMath.ts, attendanceUtils.ts
+|-- tests/
+|   |-- e2e/                  # e2e.spec.ts, rbac.e2e.spec.ts
+|   |-- security/             # firestore-rules.test.mjs
+|   `-- unit/                 # ai-agent.test.mjs, p0_p1.unit.test.ts, rbac.unit.test.ts
+|-- firestore.rules           # 472-line least-privilege Firestore security rules
+|-- firebase.json             # Emulator ports (4000, 8082, 9099)
+|-- vite.config.ts            # Dev server & /api proxy to :8787
+`-- package.json
+\end{lstlisting}
+
+\chapter{Glossary}
+\begin{description}[leftmargin=!,labelwidth=3.2cm]
+  \item[RBAC] Role-Based Access Control (\code{admin} and \code{employee} canonical roles).
+  \item[LOP] Loss of Pay; unpaid leave days deducted from monthly salary.
+  \item[LPA] Lakhs Per Annum; annual compensation unit used in \code{SalaryForm.tsx}.
+  \item[LMS] Learning Management System (\code{Training.tsx} and \code{MyTraining.tsx}).
+  \item[ATS] Applicant Tracking System (\code{Recruitment.tsx}).
+  \item[WFH] Work From Home; remote work location status in \code{WorkLocationAssignment.tsx}.
+\end{description}
+
+\chapter{Additional Live Screenshots}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+  \includegraphics[width=\textwidth]{voting.png}
+  \caption{Voting \& Polls (\code{/voting})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+  \includegraphics[width=\textwidth]{complaints.png}
+  \caption{Complaint Management (\code{/complaint-management})}
+\end{subfigure}
+\caption{Additional Live Application Modules: Voting and Complaint Management}
+\label{fig:additional_screens}
+\end{figure}

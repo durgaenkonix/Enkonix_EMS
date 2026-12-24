@@ -133,34 +133,34 @@ export default function ComplaintManagement() {
   const getStatusBadgeClass = (status: string) => {
     switch (status) {
       case "pending":
-        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300";
+        return "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-300";
       case "resolved":
         return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300";
       case "rejected":
         return "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300";
       default:
-        return "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300";
+        return "bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300";
     }
   };
 
   return (
     <div className="p-4 sm:p-6 max-w-6xl mx-auto transition-all duration-300">
-      <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 text-blue-800 dark:text-blue-300">
-        🔍 Issue Management
+      <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 text-brand-800 dark:text-brand-300">
+        Issue Management
       </h2>
       
       {/* Tab Navigation */}
       <div className="flex justify-center mb-6">
-        <div className="flex border dark:border-gray-700 rounded-lg overflow-hidden">
+        <div className="flex border dark:border-slate-700 rounded-lg overflow-hidden">
           <button
             onClick={() => setActiveTab("complaints")}
-            className={`px-4 py-2 ${activeTab === "complaints" ? "bg-blue-600 text-white" : "bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200"}`}
+            className={`px-4 py-2 ${activeTab === "complaints" ? "bg-brand-600 text-white" : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"}`}
           >
             Complaints
           </button>
           <button
             onClick={() => setActiveTab("bugs")}
-            className={`px-4 py-2 ${activeTab === "bugs" ? "bg-blue-600 text-white" : "bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200"}`}
+            className={`px-4 py-2 ${activeTab === "bugs" ? "bg-brand-600 text-white" : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"}`}
           >
             Bug Reports
           </button>
@@ -168,55 +168,55 @@ export default function ComplaintManagement() {
       </div>
 
       <div className="mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <div className="text-sm text-gray-600 dark:text-gray-400">
+        <div className="text-sm text-slate-600 dark:text-slate-400">
           Total: {activeTab === "complaints" ? complaints.length : bugReports.length} {activeTab === "complaints" ? "complaints" : "bug reports"}
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setFilter("all")}
-            className={`px-3 py-1 rounded-full text-sm ${filter === "all" ? "bg-blue-600 text-white" : "bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"}`}
+            className={`px-3 py-1 rounded-full text-sm ${filter === "all" ? "bg-brand-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200"}`}
           >
             All
           </button>
           <button
             onClick={() => setFilter("pending")}
-            className={`px-3 py-1 rounded-full text-sm ${filter === "pending" ? "bg-yellow-600 text-white" : "bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"}`}
+            className={`px-3 py-1 rounded-full text-sm ${filter === "pending" ? "bg-amber-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200"}`}
           >
             Pending
           </button>
           <button
             onClick={() => setFilter("resolved")}
-            className={`px-3 py-1 rounded-full text-sm ${filter === "resolved" ? "bg-green-600 text-white" : "bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"}`}
+            className={`px-3 py-1 rounded-full text-sm ${filter === "resolved" ? "bg-green-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200"}`}
           >
             Resolved
           </button>
           <button
             onClick={() => setFilter("rejected")}
-            className={`px-3 py-1 rounded-full text-sm ${filter === "rejected" ? "bg-red-600 text-white" : "bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"}`}
+            className={`px-3 py-1 rounded-full text-sm ${filter === "rejected" ? "bg-red-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200"}`}
           >
             Rejected
           </button>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 border dark:border-gray-700 shadow rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-slate-800 border dark:border-slate-700 shadow rounded-lg overflow-hidden">
         {loading ? (
           <div className="p-8 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-2 text-gray-600 dark:text-gray-400">Loading {activeTab === "complaints" ? "complaints" : "bug reports"}...</p>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600 mx-auto"></div>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">Loading {activeTab === "complaints" ? "complaints" : "bug reports"}...</p>
           </div>
         ) : activeTab === "complaints" && filteredComplaints.length === 0 ? (
-          <div className="p-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="p-8 text-center text-slate-600 dark:text-slate-400">
             No complaints found
           </div>
         ) : activeTab === "bugs" && filteredBugReports.length === 0 ? (
-          <div className="p-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="p-8 text-center text-slate-600 dark:text-slate-400">
             No bug reports found
           </div>
         ) : activeTab === "complaints" ? (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200">
+              <thead className="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
                 <tr>
                   <th className="px-4 py-3 text-left">Date</th>
                   <th className="px-4 py-3 text-left">User</th>
@@ -226,11 +226,11 @@ export default function ComplaintManagement() {
                   <th className="px-4 py-3 text-left">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
                 {filteredComplaints.map((complaint) => (
                   <tr
                     key={complaint.id}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors"
+                    className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors"
                   >
                     <td className="px-4 py-3">{complaint.date}</td>
                     <td className="px-4 py-3">{complaint.userEmail}</td>
@@ -276,7 +276,7 @@ export default function ComplaintManagement() {
                             onClick={() =>
                               updateComplaintStatus(complaint.id, "pending")
                             }
-                            className="px-2 py-1 bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300 rounded text-xs hover:bg-yellow-200 dark:hover:bg-yellow-800 transition-colors"
+                            className="px-2 py-1 bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-300 rounded text-xs hover:bg-amber-200 dark:hover:bg-amber-800 transition-colors"
                           >
                             Reopen
                           </button>
@@ -291,7 +291,7 @@ export default function ComplaintManagement() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200">
+              <thead className="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
                 <tr>
                   <th className="px-4 py-3 text-left">Date</th>
                   <th className="px-4 py-3 text-left">User</th>
@@ -301,11 +301,11 @@ export default function ComplaintManagement() {
                   <th className="px-4 py-3 text-left">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
                 {filteredBugReports.map((bug) => (
                   <tr
                     key={bug.id}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors"
+                    className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors"
                   >
                     <td className="px-4 py-3">{bug.date}</td>
                     <td className="px-4 py-3">{bug.userEmail}</td>
@@ -351,7 +351,7 @@ export default function ComplaintManagement() {
                             onClick={() =>
                               updateBugReportStatus(bug.id, "pending")
                             }
-                            className="px-2 py-1 bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300 rounded text-xs hover:bg-yellow-200 dark:hover:bg-yellow-800 transition-colors"
+                            className="px-2 py-1 bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-300 rounded text-xs hover:bg-amber-200 dark:hover:bg-amber-800 transition-colors"
                           >
                             Reopen
                           </button>

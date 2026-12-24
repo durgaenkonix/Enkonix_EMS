@@ -29,6 +29,8 @@ export const generateMonthlySummary = async (
     halfDays = 0,
     absentDays = 0,
     totalSeconds = 0;
+  const dailyHours: Record<string, string> = {};
+  const countedDates: string[] = [];
 
   for (let d = 1; d <= daysInMonth; d++) {
     const date = `${yearMonth}-${String(d).padStart(2, "0")}`;
@@ -38,6 +40,7 @@ export const generateMonthlySummary = async (
     if (!snap.exists()) {
       if (date <= todayStr && isWorkingDay(date)) {
         absentDays++;
+        countedDates.push(date);
       }
       continue;
     }
@@ -47,6 +50,8 @@ export const generateMonthlySummary = async (
 
     const daySeconds = calculateTotalSeconds(sessions, date === todayStr);
     const status = getDayStatus(daySeconds);
+    dailyHours[date] = formatTime(daySeconds);
+    countedDates.push(date);
 
     if (status === "Present") presentDays++;
     else if (status === "Half Day") halfDays++;
@@ -73,6 +78,9 @@ export const generateMonthlySummary = async (
     carryForwardLeaves,
     totalWorkingDays,
     totalHours,
+    totalmonthHours: totalHours,
+    dailyHours,
+    countedDates,
   };
 
   await setDoc(doc(db, "attendanceSummary", `${userId}_${yearMonth}`), summary);

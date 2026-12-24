@@ -58,7 +58,7 @@ const WorkloadBalancer: React.FC = () => {
 
   const getWorkloadColor = (workload: number) => {
     if (workload >= 80) return 'text-green-600';
-    if (workload >= 60) return 'text-yellow-600';
+    if (workload >= 60) return 'text-amber-600';
     return 'text-red-600';
   };
 
@@ -69,17 +69,17 @@ const WorkloadBalancer: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-gradient-to-br from-teal-50 to-cyan-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 mb-6">
+    <div className="max-w-6xl mx-auto p-6 bg-slate-50 dark:bg-slate-900/50 dark:from-slate-900 dark:to-slate-800 min-h-screen">
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xs p-6 mb-6">
         <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 bg-gradient-to-r from-teal-500 to-cyan-600 rounded-lg">
+          <div className="p-3 bg-white dark:bg-dark-surface rounded-lg">
             <Users className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
+            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
               AI Workload Balancer
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Analyze and optimize workload distribution across teams
             </p>
           </div>
@@ -87,13 +87,13 @@ const WorkloadBalancer: React.FC = () => {
 
         {/* Department Selection */}
         <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Select Department
           </label>
           <select
             value={selectedDepartment}
             onChange={(e) => setSelectedDepartment(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-slate-700 dark:text-white"
           >
             <option value="all">All Departments</option>
             {departments.map((dept) => (
@@ -108,8 +108,8 @@ const WorkloadBalancer: React.FC = () => {
           disabled={isAnalyzing}
           className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
             isAnalyzing
-              ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
-              : 'bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105'
+              ? 'bg-slate-400 text-slate-600 cursor-not-allowed'
+              : 'bg-brand-600 dark:bg-brand-700 hover:bg-brand-700 dark:hover:bg-brand-600 text-white shadow-sm hover:shadow-xs transform '
           }`}
         >
           {isAnalyzing ? (
@@ -128,59 +128,65 @@ const WorkloadBalancer: React.FC = () => {
 
       {/* Analysis Results */}
       {analysis && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xs p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Target className="w-6 h-6 text-teal-600" />
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+            <Target className="w-6 h-6 text-brand-600" />
+            <h2 className="text-xl font-bold text-slate-800 dark:text-white">
               Workload Analysis: {analysis.department}
             </h2>
           </div>
 
+          {analysis.totalEmployees === 0 && (
+            <div className="mb-6 p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-dark-canvas text-sm text-slate-600 dark:text-slate-300">
+              There are no employees in this selection yet. Add employees in Manage Employees to analyze workload balance.
+            </div>
+          )}
+
           {/* Key Metrics Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+            <div className="bg-slate-50 dark:bg-dark-canvas border border-slate-200 dark:border-slate-800 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Users className="w-5 h-5 text-blue-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Employees</span>
+                <Users className="w-4 h-4 text-brand-600 dark:text-brand-300" />
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Total Employees</span>
               </div>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
+              <p className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                 {analysis.totalEmployees}
               </p>
             </div>
 
-            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
+            <div className="bg-slate-50 dark:bg-dark-canvas border border-slate-200 dark:border-slate-800 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <BarChart3 className="w-5 h-5 text-green-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Average Workload</span>
+                <BarChart3 className="w-4 h-4 text-brand-600 dark:text-brand-300" />
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Average Workload</span>
               </div>
-              <p className={`text-2xl font-bold ${getWorkloadColor(analysis.averageWorkload)}`}>
-                {analysis.averageWorkload}%
+              <p className={`text-2xl font-semibold tabular-nums ${getWorkloadColor(analysis.averageWorkload)}`}>
+                {Number.isFinite(analysis.averageWorkload) ? Math.round(analysis.averageWorkload) : 0}%
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {getWorkloadLabel(analysis.averageWorkload)}
               </p>
             </div>
 
-            <div className="bg-red-50 dark:bg-red-900/20 rounded-lg p-4">
+            <div className="bg-slate-50 dark:bg-dark-canvas border border-slate-200 dark:border-slate-800 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <AlertTriangle className="w-5 h-5 text-red-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Overloaded</span>
+                <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" />
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Overloaded</span>
               </div>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
+              <p className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                 {analysis.overloadedEmployees.length}
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">employees</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">employees</p>
             </div>
 
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-4">
+            <div className="bg-slate-50 dark:bg-dark-canvas border border-slate-200 dark:border-slate-800 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <TrendingDown className="w-5 h-5 text-yellow-600" />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Underutilized</span>
+                <TrendingDown className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Underutilized</span>
               </div>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
+              <p className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                 {analysis.underutilizedEmployees.length}
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">employees</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">employees</p>
             </div>
           </div>
 
@@ -195,8 +201,8 @@ const WorkloadBalancer: React.FC = () => {
               {analysis.overloadedEmployees.length > 0 ? (
                 <div className="space-y-2">
                   {analysis.overloadedEmployees.map((employee, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-white dark:bg-gray-700 rounded-lg">
-                      <span className="text-gray-700 dark:text-gray-300">{employee}</span>
+                    <div key={index} className="flex items-center justify-between p-3 bg-white dark:bg-slate-700 rounded-lg">
+                      <span className="text-slate-700 dark:text-slate-300">{employee}</span>
                       <span className="text-red-600 dark:text-red-400 text-sm font-medium">High Load</span>
                     </div>
                   ))}
@@ -207,17 +213,17 @@ const WorkloadBalancer: React.FC = () => {
             </div>
 
             {/* Underutilized Employees */}
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-yellow-800 dark:text-yellow-200 mb-4 flex items-center gap-2">
+            <div className="bg-amber-50 dark:bg-amber-900/20 rounded-lg p-6">
+              <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200 mb-4 flex items-center gap-2">
                 <TrendingDown className="w-5 h-5" />
                 Underutilized Employees
               </h3>
               {analysis.underutilizedEmployees.length > 0 ? (
                 <div className="space-y-2">
                   {analysis.underutilizedEmployees.map((employee, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-white dark:bg-gray-700 rounded-lg">
-                      <span className="text-gray-700 dark:text-gray-300">{employee}</span>
-                      <span className="text-yellow-600 dark:text-yellow-400 text-sm font-medium">Low Load</span>
+                    <div key={index} className="flex items-center justify-between p-3 bg-white dark:bg-slate-700 rounded-lg">
+                      <span className="text-slate-700 dark:text-slate-300">{employee}</span>
+                      <span className="text-amber-600 dark:text-amber-400 text-sm font-medium">Low Load</span>
                     </div>
                   ))}
                 </div>
@@ -228,20 +234,20 @@ const WorkloadBalancer: React.FC = () => {
           </div>
 
           {/* Optimal Distribution */}
-          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-6 mb-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
-              <Target className="w-5 h-5 text-blue-600" />
+          <div className="bg-white dark:bg-dark-surface rounded-lg p-6 mb-6">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+              <Target className="w-5 h-5 text-brand-600" />
               Optimal Workload Distribution
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {Object.entries(analysis.optimalDistribution).map(([employee, adjustment]) => (
-                <div key={employee} className="bg-white dark:bg-gray-700 rounded-lg p-4 shadow-sm">
-                  <p className="font-medium text-gray-700 dark:text-gray-300 mb-2">{employee}</p>
+                <div key={employee} className="bg-white dark:bg-slate-700 rounded-lg p-4 shadow-sm">
+                  <p className="font-medium text-slate-700 dark:text-slate-300 mb-2">{employee}</p>
                   <div className="flex items-center gap-2">
-                    <span className={`text-sm font-semibold ${adjustment > 0 ? 'text-green-600' : adjustment < 0 ? 'text-red-600' : 'text-gray-600'}`}>
+                    <span className={`text-sm font-semibold ${adjustment > 0 ? 'text-green-600' : adjustment < 0 ? 'text-red-600' : 'text-slate-600'}`}>
                       {adjustment > 0 ? '+' : ''}{adjustment}%
                     </span>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
                       {adjustment > 0 ? 'Increase needed' : adjustment < 0 ? 'Decrease needed' : 'Optimal'}
                     </span>
                   </div>
@@ -251,57 +257,63 @@ const WorkloadBalancer: React.FC = () => {
           </div>
 
           {/* AI Recommendations */}
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-6 mb-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+          <div className="bg-white dark:bg-dark-surface rounded-lg p-6 mb-6">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
               <Brain className="w-5 h-5 text-green-600" />
               AI Recommendations
             </h3>
             <div className="space-y-3">
               {analysis.recommendations.map((recommendation, index) => (
-                <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-gray-700 rounded-lg shadow-sm">
+                <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm">
                   <CheckCircle className="w-5 h-5 text-green-500 mt-0.5" />
-                  <p className="text-gray-700 dark:text-gray-300">{recommendation}</p>
+                  <p className="text-slate-700 dark:text-slate-300">{recommendation}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Workload Balance Score */}
-          <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 mb-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+          <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-6 mb-6">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4">
               Workload Balance Score
             </h3>
             <div className="flex items-center gap-4">
               <div className="flex-1">
-                <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+                <div className="flex justify-between text-sm text-slate-600 dark:text-slate-400 mb-2">
                   <span>Balance Score</span>
-                  <span>{Math.round(100 - (analysis.overloadedEmployees.length + analysis.underutilizedEmployees.length) / analysis.totalEmployees * 100)}%</span>
+                  <span className="tabular-nums">
+                    {analysis.totalEmployees > 0
+                      ? Math.round(100 - ((analysis.overloadedEmployees.length + analysis.underutilizedEmployees.length) / analysis.totalEmployees) * 100)
+                      : 0}%
+                  </span>
                 </div>
-                <div className="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-3">
+                <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-3">
                   <div 
-                    className="bg-gradient-to-r from-green-500 to-blue-500 h-3 rounded-full transition-all duration-500"
+                    className="bg-brand-600 dark:bg-brand-300 h-3 rounded-full transition-all duration-300"
                     style={{ 
-                      width: `${Math.max(0, Math.min(100, 100 - (analysis.overloadedEmployees.length + analysis.underutilizedEmployees.length) / analysis.totalEmployees * 100))}%` 
+                      width: `${analysis.totalEmployees > 0 ? Math.max(0, Math.min(100, 100 - ((analysis.overloadedEmployees.length + analysis.underutilizedEmployees.length) / analysis.totalEmployees) * 100)) : 0}%` 
                     }}
                   ></div>
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                  {Math.round(100 - (analysis.overloadedEmployees.length + analysis.underutilizedEmployees.length) / analysis.totalEmployees * 100)}%
+                <p className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                  {analysis.totalEmployees > 0
+                    ? Math.round(100 - ((analysis.overloadedEmployees.length + analysis.underutilizedEmployees.length) / analysis.totalEmployees) * 100)
+                    : 0}%
                 </p>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Balanced</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Balanced</p>
               </div>
             </div>
           </div>
 
           {/* Action Buttons */}
           <div className="flex gap-4">
-            <button className="flex-1 bg-teal-600 hover:bg-teal-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
               <Target className="w-5 h-5" />
               Optimize Workload
             </button>
-            <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
               <BarChart3 className="w-5 h-5" />
               Generate Report
             </button>

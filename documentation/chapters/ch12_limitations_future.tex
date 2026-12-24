@@ -1,0 +1,18 @@
+\chapter{Known Limitations and Future Enhancements}
+
+\section{Existing Limitations and Partially Implemented Features}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{AI Tool Action Buttons}: The bottom 3 action buttons (e.g., ``Apply Recommendation'', ``Generate Report'', ``Schedule Review'') across the 9 dedicated AI tool views are UI-only and lack \code{onClick} handlers.
+  \item \textbf{Department Persistence (\code{Settings.tsx})}: Adding a department updates local React state only and is lost on page reload; the ``Manage Members'' modal has no UI trigger.
+  \item \textbf{Attendance Summary Schema Mismatch}: \code{attendanceUtils.ts} writes \code{totalHours}, whereas \code{Dashboard.tsx} and \code{Attendance.tsx} read \code{dailyHours}/\code{totalmonthHours} and \code{countedDates}.
+  \item \textbf{Email Notifications}: Leave decision emails via EmailJS are disabled unless \code{VITE\_EMAILJS\_*} keys are configured, and \code{LeaveApprovalPage.tsx} has EmailJS integration commented out.
+  \item \textbf{Holiday Calendar}: \code{Dashboard.tsx} uses a hardcoded 2025 India holiday table (\code{commonHolidays}).
+\end{itemize}
+
+\section{Recommended Enhancements (Aligned with AI Progress Report \cite{enkonix_ai_report_2026})}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Fix Critical Runtime Bugs}: Define \code{handleDelete} and fix comment timestamps in \code{Tasks.tsx}; fix state-clearing order in \code{WorkLocationAssignment.tsx} and \code{ShiftAssign.tsx}; fix the \code{lpa * 100000} multiplier in \code{GeneratePayslip.tsx}; fix \code{text-white} on \code{bg-white} contrast defects.
+  \item \textbf{Markdown Rendering in Chatbot}: Render agent Markdown responses safely using a sanitized Markdown renderer in \code{Chatbot.tsx}.
+  \item \textbf{AI Production Hardening}: Add persistent rate limiting, Groq API retries/logging dashboards, and user-facing AI data-disclosure notices before enabling individual retention/sentiment scoring in production.
+  \item \textbf{Firestore Rules Alignment}: Align \code{geoAssignments} and \code{shiftAssignments} subcollection rules/queries so Admin dashboard and assignment pages load without permission errors.
+\end{enumerate}

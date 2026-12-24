@@ -1,0 +1,37 @@
+\chapter{Database Documentation}
+
+ENKONIX EMS uses \textbf{Cloud Firestore} (NoSQL document database) with explicit least-privilege access rules defined in \code{firestore.rules}.
+
+\section{Core Collections and Relationships}
+\begin{longtable}{p{3.4cm} p{4.8cm} p{6.5cm}}
+\caption{Verified Firestore Collections, Document IDs, and Key Fields} \label{tab:firestore_schema} \\
+\toprule
+\textbf{Collection} & \textbf{Document ID Pattern} & \textbf{Key Fields \& Relationships} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Collection} & \textbf{Document ID Pattern} & \textbf{Key Fields \& Relationships} \\
+\midrule
+\endhead
+\code{users} & \code{\{uid\}} & \code{uid}, \code{email}, \code{role} (\code{admin | employee}), \code{fullName}, \code{department}, \code{status}. Authoritative RBAC source. \\
+\code{employees} & \code{\{uid\}} or auto-ID & \code{name}, \code{employeeId}, \code{email}, \code{phone}, \code{dob}, \code{joiningDate}, \code{title}, \code{department}, \code{manager}, \code{location}, \code{bankName}, \code{accountNumber}, \code{ifscCode}, \code{panNumber}. \\
+\code{salary} & \code{\{empId\}} / \code{\{empId\}\_\{YYYY-MM\}} & \code{lpa}, \code{basicSalary}, allowances, deductions, \code{netPay}. \\
+\code{salaryDetails} & \code{\{empId\}\_\{YYYY-MM\}} & Generated payslip snapshots (\code{employeeId}, \code{payslipHTML}, net pay). \\
+\code{attendance} & \code{\{uid\}\_\{YYYY-MM-DD\}} & \code{userId}, \code{date}, \code{checkedInAt}, \code{checkedOutAt}, \code{sessions[]}, \code{totalSeconds}, \code{status}. \\
+\code{attendanceSummary} & \code{\{uid\}\_\{YYYY-MM\}} & \code{userId}, \code{month}, \code{presentDays}, \code{halfDays}, \code{absentDays}, \code{leavesTaken}, \code{lopDays}, \code{totalHours}. \\
+\code{leaveManage} & \code{\{uid\}\_\{YYYY-MM-DD\}} & \code{userId}, \code{date}, \code{leaveType}, \code{reason}, \code{status}, \code{hrComment}, \code{viewed}. \\
+\code{leaveHistory} & \code{\{uid\}\_\{YYYY-MM-DD\}} & Archival decision records written on approval/rejection. \\
+\code{projects}, \code{tasks} & Auto-ID & Projects (\code{created\_by}, \code{team[]}, \code{deadline}); Tasks (\code{project\_id}, \code{assigned\_to}, \code{status}, \code{due\_date}). \\
+\code{orgChart} & Auto-ID & \code{name}, \code{position}, \code{parentId}, \code{prevId}, \code{nextId}. \\
+\code{geoAssignments} & \code{\{empId\}/dates/\{YYYY-MM-DD\}} & Subcollection for daily WFH/office coordinates \& radius. \\
+\code{shiftAssignments} & \code{\{empId\}/dates/\{YYYY-MM-DD\}} & Subcollection for daily \code{startTime}, \code{endTime}, \code{extraHours}. \\
+\code{onboarding}, \code{offboarding} & \code{\{empId\}} & \code{employeeId}, \code{checklist[]}/\code{exitTasks[]}, \code{status}. \\
+\code{performance} & Auto-ID & \code{employeeId}, \code{cycle}, \code{goals}, \code{selfAssessment}, \code{adminFeedback}, \code{rating}. \\
+\code{courses}, \code{enrollments} & Auto-ID & LMS course catalog and user progress (\code{employeeId}, \code{courseId}, \code{progress}, \code{completed}). \\
+\code{jobOpenings}, \code{applicants} & Auto-ID & Recruitment openings and candidate stage tracking. \\
+\code{polls}, \code{votes} & \code{polls/\{pollId\}/votes/\{uid\}} & Poll options, \code{optionCounts}, \code{totalVotes}; single vote doc per UID. \\
+\code{faq}, \code{complaints}, \code{bugReports} & Auto-ID / \code{\{uid\}\_\{ts\}} & HR FAQs, complaints, and bug reports. \\
+\code{globalChats}, \code{privateChats}, \code{groupChats} & Subcollection \code{messages/\{msgId\}} & Real-time messaging rooms plus \code{chatDirectory/\{uid\}} and \code{groupChatsMeta}. \\
+\code{officeNetwork}, \code{loginLogs}, \code{auditLogs} & \code{allowedIPs} / \code{\{uid\}\_\{ts\}} & IP allowlist, device login telemetry, and immutable admin audit trail. \\
+\bottomrule
+\end{longtable}

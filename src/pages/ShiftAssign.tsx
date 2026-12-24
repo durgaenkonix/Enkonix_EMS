@@ -186,7 +186,7 @@ export default function ShiftAssignmentPage() {
 
       window.dispatchEvent(new Event('shiftOrWorkLocationChanged'));
       alert(
-        `✅ Shift assigned to ${allDates.length} day(s) for ${selectedIds.length} employee(s)`
+        `Shift assigned to ${allDates.length} day(s) for ${selectedIds.length} employee(s)`
       );
     } catch (err) {
       console.error("Failed to assign shift:", err);
@@ -237,49 +237,43 @@ export default function ShiftAssignmentPage() {
 
   const handleEditSave = async () => {
     if (!editEmployee || !editStartDate || !editEndDate) return;
-    setEditSaving(true);
     const start = new Date(editStartDate);
     const end = new Date(editEndDate);
-    const allDates: string[] = [];
-    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-      allDates.push(d.toISOString().slice(0, 10));
+    if (start > end) {
+      alert("Start Date must be on or before End Date.");
+      return;
     }
-    for (const date of allDates) {
-      const ref = doc(db, "shiftAssignments", editEmployee.id, "dates", date);
-      await setDoc(ref, {
-        startTime: `${editStartTime}:00`,
-        endTime: `${editEndTime}:00`,
-        assignedBy: "admin",
-        createdAt: new Date().toISOString(),
-      });
+    setEditSaving(true);
+    try {
+      const allDates: string[] = [];
+      for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        allDates.push(d.toISOString().slice(0, 10));
+      }
+      const isNextDay = editEndTime < editStartTime;
+      for (const date of allDates) {
+        const ref = doc(db, "shiftAssignments", editEmployee.id, "dates", date);
+        await setDoc(ref, {
+          startTime: `${editStartTime}:00`,
+          endTime: `${editEndTime}:00`,
+          isNextDay,
+          assignedBy: user?.email || user?.uid || "admin",
+          createdAt: new Date().toISOString(),
+        });
+      }
+      setEditEmployee(null);
+      setEditStartDate("");
+      setEditEndDate("");
+      setEditStartTime("");
+      setEditEndTime("");
+      window.dispatchEvent(new Event('shiftOrWorkLocationChanged'));
+      window.location.reload();
+    } finally {
+      setEditSaving(false);
     }
-    setEditSaving(false);
-    setEditEmployee(null);
-    setEditStartDate("");
-    setEditEndDate("");
-    setEditStartTime("");
-    setEditEndTime("");
-    // Ensure today is updated if in range
-    const today = new Date().toISOString().slice(0, 10);
-    const editDates: string[] = [];
-    for (let d = new Date(editStartDate); d <= new Date(editEndDate); d.setDate(d.getDate() + 1)) {
-      editDates.push(d.toISOString().slice(0, 10));
-    }
-    if (editEmployee && editDates.includes(today)) {
-      const ref = doc(db, "shiftAssignments", editEmployee.id, "dates", today);
-      await setDoc(ref, {
-        startTime: `${editStartTime}:00`,
-        endTime: `${editEndTime}:00`,
-        assignedBy: "admin",
-        createdAt: new Date().toISOString(),
-      });
-    }
-    window.dispatchEvent(new Event('shiftOrWorkLocationChanged'));
-    window.location.reload();
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-6 mt-10 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow rounded-lg">
+    <div className="max-w-5xl mx-auto p-6 mt-10 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow rounded-lg">
       <h2 className="text-2xl font-bold mb-6 text-center">
         Assign Shift to Employee
       </h2>
@@ -287,19 +281,19 @@ export default function ShiftAssignmentPage() {
       <input
         type="text"
         placeholder="Search by name or email"
-        className="mb-4 p-2 w-full border rounded dark:bg-gray-800"
+        className="mb-4 p-2 w-full border rounded dark:bg-slate-800"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
 
       {loading ? (
         <div className="text-center py-10">
-          <div className="animate-spin inline-block w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full" />
+          <div className="animate-spin inline-block w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full" />
           <p className="mt-2">Loading employees...</p>
         </div>
       ) : (
         <>
-          <div className="mb-4 max-h-60 overflow-y-auto border p-2 rounded dark:bg-gray-800">
+          <div className="mb-4 max-h-60 overflow-y-auto border p-2 rounded dark:bg-slate-800">
             <label className="flex items-center font-semibold mb-2">
               <input
                 type="checkbox"
@@ -315,7 +309,7 @@ export default function ShiftAssignmentPage() {
             
             {/* Info message about filtered employees */}
             {employees.length > 0 && filteredEmployees.length === 0 && (
-              <div className="mb-2 p-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-sm">
+              <div className="mb-2 p-2 bg-brand-100 dark:bg-brand-900 text-brand-800 dark:text-brand-200 rounded text-sm">
                 <p>No employees match the current filter.</p>
               </div>
             )}
@@ -333,7 +327,7 @@ export default function ShiftAssignmentPage() {
                 </label>
               ))
             ) : (
-              <p className="text-center py-4 text-gray-500 dark:text-gray-400">
+              <p className="text-center py-4 text-slate-500 dark:text-slate-400">
                 No available employees found. Employees with active shift assignments are hidden.
               </p>
             )}
@@ -346,7 +340,7 @@ export default function ShiftAssignmentPage() {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full border p-2 rounded dark:bg-gray-800"
+                className="w-full border p-2 rounded dark:bg-slate-800"
               />
             </label>
 
@@ -356,7 +350,7 @@ export default function ShiftAssignmentPage() {
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full border p-2 rounded dark:bg-gray-800"
+                className="w-full border p-2 rounded dark:bg-slate-800"
               />
             </label>
 
@@ -368,7 +362,7 @@ export default function ShiftAssignmentPage() {
                 max={12}
                 value={extraHours}
                 onChange={(e) => setExtraHours(Number(e.target.value))}
-                className="w-full border p-2 rounded dark:bg-gray-800"
+                className="w-full border p-2 rounded dark:bg-slate-800"
               />
             </label>
           </div>
@@ -382,7 +376,7 @@ export default function ShiftAssignmentPage() {
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full border p-2 rounded dark:bg-gray-800"
+                className="w-full border p-2 rounded dark:bg-slate-800"
               />
             </label>
 
@@ -394,7 +388,7 @@ export default function ShiftAssignmentPage() {
                 type="time"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="w-full border p-2 rounded dark:bg-gray-800"
+                className="w-full border p-2 rounded dark:bg-slate-800"
               />
             </label>
           </div>
@@ -402,7 +396,7 @@ export default function ShiftAssignmentPage() {
           <button
             onClick={assignShift}
             disabled={saving}
-            className={`w-full mt-4 bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 transition ${
+            className={`w-full mt-4 bg-brand-600 text-white font-semibold px-4 py-2 rounded hover:bg-brand-700 transition ${
               saving && "opacity-50 cursor-not-allowed"
             }`}
           >
@@ -419,13 +413,13 @@ export default function ShiftAssignmentPage() {
           {/* Currently Allocated Employees */}
           <div className="mt-10">
             <h3 className="text-xl font-bold mb-2">
-              👥 Currently Allocated Employees
+              Currently Allocated Employees
             </h3>
             {allocatedEmployees.length > 0 ? (
               <div className="overflow-x-auto">
-                <table className="w-full table-auto border border-gray-300 dark:border-gray-700 text-sm">
+                <table className="w-full table-auto border border-slate-300 dark:border-slate-700 text-sm">
                   <thead>
-                    <tr className="bg-gray-100 dark:bg-gray-800">
+                    <tr className="bg-slate-100 dark:bg-slate-800">
                       <th className="p-2 border">Employee</th>
                       <th className="p-2 border">Email</th>
                       <th className="p-2 border">Allocated Until</th>
@@ -449,7 +443,7 @@ export default function ShiftAssignmentPage() {
                         </td>
                         <td className="p-2 border">
                           <button
-                            className="px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600"
+                            className="px-2 py-1 bg-amber-500 text-white rounded hover:bg-amber-600"
                             onClick={() => openEditModal(emp)}
                           >
                             Edit
@@ -461,7 +455,7 @@ export default function ShiftAssignmentPage() {
                 </table>
               </div>
             ) : (
-              <p className="text-center py-4 text-gray-500 dark:text-gray-400 border rounded p-4">
+              <p className="text-center py-4 text-slate-500 dark:text-slate-400 border rounded p-4">
                 No employees are currently allocated to any shifts.
               </p>
             )}
@@ -471,12 +465,12 @@ export default function ShiftAssignmentPage() {
           {shiftHistory.length > 0 && selectedIds.length === 1 && (
             <div className="mt-10">
               <h3 className="text-xl font-bold mb-2">
-                📅 Shift History ({shiftHistory.length})
+                Shift History ({shiftHistory.length})
               </h3>
               <div className="overflow-x-auto">
-                <table className="w-full table-auto border border-gray-300 dark:border-gray-700 text-sm">
+                <table className="w-full table-auto border border-slate-300 dark:border-slate-700 text-sm">
                   <thead>
-                    <tr className="bg-gray-100 dark:bg-gray-800">
+                    <tr className="bg-slate-100 dark:bg-slate-800">
                       <th className="p-2 border">Date</th>
                       <th className="p-2 border">Start Time</th>
                       <th className="p-2 border">End Time</th>
@@ -503,27 +497,27 @@ export default function ShiftAssignmentPage() {
       {/* Edit modal */}
       {editEmployee && (
         <div className="fixed inset-0 bg-black bg-opacity-40 z-50 flex items-center justify-center">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xs w-full max-w-md">
             <h2 className="text-xl font-bold mb-4">Edit Shift for {editEmployee.name}</h2>
             <div className="mb-2">
               <label className="block font-semibold mb-1">Start Date</label>
-              <input type="date" value={editStartDate} onChange={e => setEditStartDate(e.target.value)} className="w-full border p-2 rounded dark:bg-gray-900" />
+              <input type="date" value={editStartDate} onChange={e => setEditStartDate(e.target.value)} className="w-full border p-2 rounded dark:bg-slate-900" />
             </div>
             <div className="mb-2">
               <label className="block font-semibold mb-1">End Date</label>
-              <input type="date" value={editEndDate} onChange={e => setEditEndDate(e.target.value)} className="w-full border p-2 rounded dark:bg-gray-900" />
+              <input type="date" value={editEndDate} onChange={e => setEditEndDate(e.target.value)} className="w-full border p-2 rounded dark:bg-slate-900" />
             </div>
             <div className="mb-2">
               <label className="block font-semibold mb-1">Start Time</label>
-              <input type="time" value={editStartTime} onChange={e => setEditStartTime(e.target.value)} className="w-full border p-2 rounded dark:bg-gray-900" />
+              <input type="time" value={editStartTime} onChange={e => setEditStartTime(e.target.value)} className="w-full border p-2 rounded dark:bg-slate-900" />
             </div>
             <div className="mb-2">
               <label className="block font-semibold mb-1">End Time</label>
-              <input type="time" value={editEndTime} onChange={e => setEditEndTime(e.target.value)} className="w-full border p-2 rounded dark:bg-gray-900" />
+              <input type="time" value={editEndTime} onChange={e => setEditEndTime(e.target.value)} className="w-full border p-2 rounded dark:bg-slate-900" />
             </div>
             <div className="flex justify-end gap-2 mt-4">
-              <button onClick={() => setEditEmployee(null)} className="px-4 py-2 rounded bg-gray-400 text-white">Cancel</button>
-              <button onClick={handleEditSave} className="px-4 py-2 rounded bg-blue-600 text-white" disabled={editSaving}>{editSaving ? "Saving..." : "Save"}</button>
+              <button onClick={() => setEditEmployee(null)} className="px-4 py-2 rounded bg-slate-400 text-white">Cancel</button>
+              <button onClick={handleEditSave} className="px-4 py-2 rounded bg-brand-600 text-white" disabled={editSaving}>{editSaving ? "Saving..." : "Save"}</button>
             </div>
           </div>
         </div>

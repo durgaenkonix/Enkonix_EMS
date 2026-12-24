@@ -2,13 +2,8 @@ import React, { useEffect, useState, useMemo } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { format } from "date-fns";
-import {
-  Calendar as CalendarIcon,
-  Clock,
-  Users,
-  List,
-  LayoutGrid,
-} from "lucide-react";
+import TeamsCalendar from "../components/TeamsCalendar";
+import { useCalendarInfo } from "../hooks/useCalendarInfo";
 
 interface AttendanceEvent {
   id: string;
@@ -60,28 +55,52 @@ function AICalendarPanel({ events }: { events: AttendanceEvent[] }) {
   const leaveSuggestion = suggestions.length > 0 ? suggestions[0] : null;
 
   return (
-    <div className="mb-6 bg-gradient-to-br from-blue-50 via-yellow-50 to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-4">
-      <h3 className="font-bold text-blue-700 dark:text-blue-300 mb-2 flex items-center gap-2"><span>🤖</span>AI Calendar Insights</h3>
+    <div className="mb-6 bg-white dark:bg-dark-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs p-5">
+      <h3 className="font-semibold text-sm text-slate-900 dark:text-white mb-3">
+        Calendar Insights
+      </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <h4 className="font-semibold text-green-700 dark:text-green-300 mb-1 text-xs flex items-center gap-1">✨ Smart Suggestions</h4>
-          {suggestions.length === 0 ? <div className="text-xs text-gray-400">No suggestions</div> : (
-            <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
-              {suggestions.slice(0, 3).map((d, i) => <li key={i}>Consider adding an event/holiday on {d}</li>)}
+          <h4 className="font-semibold text-slate-700 dark:text-slate-300 mb-1 text-xs">
+            Smart Suggestions
+          </h4>
+          {suggestions.length === 0 ? (
+            <div className="text-xs text-slate-400">No suggestions</div>
+          ) : (
+            <ul className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
+              {suggestions.slice(0, 3).map((d, i) => (
+                <li key={i}>Consider adding an event/holiday on {d}</li>
+              ))}
             </ul>
           )}
         </div>
         <div>
-          <h4 className="font-semibold text-red-700 dark:text-red-300 mb-1 text-xs flex items-center gap-1">⚠️ Conflicts</h4>
-          {conflicts.length === 0 ? <div className="text-xs text-gray-400">No conflicts</div> : (
-            <ul className="text-xs text-gray-700 dark:text-gray-200 space-y-1">
-              {conflicts.slice(0, 3).map(([key, arr], i) => <li key={i}>{arr[0].extendedProps.name} has {arr.length} events on {arr[0].start}</li>)}
+          <h4 className="font-semibold text-slate-700 dark:text-slate-300 mb-1 text-xs">
+            Conflicts
+          </h4>
+          {conflicts.length === 0 ? (
+            <div className="text-xs text-slate-400">No conflicts</div>
+          ) : (
+            <ul className="text-xs text-rose-600 dark:text-rose-400 space-y-1">
+              {conflicts.slice(0, 3).map(([, arr], i) => (
+                <li key={i}>
+                  {arr[0].extendedProps.name} has {arr.length} events on {arr[0].start}
+                </li>
+              ))}
             </ul>
           )}
         </div>
         <div>
-          <h4 className="font-semibold text-purple-700 dark:text-purple-300 mb-1 text-xs flex items-center gap-1">🗓️ Leave Optimization</h4>
-          {leaveSuggestion ? <div className="text-xs text-gray-700 dark:text-gray-200">Best day to take off: {leaveSuggestion}</div> : <div className="text-xs text-gray-400">No optimal leave day found</div>}
+          <h4 className="font-semibold text-slate-700 dark:text-slate-300 mb-1 text-xs">
+            Leave Optimization
+          </h4>
+          {leaveSuggestion ? (
+            <div className="text-xs text-slate-600 dark:text-slate-400">
+              Best day to take off: {leaveSuggestion}
+            </div>
+          ) : (
+            <div className="text-xs text-slate-400">No optimal leave day found</div>
+          )}
         </div>
       </div>
     </div>
@@ -124,13 +143,13 @@ function AttractiveCalendar({
     eventsByDate[ev.start].push(ev);
   });
   return (
-    <div className="bg-gradient-to-br from-blue-50 via-pink-50 to-yellow-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-xl shadow p-2 sm:p-4 w-full max-w-6xl mx-auto overflow-x-auto">
+    <div className="bg-white dark:bg-dark-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow p-2 sm:p-4 w-full max-w-6xl mx-auto overflow-x-auto">
       <div className="flex justify-between items-center mb-2">
-        <button onClick={onPrevMonth} className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600">Prev</button>
-        <h2 className="text-lg font-bold text-blue-700 dark:text-blue-300">
+        <button onClick={onPrevMonth} className="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-slate-600">Prev</button>
+        <h2 className="text-lg font-bold text-brand-700 dark:text-brand-300">
           {format(new Date(year, month, 1), 'MMMM yyyy')}
         </h2>
-        <button onClick={onNextMonth} className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600">Next</button>
+        <button onClick={onNextMonth} className="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-slate-600">Next</button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-xs font-semibold text-center mb-1">
         {"SMTWTFS".split("").map((d: string) => (
@@ -142,28 +161,28 @@ function AttractiveCalendar({
           {week.map((date: any, di: number) => {
             if (!date) return <div key={di} />;
             const isToday = date === today;
-            const bg = isToday ? "ring-2 ring-blue-500" : "bg-white dark:bg-gray-800";
+            const bg = isToday ? "ring-2 ring-brand-500" : "bg-white dark:bg-slate-800";
             return (
-              <div key={di} className={`relative group transition-all duration-200 rounded-lg shadow-sm p-1 h-20 sm:h-24 flex flex-col items-center justify-start ${bg} hover:scale-105`}>
+              <div key={di} className={`relative group transition-all duration-200 rounded-lg shadow-sm p-1 h-20 sm:h-24 flex flex-col items-center justify-start ${bg} `}>
                 <span className="font-bold text-base md:text-lg lg:text-xl mb-1">{Number(String(date).slice(-2))}</span>
                 {/* Active users avatars or count */}
                 {activeUsersByDate[date] && activeUsersByDate[date].length > 0 ? (
                   <div className="flex flex-wrap justify-center gap-1 mb-1">
                     {activeUsersByDate[date].slice(0, 3).map((user, idx) => (
-                      <span key={idx} className="w-6 h-6 rounded-full bg-blue-400 flex items-center justify-center text-white text-xs font-bold shadow" title={user.name}>{user.name ? user.name.charAt(0) : '?'}</span>
+                      <span key={idx} className="w-6 h-6 rounded-full bg-brand-400 flex items-center justify-center text-white text-xs font-bold shadow" title={user.name}>{user.name ? user.name.charAt(0) : '?'}</span>
                     ))}
                     {activeUsersByDate[date].length > 3 && (
                       <span className="w-6 h-6 rounded-full bg-green-500 text-white flex items-center justify-center text-xs font-bold shadow">+{activeUsersByDate[date].length - 3}</span>
                     )}
                   </div>
                 ) : (
-                  <span className="text-xs text-gray-400 mb-1">No active</span>
+                  <span className="text-xs text-slate-400 mb-1">No active</span>
                 )}
                 {/* Event icons */}
                 <div className="flex flex-wrap gap-1 justify-center">
                   {eventsByDate[date] && eventsByDate[date].map((ev, idx) => {
-                    let icon = '📌';
-                    if (ev.extendedProps?.status === 'Present') icon = '🤝';
+                    let icon = '';
+                    if (ev.extendedProps?.status === 'Present') icon = '';
                     if (ev.extendedProps?.status === 'Leave') icon = '⏳';
                     return <span key={idx} title={ev.title} className="text-lg">{icon}</span>;
                   })}
@@ -184,6 +203,7 @@ const AdminAttendanceCalendar = () => {
   const [search, setSearch] = useState("");
   const [calendarMonth, setCalendarMonth] = useState(new Date().getMonth());
   const [calendarYear, setCalendarYear] = useState(new Date().getFullYear());
+  const { calendarDays } = useCalendarInfo(calendarYear, calendarMonth);
 
   useEffect(() => {
     const fetchAllAttendanceSummaries = async () => {
@@ -254,10 +274,10 @@ const AdminAttendanceCalendar = () => {
     <div className="p-6">
       <div className="mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
             Admin Attendance Calendar
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             View and filter attendance records of all employees
           </p>
         </div>
@@ -267,7 +287,7 @@ const AdminAttendanceCalendar = () => {
             placeholder="Search employee..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="p-2 border rounded-md text-sm dark:bg-gray-900 dark:text-white"
+            className="p-2 border rounded-md text-sm dark:bg-slate-900 dark:text-white"
             aria-label="Search employee"
           />
         </div>
@@ -276,24 +296,30 @@ const AdminAttendanceCalendar = () => {
       <AICalendarPanel events={filteredEvents} />
       {loading ? (
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
         </div>
       ) : error ? (
         <div className="flex items-center justify-center h-64 text-red-600 font-semibold">
           {error}
         </div>
-      ) : filteredEvents.length === 0 ? (
-        <div className="flex items-center justify-center h-64 text-gray-500">
-          No attendance events found.
-        </div>
       ) : (
-        <AttractiveCalendar
+        <TeamsCalendar
           year={calendarYear}
           month={calendarMonth}
+          defaultView="workWeek"
           activeUsersByDate={activeUsersByDate}
-          events={filteredEvents}
-          onPrevMonth={() => setCalendarMonth(m => m === 0 ? 11 : m - 1)}
-          onNextMonth={() => setCalendarMonth(m => m === 11 ? 0 : m + 1)}
+          events={filteredEvents.map((ev) => ({
+            id: ev.id,
+            title: ev.title,
+            start: ev.start,
+            status: ev.extendedProps.status,
+            hours: ev.extendedProps.hours,
+            department: ev.extendedProps.department,
+            subtitle: ev.extendedProps.email,
+          }))}
+          onPrevMonth={() => setCalendarMonth((m) => (m === 0 ? 11 : m - 1))}
+          onNextMonth={() => setCalendarMonth((m) => (m === 11 ? 0 : m + 1))}
+          daySchedules={calendarDays}
         />
       )}
     </div>

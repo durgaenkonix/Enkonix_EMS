@@ -242,14 +242,14 @@ const OrgChart: React.FC = () => {
   // Helper: get color by level (light pastel colors)
   const getColorByLevel = (level: number) => {
     const colors = [
-      'bg-blue-100 text-blue-900 border-blue-200',    // CEO
-      'bg-pink-100 text-pink-900 border-pink-200',    // C-level
+      'bg-brand-100 text-brand-900 border-brand-200',    // CEO
+      'bg-brand-100 text-brand-900 border-brand-200',    // C-level
       'bg-green-100 text-green-900 border-green-200', // Managers
-      'bg-purple-100 text-purple-900 border-purple-200', // Leads
-      'bg-yellow-100 text-yellow-900 border-yellow-200', // Staff
-      'bg-sky-100 text-sky-900 border-sky-200',       // Others
+      'bg-brand-100 text-brand-900 border-brand-200', // Leads
+      'bg-amber-100 text-amber-900 border-amber-200', // Staff
+      'bg-brand-100 text-brand-900 border-brand-200',       // Others
     ];
-    return colors[level] || 'bg-gray-100 text-gray-900 border-gray-200';
+    return colors[level] || 'bg-slate-100 text-slate-900 border-slate-200';
   };
 
   // Helper: get initials for avatar
@@ -286,12 +286,12 @@ const OrgChart: React.FC = () => {
                 </button>
               )}
               <div className="flex flex-col items-center">
-                <span className="font-bold text-base mb-0.5 text-gray-800 dark:text-gray-100">{node.name}</span>
-                <span className="text-xs opacity-80 text-gray-600 dark:text-gray-300">{node.position}</span>
+                <span className="font-bold text-base mb-0.5 text-slate-800 dark:text-slate-100">{node.name}</span>
+                <span className="text-xs opacity-80 text-slate-600 dark:text-slate-300">{node.position}</span>
               </div>
               {canEditOrgChart && (
                 <div className="flex gap-1 mt-2">
-                  <button className="text-xs text-white bg-blue-400 hover:bg-blue-500 px-2 py-0.5 rounded transition" onClick={() => handleEdit(node)}>Edit</button>
+                  <button className="text-xs text-white bg-brand-400 hover:bg-brand-500 px-2 py-0.5 rounded transition" onClick={() => handleEdit(node)}>Edit</button>
                   <button className="text-xs text-white bg-red-400 hover:bg-red-500 px-2 py-0.5 rounded transition" onClick={() => handleDelete(node.id)}>Delete</button>
                   <button className="text-xs text-white bg-green-400 hover:bg-green-500 px-2 py-0.5 rounded transition" onClick={() => { setParentId(node.id); setEditingId(null); setForm({ name: "", position: "" }); }}>Add Child</button>
                 </div>
@@ -313,18 +313,18 @@ const OrgChart: React.FC = () => {
       <div className="mb-4 flex items-center gap-4 flex-wrap">
         <button
           onClick={() => navigate(-1)}
-          className="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-700 border border-gray-300 shadow-sm transition"
+          className="px-3 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-700 border border-slate-300 shadow-sm transition"
         >
           ← Back
         </button>
         <h1 className="text-2xl font-bold">Company Org Chart</h1>
         <div className="ml-auto flex items-center gap-2">
-          <label htmlFor="conn-style" className="text-sm text-gray-600">Connection style:</label>
+          <label htmlFor="conn-style" className="text-sm text-slate-600">Connection style:</label>
           <select
             id="conn-style"
             value={connectionStyle}
             onChange={e => setConnectionStyle(e.target.value as any)}
-            className="border rounded px-2 py-1 text-sm bg-white dark:bg-gray-700 dark:text-gray-100"
+            className="border rounded px-2 py-1 text-sm bg-white dark:bg-slate-700 dark:text-slate-100"
           >
             <option value="straight">Straight</option>
             <option value="curved">Curved</option>
@@ -335,22 +335,22 @@ const OrgChart: React.FC = () => {
       {/* Zoom Controls */}
       <div className="flex gap-2 mb-4 items-center">
         <button
-          className="px-3 py-1 rounded bg-blue-200 hover:bg-blue-300 text-blue-800 font-bold"
+          className="px-3 py-1 rounded bg-brand-200 hover:bg-brand-300 text-brand-800 font-bold"
           onClick={() => setZoom(z => Math.max(0.25, z - 0.1))}
           title="Zoom Out"
         >
           -
         </button>
-        <span className="font-semibold text-gray-700">{Math.round(zoom * 100)}%</span>
+        <span className="font-semibold text-slate-700">{Math.round(zoom * 100)}%</span>
         <button
-          className="px-3 py-1 rounded bg-blue-200 hover:bg-blue-300 text-blue-800 font-bold"
+          className="px-3 py-1 rounded bg-brand-200 hover:bg-brand-300 text-brand-800 font-bold"
           onClick={() => setZoom(z => Math.min(2, z + 0.1))}
           title="Zoom In"
         >
           +
         </button>
         <button
-          className="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-700"
+          className="px-3 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-700"
           onClick={() => setZoom(1)}
           title="Reset Zoom"
         >
@@ -375,11 +375,11 @@ const OrgChart: React.FC = () => {
             className="border px-2 py-1 rounded"
             required
           />
-          <button type="submit" className="bg-blue-400 hover:bg-blue-500 text-white px-4 py-1 rounded transition">
+          <button type="submit" className="bg-brand-400 hover:bg-brand-500 text-white px-4 py-1 rounded transition">
             {editingId ? "Update" : parentId ? "Add Child" : "Add Root"}
           </button>
           {editingId && (
-            <button type="button" className="ml-2 text-gray-500" onClick={() => { setEditingId(null); setForm({ name: "", position: "" }); setParentId(null); }}>
+            <button type="button" className="ml-2 text-slate-500" onClick={() => { setEditingId(null); setForm({ name: "", position: "" }); setParentId(null); }}>
               Cancel
             </button>
           )}

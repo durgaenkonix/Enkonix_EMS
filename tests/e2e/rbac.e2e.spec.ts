@@ -110,7 +110,7 @@ test.describe('RBAC Role Scopes (Live Server)', () => {
     await page.click('button:has-text("Submit")');
 
     // Admin-only links are NOT visible in sidebar
-    for (const forbidden of ['User Management', 'Leave Approvals', 'Salary Form', 'GeneratePayslip', 'Manage Employees', 'Office IPs', 'Settings']) {
+    for (const forbidden of ['User Management', 'Leave Approvals', 'Salary Form', 'Generate Payslip', 'Manage Employees', 'Office IPs', 'Settings']) {
       await expect(page.locator(`nav >> text=${forbidden}`)).toHaveCount(0);
     }
 

@@ -1,0 +1,212 @@
+\chapter{Detailed UI Component Documentation}
+
+This chapter documents every major screen and UI component based on source-code inspection and live browser debugging.
+
+\section{Authentication Screen (\code{/login})}
+\textbf{Purpose}: Authenticates users against Firebase Auth and resolves their canonical role from \code{users/\{uid\}}.\\
+\textbf{Layout \& Components}: Centered card on \code{slate-50} canvas with company logo, Email input (\code{type="email"}, required), Password input with visibility toggle (\code{Eye}/\code{EyeOff}), ``Sign in'' submit button, and ``Forgot Password?'' modal trigger (\code{sendPasswordResetEmail}).\\
+\textbf{Validation \& Error States}: HTML5 required/email validation; invalid credentials trigger an HTTP 400 \code{auth/user-not-found} or \code{auth/wrong-password} response and display a \code{react-hot-toast} error banner (Figure~\ref{fig:login_screens}). Inactive/deactivated accounts are immediately signed out with an error message.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+  \includegraphics[width=\textwidth]{login.png}
+  \caption{Default Login Form}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+  \includegraphics[width=\textwidth]{login_error.png}
+  \caption{Invalid Credentials Toast Error State}
+\end{subfigure}
+\caption{ENKONIX EMS Login Screen and Validation Error Feedback}
+\label{fig:login_screens}
+\end{figure}
+
+\section{Main Dashboard (\code{/})}
+\textbf{Purpose}: Real-time executive and employee workspace showing workforce presence, geo-assignment breakdown, attendance trends, holidays, and team calendar.\\
+\textbf{Individual Components}:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{\code{HRDashboardVisuals}}: Top row of 5 cards (Greeting card, Online Workforce, On-Site Office, Remote WFH, Pending Approvals) and 3 Recharts visualizations (Workforce Breakdown Donut, 14-day Attendance Trend AreaChart, Department Headcount BarChart). \textit{Observed quirk}: Donut chart mixes presence and location categories, double-counting staff.
+  \item \textbf{30-Day Highlights Strip}: Horizontal scrollable cards for upcoming birthdays, holidays (hardcoded India holiday table), and custom events.
+  \item \textbf{4-Column Status Panels}: Work From Home, Work From Office, Online Users (with hover tooltip and click-to-chat button), and Offline Users.
+  \item \textbf{\code{TeamsCalendar} / List View}: Supports Day, Work Week, Week, and Month views, plus Admin ``Add Event'' and ``Toggle Holiday/Working Day'' actions.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{dashboard.png}
+  \caption{KPI Cards, Recharts Visuals, and Highlights}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{dashboard_calendar.png}
+  \caption{Status Panels and TeamsCalendar Section}
+\end{subfigure}
+\caption{Admin Dashboard Live Rendering (\code{/})}
+\label{fig:dashboard}
+\end{figure}
+
+\section{Attendance Lookup (\code{/attendance})}
+\textbf{Purpose}: Allows admins to inspect any employee's daily check-in/out sessions and monthly summaries, or employees to inspect their own.\\
+\textbf{Components \& Behavior}: \code{EmployeeSearch} input, employee summary table, detail view with \code{AIAttendancePanel}, Date filter (\code{<input type="date">}), Daily Attendance table, Monthly Summary table, and CSV/PDF export buttons (\code{jsPDF} + \code{autoTable}). When no date is selected, the daily table displays a red prompt to select a date.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{attendance.png}
+\caption{Attendance Lookup and Employee Session Detail View}
+\label{fig:attendance}
+\end{figure}
+
+\section{Manage Employees (\code{/ManageEmployes}) \& User Management (\code{/users})}
+\textbf{Purpose}: Admin CRUD for onboarding employees into Auth/Firestore and managing directory status.\\
+\textbf{Manage Employees Components}: Add/Edit Employee form (11 text/date/email inputs, 3 selects: Gender, Employment Type, Status) and searchable/sortable/paginated directory table (\code{pageSize=10}) with Edit, Activate/Deactivate, and Delete actions. Required checks enforce \code{name}, \code{employeeId}, \code{email}, and \code{dob}.\\
+\textbf{User Management Components}: \code{react-query}-backed directory table with search, department filter, and ``Add User'' / ``Edit'' navigation links to \code{/ManageEmployes}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{employee_form.png}
+  \caption{Add/Edit Employee Form}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{employee_list.png}
+  \caption{Employee Directory Table}
+\end{subfigure}
+\caption{Manage Employees Screen (\code{/ManageEmployes})}
+\label{fig:employees}
+\end{figure}
+
+\section{Org Chart (\code{/org-chart}), Projects (\code{/projects}), and Tasks (\code{/tasks})}
+\textbf{Org Chart}: Interactive tree with zoom controls (\code{-}, \code{+}, \code{Reset}), SVG connector selector (\code{straight}, \code{curved}, \code{elbow}), expand/collapse toggles, and admin Add/Edit/Delete node controls.\\
+\textbf{Projects \& Tasks}: 3-column card grids backed by \code{react-query}. Projects supports Create/Edit/Delete modals and multi-select team assignment; Tasks supports employee status dropdowns and comments (note runtime bugs in Chapter~\ref{ch:testing}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{org_chart.png}
+  \caption{Organization Chart (\code{/org-chart})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{projects.png}
+  \caption{Projects Grid (\code{/projects})}
+\end{subfigure}
+\caption{Org Chart and Projects Modules}
+\label{fig:org_projects}
+\end{figure}
+
+\section{Work Location (\code{/WorkLocationAssignment}) \& Shift Assign (\code{/ShiftAssign})}
+\textbf{Purpose}: Admin batch assignment of geo-fenced office coordinates (with OpenStreetMap Nominatim reverse geocoding) or WFH status, and daily shift timings over date ranges. Both pages display an employee multi-select checklist, configuration form, and Currently Allocated Employees table with Edit modals.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{work_location.png}
+  \caption{Work Location Geo-Fence Assignment}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{shift_assign.png}
+  \caption{Shift Assignment}
+\end{subfigure}
+\caption{Workforce Location and Shift Scheduling Screens}
+\label{fig:location_shift}
+\end{figure}
+
+\section{Payroll: Salary Form (\code{/SalaryForm}), Generate Payslip (\code{/GeneratePayslip}), and My Payslip (\code{/UserPayslip})}
+\textbf{Salary Form}: Multi-card payroll configurator with \code{EmployeeSearch}, Month/Year selector, LPA auto-calculator, 9 earnings + 4 deduction inputs, Attendance Summary override editor, Bank Details editor (IFSC/PAN/Account/UAN/ESIC), Net Pay preview, and Custom Fields.\\
+\textbf{Payslip Generator \& Viewer}: Generates formatted payslip previews with Earnings/Deductions tables, Net Pay banner, and \code{html2canvas} + \code{jsPDF} download. \textit{Live visual bug observed}: In light mode, the \code{SalaryForm} header icon renders as a white square due to \code{text-white} on \code{bg-white} (Figure~\ref{fig:payroll}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{salary_form.png}
+  \caption{Salary Management Form}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{payslip_generate.png}
+  \caption{Generate Payslip Screen}
+\end{subfigure}
+\caption{Payroll Configuration and Payslip Generation}
+\label{fig:payroll}
+\end{figure}
+
+\section{Leave Management: Leave Approvals (\code{/LeaveApprovalPage}) \& Leave Request (\code{/leave-request})}
+\textbf{Leave Approvals}: Month selector, search filter, rule-based \code{AILeaveApprovalPanel}, Pending Requests table (with required HR Comment textarea and Accept/Reject buttons), and Leave History table.\\
+\textbf{Leave Request}: Self-service form (Leave Type, Date, Reason) and real-time personal request history table.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{leave_approval.png}
+  \caption{Admin Leave Approvals}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{leave_request.png}
+  \caption{Employee Leave Request}
+\end{subfigure}
+\caption{Leave Management Workflows}
+\label{fig:leave}
+\end{figure}
+
+\section{Talent Lifecycle Modules}
+Includes \textbf{Recruitment} (\code{/recruitment}), \textbf{Onboarding} (\code{/onboarding}, \code{/my-onboarding}), \textbf{Offboarding} (\code{/offboarding}), \textbf{Performance} (\code{/performance}, \code{/my-performance}), and \textbf{Training LMS} (\code{/training}, \code{/my-training}). All five use \code{EnterpriseUI} cards, forms, progress bars, and status badges.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{recruitment.png}
+  \caption{Recruitment ATS (\code{/recruitment})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{training.png}
+  \caption{Training LMS (\code{/training})}
+\end{subfigure}
+\caption{Talent Acquisition and Learning Management Screens}
+\label{fig:talent}
+\end{figure}
+
+\section{AI Analytics Dashboard (\code{/ai-dashboard}) \& HR Chatbot (\code{/Chatbot})}
+\textbf{AI Analytics Dashboard}: Hub displaying 14 deterministic analytics cards (9 dedicated screens + 5 modes in \code{AdvancedAIAnalyzers.tsx} with ``Explain with Groq AI'' button calling \code{/api/ai/explain}).\\
+\textbf{HR Chatbot}: Displays \code{HR Assistant Insights} (Proactive Reminder, Conversation Tone, Suggested Topics) above a chat transcript connected to \code{POST /api/ai/agent}. Figure~\ref{fig:ai_chatbot} shows a live verified query invoking \code{leave\_status\_read} and \code{tasks\_progress\_read}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{ai_dashboard.png}
+  \caption{AI Analytics Hub (\code{/ai-dashboard})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{chatbot.png}
+  \caption{Live HR Agent Response (\code{/Chatbot})}
+\end{subfigure}
+\caption{AI Analytics Hub and Live LangChain HR Agent Chatbot}
+\label{fig:ai_chatbot}
+\end{figure}
+
+\section{Communication, Security, and System Administration}
+\textbf{Chat \& Meeting Room (\code{/ChatMeetingPage})}: Global, Private, and Group real-time chat with message edit/delete and admin clear-history.\\
+\textbf{Voting (\code{/voting})}: Real-time polls with single-vote-per-user enforcement.\\
+\textbf{Complaints (\code{/complaint-management}) \& Submit Complaint (\code{/bug-report})}: Admin triage table and employee submission form.\\
+\textbf{Office IPs (\code{/OfficeIPConfig}), Check Device (\code{/CheckDevice}), Audit Logs (\code{/audit-logs}), Settings (\code{/settings})}: IP allowlist management, login device telemetry, immutable audit log viewer, theme toggle, password change, and user/role/department access control.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{audit_logs.png}
+  \caption{Audit Logs Viewer (\code{/audit-logs})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \includegraphics[width=\textwidth]{settings.png}
+  \caption{Settings \& Access Control (\code{/settings})}
+\end{subfigure}
+\caption{System Audit Logs and Settings Screens}
+\label{fig:system_screens}
+\end{figure}

@@ -4,31 +4,25 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
-      keyframes: {
-        slideUp: {
-          from: { transform: "translateY(20px)", opacity: "0" },
-          to: { transform: "translateY(0)", opacity: "1" },
-        },
-        fadeInUp: {
-          from: { opacity: "0", transform: "translateY(10px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
-        },
-        fadeInDown: {
-          from: { opacity: "0", transform: "translateY(-10px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
+      fontFamily: {
+        sans: ["Inter", "system-ui", "sans-serif"],
       },
-      animation: {
-        "fade-in-up": "fadeInUp 0.5s ease-out",
-      },
-      animation: {
-        "slide-up": "slideUp 0.4s ease-out both",
-        "fade-in": "fadeIn 0.6s ease-out both",
-        "fade-in-down": "fadeInDown 0.5s ease-out both",
+      colors: {
+        "dark-canvas": "#0B1220",
+        "dark-surface": "#111A2B",
+        brand: {
+          50: "#F0F6FC",
+          100: "#DCE9F6",
+          200: "#BAD3EC",
+          300: "#8AB4DD",
+          400: "#5590C8",
+          500: "#3272AE",
+          600: "#1F4E79",
+          700: "#1A4165",
+          800: "#163552",
+          900: "#112A41",
+          950: "#0B1B2B",
+        },
       },
     },
   },
